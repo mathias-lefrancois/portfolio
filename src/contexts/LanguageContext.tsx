@@ -7,7 +7,7 @@ import {
   useState,
   type ReactNode,
 } from "react";
-import type { Lang } from "@/data/site";
+import type { Lang } from "@/data/types";
 import { detectLang } from "@/lib/detectLang";
 
 const STORAGE_KEY = "lang";

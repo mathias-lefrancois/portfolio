@@ -1,7 +1,7 @@
 "use client";
 
 import { useLang } from "@/contexts/LanguageContext";
-import { LANGS } from "@/data/site";
+import { LANGS } from "@/data/types";
 
 export function LangToggle() {
   const { lang, setLang } = useLang();

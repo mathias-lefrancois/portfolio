@@ -1,4 +1,4 @@
-import type { Lang } from "@/data/site";
+import type { Lang } from "@/data/types";
 export function detectLang(stored: string | null, browserLang: string): Lang {
   if (stored === "fr" || stored === "en") {
     return stored;
