@@ -80,7 +80,12 @@ export type Contact = {
   email: string;
 };
 
+export type UiText = {
+  theme: Record<Theme, TextByLang>;
+};
+
 export type SiteContent = {
+  ui: UiText;
   doors: Door[];
   projects: Project[];
   education: Education[];

@@ -1,6 +1,12 @@
 import type { SiteContent } from "@/data/types";
 
-export const site: SiteContent = {
+export const siteContent: SiteContent = {
+  ui: {
+    theme: {
+      light: { fr: "Thème clair", en: "Light theme" },
+      dark: { fr: "Thème sombre", en: "Dark theme" },
+    },
+  },
   doors: [
     {
       id: "recruiter",
