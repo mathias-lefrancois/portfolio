@@ -4,6 +4,7 @@ import "@fontsource-variable/oxanium";
 import "@fontsource-variable/geist-mono";
 import "./globals.css";
 import { LanguageProvider } from "@/contexts/LanguageContext";
+import { LANG_INIT_SCRIPT, THEME_INIT_SCRIPT } from "@/lib/initScripts";
 
 export const metadata: Metadata = {
   title: "Portfolio",
@@ -14,12 +15,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html suppressHydrationWarning lang="fr" className="h-full antialiased">
       <head>
-        <script
-          dangerouslySetInnerHTML={{
-            __html:
-              'document.documentElement.classList.add("lang-pending"); setTimeout(() => document.documentElement.classList.remove("lang-pending"), 3000)',
-          }}
-        />
+        <script dangerouslySetInnerHTML={{ __html: LANG_INIT_SCRIPT }} />
+        <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
       </head>
       <body className="min-h-full flex flex-col">
         <LanguageProvider>{children}</LanguageProvider>
