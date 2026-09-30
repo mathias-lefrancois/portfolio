@@ -84,8 +84,13 @@ export type UiText = {
   theme: Record<Theme, TextByLang>;
 };
 
+export type Profile = {
+  name: string;
+};
+
 export type SiteContent = {
   ui: UiText;
+  profile: Profile;
   doors: Door[];
   projects: Project[];
   education: Education[];

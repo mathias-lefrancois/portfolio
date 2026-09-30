@@ -5,10 +5,11 @@ import "@fontsource-variable/geist-mono";
 import "./globals.css";
 import { LanguageProvider } from "@/contexts/LanguageContext";
 import { LANG_INIT_SCRIPT, THEME_INIT_SCRIPT } from "@/lib/initScripts";
+import { Header } from "@/components/Header";
 
 export const metadata: Metadata = {
   title: "Portfolio",
-  description: "Portfolio Mathias Lefrancois",
+  description: "Portfolio Mathias Lefrançois",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -19,7 +20,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
       </head>
       <body className="min-h-full flex flex-col">
-        <LanguageProvider>{children}</LanguageProvider>
+        <LanguageProvider>
+          <Header />
+          {children}
+        </LanguageProvider>
         <Script
           src="https://cloud.umami.is/script.js"
           data-website-id="9135fcbb-52aa-4a7f-8352-cf49e9f967a2"

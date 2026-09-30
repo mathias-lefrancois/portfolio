@@ -7,6 +7,9 @@ export const siteContent: SiteContent = {
       dark: { fr: "Thème sombre", en: "Dark theme" },
     },
   },
+  profile: {
+    name: "Mathias Lefrançois",
+  },
   doors: [
     {
       id: "recruiter",
