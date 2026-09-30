@@ -29,6 +29,9 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
     // eslint-disable-next-line react-hooks/set-state-in-effect
     setLang(detectLang(localLang, navigatorLang));
   }, []);
+  useEffect(() => {
+    document.documentElement.lang = lang;
+  }, [lang]);
   function changeLang(newLang: Lang) {
     setLang(newLang);
     localStorage.setItem(STORAGE_KEY, newLang);
