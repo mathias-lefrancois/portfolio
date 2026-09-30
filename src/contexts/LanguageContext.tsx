@@ -21,13 +21,16 @@ const LangContext = createContext<LangContextValue | null>(null);
 
 export function LanguageProvider({ children }: { children: ReactNode }) {
   const [lang, setLang] = useState<Lang>("fr");
+  const [ready, setReady] = useState<boolean>(false);
   useEffect(() => {
     const localLang: string | null = localStorage.getItem(STORAGE_KEY);
     const navigatorLang: string = navigator.language;
     // localStorage and navigator only exist in the browser, not during the static build,
     // so the language can only be read here, once, after the first render.
-    // eslint-disable-next-line react-hooks/set-state-in-effect
+    /* eslint-disable react-hooks/set-state-in-effect */
     setLang(detectLang(localLang, navigatorLang));
+    setReady(true);
+    /* eslint-enable react-hooks/set-state-in-effect */
   }, []);
   useEffect(() => {
     document.documentElement.lang = lang;
@@ -36,6 +39,12 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
     setLang(newLang);
     localStorage.setItem(STORAGE_KEY, newLang);
   }
+  useEffect(() => {
+    if (ready) {
+      document.documentElement.classList.remove("lang-pending");
+    }
+  }, [ready]);
+
   return (
     <LangContext value={{ lang, setLang: changeLang }}>{children}</LangContext>
   );
