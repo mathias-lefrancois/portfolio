@@ -1,23 +1,29 @@
 @import "tailwindcss";
 
 :root {
-  --back: #ffffff;
-  --front: #000000;
-  --surface: #787878;
-  --front-muted: #000000;
-  --border: #000000;
-  --accent: #000000;
-  --on-accent: #000000;
+  --back: var(--color-mist-50);
+  --front: var(--color-mist-900);
+  --surface: var(--color-white);
+  --front-muted: var(--color-mist-600);
+  --border: var(--color-mist-200);
+  --accent: var(--color-violet-500);
+  --on-accent: var(--color-white);
+  --recruiter: var(--color-amber-600);
+  --dev: var(--color-green-600);
+  --curious: var(--color-blue-500);
 }
 
 [data-theme="dark"] {
-  --back: #0a0a0a;
-  --front: #ededed;
-  --surface: #000000;
-  --front-muted: #000000;
-  --border: #000000;
-  --accent: #000000;
-  --on-accent: #000000;
+  --back: var(--color-mist-950);
+  --front: var(--color-mist-50);
+  --surface: var(--color-mist-900);
+  --front-muted: var(--color-mist-400);
+  --border: var(--color-mist-800);
+  --accent: var(--color-violet-500);
+  --on-accent: var(--color-white);
+  --recruiter: var(--color-amber-400);
+  --dev: var(--color-green-400);
+  --curious: var(--color-blue-500);
 }
 
 @theme inline {
@@ -30,6 +36,9 @@
   --color-border: var(--border);
   --color-accent: var(--accent);
   --color-on-accent: var(--on-accent);
+  --color-recruiter: var(--recruiter);
+  --color-dev: var(--dev);
+  --color-curious: var(--curious);
 }
 
 body {
