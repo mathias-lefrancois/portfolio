@@ -40,10 +40,10 @@ export type DoorId = "recruiter" | "dev" | "curious";
 
 export type Door = {
   id: DoorId;
-  wordsandtime: TextByLang;
+  wordsAndTime: TextByLang;
   label: TextByLang;
   sub: TextByLang;
-  descrption: TextByLang;
+  description: TextByLang;
   checks: TextByLang[];
   sample: TextByLang;
   depth: Depth;

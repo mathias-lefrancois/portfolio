@@ -13,13 +13,13 @@ export const siteContent: SiteContent = {
   doors: [
     {
       id: "recruiter",
-      wordsandtime: { fr: "TODO", en: "TODO" },
+      wordsAndTime: { fr: "TODO", en: "TODO" },
       label: { fr: "Recruteur", en: "Recruiter" },
       sub: {
         fr: "Directement vers le concret",
         en: "Straight to the point",
       },
-      descrption: {
+      description: {
         fr: "Faits, résultats, dates. Pas de métaphores, pas de code. Tout ce dont vous avez besoin pour vous décider en moins de 3 minutes",
         en: "Facts, outcomes, dates. No metaphors, no code. Everything you need to decide in under 3 minutes",
       },
@@ -42,9 +42,9 @@ export const siteContent: SiteContent = {
     },
     {
       id: "dev",
-      wordsandtime: { fr: "TODO", en: "TODO" },
+      wordsAndTime: { fr: "TODO", en: "TODO" },
       label: { fr: "Développeur", en: "Developer" },
-      descrption: {
+      description: {
         fr: "Les choix architecturaux, les compromis que je regrette, des extraits de code réels, des tests de performance et les aspects peu charmants qui ont pourtant compté.\nChaque projet a ses contraintes, ses chiffres et une liste honnête de ce que je ferais différemment aujourd’hui. Rien n’est enjolivé.",
         en: "Architecture decisions, the trade-offs I regret, real snippets, benchmarks, and the unglamorous parts that actually mattered.\nEvery project gets its constraints, its numbers, and an honest list of what I'd reverse today. Nothing is rounded up.",
       },
@@ -75,9 +75,9 @@ export const siteContent: SiteContent = {
     },
     {
       id: "curious",
-      wordsandtime: { fr: "TODO", en: "TODO" },
+      wordsAndTime: { fr: "TODO", en: "TODO" },
       label: { fr: "Personne curieuse", en: "Curious Person" },
-      descrption: {
+      description: {
         fr: "Pas de jargon. Ce que je crée, pourquoi c'est important, et les détours insolites",
         en: "No jargon. What I build, why it matters, and the weird detours",
       },
