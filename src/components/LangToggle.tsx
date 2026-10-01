@@ -2,20 +2,14 @@
 
 import { useLang } from "@/contexts/LanguageContext";
 import { LANGS } from "@/data/types";
+import { ToggleGroup } from "@/components/ToggleGroup";
 
 export function LangToggle() {
   const { lang, setLang } = useLang();
-  return (
-    <div>
-      {LANGS.map((code) => (
-        <button
-          aria-pressed={code === lang}
-          onClick={() => setLang(code)}
-          key={code}
-        >
-          {code.toUpperCase()}
-        </button>
-      ))}
-    </div>
-  );
+  const options = LANGS.map((code) => ({
+    value: code,
+    label: code.toUpperCase(),
+    content: code.toUpperCase(),
+  }));
+  return <ToggleGroup options={options} value={lang} onChange={setLang} />;
 }
