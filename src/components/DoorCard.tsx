@@ -2,6 +2,7 @@
 
 import type { Door } from "@/data/types";
 import { useLang } from "@/contexts/LanguageContext";
+import { Check } from "lucide-react";
 
 type DoorCardProps = {
   door: Door;
@@ -10,19 +11,32 @@ type DoorCardProps = {
 export function DoorCard({ door }: DoorCardProps) {
   const { lang } = useLang();
   return (
-    <article data-door={door.id}>
-      <p>{door.wordsAndTime[lang]}</p>
-      <h2>
+    <article
+      data-door={door.id}
+      className="relative flex flex-col gap-3 rounded-md border border-accent bg-surface p-6"
+    >
+      <p className="font-mono text-xs text-front-muted">
+        {door.wordsAndTime[lang]}
+      </p>
+      <h2 className="text-xl font-medium">
         <button>{door.label[lang]}</button>
       </h2>
-      <p>{door.sub[lang]}</p>
-      <p>{door.description[lang]}</p>
-      <ul>
+      <p className="text-front-muted">{door.sub[lang]}</p>
+      <p className="text-sm whitespace-pre-line">{door.description[lang]}</p>
+      <ul className="flex flex-col gap-1 text-sm">
         {door.checks.map((check, index) => (
-          <li key={index}>{check[lang]}</li>
+          <li key={index} className="flex items-start gap-2">
+            <Check
+              className="mt-0.5 size-4 shrink-0 text-accent"
+              aria-hidden="true"
+            />
+            {check[lang]}
+          </li>
         ))}
       </ul>
-      <p>{door.sample[lang]}</p>
+      <p className="border-l-2 border-accent pl-3 text-sm italic">
+        {door.sample[lang]}
+      </p>
     </article>
   );
 }
