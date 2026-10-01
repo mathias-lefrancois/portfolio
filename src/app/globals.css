@@ -26,6 +26,18 @@
   --curious: var(--color-blue-500);
 }
 
+[data-door="recruiter"] {
+  --accent: var(--recruiter);
+}
+
+[data-door="dev"] {
+  --accent: var(--dev);
+}
+
+[data-door="curious"] {
+  --accent: var(--curious);
+}
+
 @theme inline {
   --font-sans: "Oxanium Variable", sans-serif;
   --font-mono: "Geist Mono Variable", monospace;
