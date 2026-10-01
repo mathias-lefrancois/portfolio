@@ -34,7 +34,7 @@ export function useTheme() {
     getServerTheme,
   );
   useEffect(() => {
-    document.documentElement.dataset.theme = currentTheme;
+    document.documentElement.dataset.theme = getTheme();
   }, [currentTheme]);
   return currentTheme;
 }
