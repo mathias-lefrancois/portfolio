@@ -17,6 +17,12 @@ export function DoorCard({ door }: DoorCardProps) {
       </h2>
       <p>{door.sub[lang]}</p>
       <p>{door.description[lang]}</p>
+      <ul>
+        {door.checks.map((check, index) => (
+          <li key={index}>{check[lang]}</li>
+        ))}
+      </ul>
+      <p>{door.sample[lang]}</p>
     </article>
   );
 }
