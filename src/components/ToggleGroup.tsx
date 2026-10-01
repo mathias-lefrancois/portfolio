@@ -12,9 +12,10 @@ export function ToggleGroup<T extends string>({
   onChange,
 }: ToggleGroupProps<T>) {
   return (
-    <div>
+    <div className="flex rounded-md border border-border p-0.5">
       {options.map((option) => (
         <button
+          className="cursor-pointer rounded border border-transparent px-2 py-1 text-sm text-front-muted hover:text-front focus-visible:outline-2 focus-visible:outline-accent aria-pressed:border-accent aria-pressed:text-front"
           key={option.value}
           aria-label={option.label}
           aria-pressed={option.value === value}

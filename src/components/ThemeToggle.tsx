@@ -20,7 +20,7 @@ export function ThemeToggle() {
     return {
       value: code,
       label: siteContent.ui.theme[code][lang],
-      content: <Icon aria-hidden="true" />,
+      content: <Icon className="size-4" aria-hidden="true" />,
     };
   });
   return <ToggleGroup options={options} value={theme} onChange={setTheme} />;
