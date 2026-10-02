@@ -19,7 +19,9 @@ export function DoorCard({ door }: DoorCardProps) {
         {door.wordsAndTime[lang]}
       </p>
       <h2 className="text-xl font-medium">
-        <button>{door.label[lang]}</button>
+        <button className="cursor-pointer after:absolute after:inset-0 after:rounded-md focus-visible:outline-hidden focus-visible:after:outline-2 focus-visible:after:outline-offset-4 focus-visible:after:outline-focus">
+          {door.label[lang]}
+        </button>
       </h2>
       <p className="text-front-muted">{door.sub[lang]}</p>
       <p className="text-sm whitespace-pre-line">{door.description[lang]}</p>

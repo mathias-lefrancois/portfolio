@@ -8,6 +8,7 @@
   --border: var(--color-mist-200);
   --accent: var(--color-violet-500);
   --on-accent: var(--color-white);
+  --focus: var(--color-violet-500);
   --recruiter: var(--color-amber-600);
   --dev: var(--color-green-600);
   --curious: var(--color-blue-500);
@@ -21,6 +22,7 @@
   --border: var(--color-mist-800);
   --accent: var(--color-violet-500);
   --on-accent: var(--color-white);
+  --focus: var(--color-violet-500);
   --recruiter: var(--color-amber-400);
   --dev: var(--color-green-400);
   --curious: var(--color-blue-500);
@@ -48,6 +50,7 @@
   --color-border: var(--border);
   --color-accent: var(--accent);
   --color-on-accent: var(--on-accent);
+  --color-focus: var(--focus);
   --color-recruiter: var(--recruiter);
   --color-dev: var(--dev);
   --color-curious: var(--curious);
