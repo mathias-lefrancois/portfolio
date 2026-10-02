@@ -13,91 +13,100 @@ export const siteContent: SiteContent = {
   doors: [
     {
       id: "recruiter",
-      wordsAndTime: { fr: "TODO", en: "TODO" },
-      label: { fr: "Recruteur", en: "Recruiter" },
+      wordsAndTime: { fr: "", en: "" },
+      label: { fr: "Vous recrutez", en: "You're hiring" },
       sub: {
         fr: "Directement vers le concret",
         en: "Straight to the point",
       },
       description: {
-        fr: "Faits, résultats, dates. Pas de métaphores, pas de code. Tout ce dont vous avez besoin pour vous décider en moins de 3 minutes",
-        en: "Facts, outcomes, dates. No metaphors, no code. Everything you need to decide in under 3 minutes",
+        fr: "Faits et dates, sans détour : qui je suis, ce que j'ai construit, ce que je suis capable de faire.",
+        en: "Facts and dates, no detours: who I am, what I've built, what I can do.",
       },
       checks: [
         {
-          fr: "Priorité aux informations nécessaires",
-          en: "Prioritising essential information",
+          fr: "Formation et parcours, en dates",
+          en: "Education and background, with dates",
         },
         {
-          fr: "Chronologie et légèreté",
-          en: "Timeline and lightness",
+          fr: "Projets livrés, avec leurs liens et leurs démos",
+          en: "Shipped projects, with links and demos",
+        },
+        {
+          fr: "CV en PDF, en français ou en anglais",
+          en: "CV as a PDF, in French or English",
         },
       ],
-      sample: {
-        fr: "TODO",
-        en: "TODO",
-      },
+      sample: { fr: "", en: "" },
       depth: "summary",
       sections: ["education", "projects", "skills", "contact"],
     },
     {
       id: "dev",
-      wordsAndTime: { fr: "TODO", en: "TODO" },
-      label: { fr: "Développeur", en: "Developer" },
-      description: {
-        fr: "Les choix architecturaux, les compromis que je regrette, des extraits de code réels, des tests de performance et les aspects peu charmants qui ont pourtant compté.\nChaque projet a ses contraintes, ses chiffres et une liste honnête de ce que je ferais différemment aujourd’hui. Rien n’est enjolivé.",
-        en: "Architecture decisions, the trade-offs I regret, real snippets, benchmarks, and the unglamorous parts that actually mattered.\nEvery project gets its constraints, its numbers, and an honest list of what I'd reverse today. Nothing is rounded up.",
-      },
+      wordsAndTime: { fr: "", en: "" },
+      label: { fr: "Vous codez", en: "You code" },
       sub: {
         fr: "Ouvre le capot",
         en: "Open the hood",
       },
+      description: {
+        fr: "Ce qu'il y a sous le capot : architecture, stack, et les erreurs dont j'ai appris quelque chose.",
+        en: "What's under the hood: architecture, stack, and the mistakes I learned from.",
+      },
       checks: [
         {
-          fr: "Notes sur l'architecture et extraits de code source",
-          en: "Architecture notes & source snippets",
+          fr: "Choix d'architecture, expliqués",
+          en: "Architecture choices, explained",
         },
         {
-          fr: "Compromis, regrets",
-          en: "Trade-offs, regrets",
+          fr: "Compromis et regrets",
+          en: "Trade-offs and regrets",
         },
         {
-          fr: "Stack utilisée, outils, pratiques opérationnelles",
-          en: "Stack depth, tooling, ops practice",
+          fr: "Stack et outils, en détail",
+          en: "Stack and tools, in detail",
+        },
+        {
+          fr: "Extraits de code commentés",
+          en: "Annotated code snippets",
         },
       ],
       sample: {
-        fr: "TODO",
-        en: "TODO",
+        fr: "La sauvegarde locale seule était une erreur : le schéma reste prisonnier d'un navigateur.",
+        en: "Local-only saving was a mistake: the schema stays trapped in one browser.",
       },
       depth: "details",
       sections: ["projects", "skills", "education", "contact"],
     },
     {
       id: "curious",
-      wordsAndTime: { fr: "TODO", en: "TODO" },
-      label: { fr: "Personne curieuse", en: "Curious Person" },
-      description: {
-        fr: "Pas de jargon. Ce que je crée, pourquoi c'est important, et les détours insolites",
-        en: "No jargon. What I build, why it matters, and the weird detours",
-      },
+      wordsAndTime: { fr: "", en: "" },
+      label: { fr: "Vous passiez par là", en: "Just passing by" },
       sub: {
         fr: "Raconte-moi une histoire",
         en: "Tell me the story",
       },
+      description: {
+        fr: "Pas de jargon : d'où je viens, ce que je construis, et où j'aimerais aller.",
+        en: "No jargon: where I come from, what I build, and where I'd like to go.",
+      },
       checks: [
         {
-          fr: "Ce que j'ai réalisé en dehors",
-          en: "Things I made off-screen",
+          fr: "Ce que je construis, expliqué simplement",
+          en: "What I build, explained simply",
         },
         {
-          fr: "Un simple humain avant tout",
-          en: "A simple human after all",
+          fr: "Pourquoi l'informatique",
+          en: "Why computer science",
+        },
+        {
+          fr: "Ce qui m'occupe en dehors du code",
+          en: "What keeps me busy away from code",
         },
       ],
       sample: {
         fr: "C'est pendant un cours que j'ai eu l'idée de monter ce projet.",
-        en: "I thought about building this project during a class.",
+        en: "I came up with the idea for this project during a class.",
       },
       depth: "base",
       sections: ["story", "education", "projects", "skills", "contact"],

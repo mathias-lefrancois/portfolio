@@ -15,9 +15,11 @@ export function DoorCard({ door }: DoorCardProps) {
       data-door={door.id}
       className="relative flex flex-col gap-3 rounded-md border border-accent bg-surface p-6"
     >
-      <p className="font-mono text-xs text-front-muted">
-        {door.wordsAndTime[lang]}
-      </p>
+      {door.wordsAndTime[lang] && (
+        <p className="font-mono text-xs text-front-muted">
+          {door.wordsAndTime[lang]}
+        </p>
+      )}
       <h2 className="text-xl font-medium">
         <button className="cursor-pointer after:absolute after:inset-0 after:rounded-md focus-visible:outline-hidden focus-visible:after:outline-2 focus-visible:after:outline-offset-4 focus-visible:after:outline-focus">
           {door.label[lang]}
@@ -36,9 +38,11 @@ export function DoorCard({ door }: DoorCardProps) {
           </li>
         ))}
       </ul>
-      <p className="border-l-2 border-accent pl-3 text-sm italic">
-        {door.sample[lang]}
-      </p>
+      {door.sample[lang] && (
+        <p className="border-l-2 border-accent pl-3 text-sm italic">
+          {door.sample[lang]}
+        </p>
+      )}
     </article>
   );
 }
