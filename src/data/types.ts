@@ -10,12 +10,12 @@ export type IsoDate = string;
 
 export type DetailSection = {
   title: TextByLang;
-  body: TextByLang;
+  items: TextByLang[];
 };
 
 export type Project = {
   id: string;
-  name: string;
+  name: TextByLang;
   context: TextByLang;
   summary: TextByLang;
   details: DetailSection[];
