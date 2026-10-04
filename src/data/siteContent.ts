@@ -6,6 +6,10 @@ export const siteContent: SiteContent = {
       light: { fr: "Thème clair", en: "Light theme" },
       dark: { fr: "Thème sombre", en: "Dark theme" },
     },
+    present: {
+      fr: "aujourd'hui",
+      en: "Present",
+    },
   },
   profile: {
     name: "Mathias Lefrançois",
