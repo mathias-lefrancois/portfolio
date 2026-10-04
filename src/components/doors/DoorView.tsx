@@ -1,10 +1,14 @@
+"use client";
+
 import type { Door, SectionId, Depth } from "@/data/types";
-import type { ComponentType } from "react";
+import { useEffect, useLayoutEffect, type ComponentType } from "react";
 import { EducationSection } from "@/components/sections/EducationSection";
 import { ProjectsSection } from "@/components/sections/ProjectsSection";
 import { SkillsSection } from "@/components/sections/SkillsSection";
 import { ContactSection } from "@/components/sections/ContactSection";
 import { StorySection } from "@/components/sections/StorySection";
+
+const STORAGE_PREFIX = "scroll-";
 
 const SECTIONS: Record<SectionId, ComponentType<{ depth: Depth }>> = {
   education: EducationSection,
@@ -19,6 +23,30 @@ type DoorViewProps = {
 };
 
 export function DoorView({ door }: DoorViewProps) {
+  useLayoutEffect(() => {
+    const position = Number(sessionStorage.getItem(STORAGE_PREFIX + door.id));
+    window.scrollTo(0, position);
+  }, [door.id]);
+  useEffect(() => {
+    let frame: number | null = null;
+    function handleScroll() {
+      if (frame !== null) return;
+      frame = requestAnimationFrame(() => {
+        sessionStorage.setItem(
+          STORAGE_PREFIX + door.id,
+          window.scrollY.toString(),
+        );
+        frame = null;
+      });
+    }
+    window.addEventListener("scroll", handleScroll);
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+      if (frame !== null) {
+        cancelAnimationFrame(frame);
+      }
+    };
+  }, [door.id]);
   return (
     <div>
       {door.sections.map((id) => {
