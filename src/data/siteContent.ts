@@ -393,7 +393,7 @@ export const siteContent: SiteContent = {
     },
     {
       id: "l1bdd",
-      name: { fr: "VCUB", en: "VCUB" },
+      name: { fr: "VCub", en: "VCub" },
       context: {
         fr: "Projet en BDD (L1) : modélisation d'une base de données pour les vélos TBM.",
         en: "Database project (Year 1): modelling a database for TBM bicycles.",
