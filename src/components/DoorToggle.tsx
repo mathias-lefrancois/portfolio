@@ -1,0 +1,42 @@
+"use client";
+
+import { ToggleGroup } from "@/components/ToggleGroup";
+
+import type { DoorId } from "@/data/types";
+import { siteContent } from "@/data/siteContent";
+import {
+  BriefcaseBusiness,
+  Terminal,
+  Eye,
+  type LucideIcon,
+} from "lucide-react";
+import { useLang } from "@/contexts/LanguageContext";
+import { useDoor } from "@/contexts/DoorContext";
+
+const DOOR_ICONS: Record<DoorId, LucideIcon> = {
+  recruiter: BriefcaseBusiness,
+  dev: Terminal,
+  curious: Eye,
+};
+
+export function DoorToggle() {
+  const { door, setDoor } = useDoor();
+  const { lang } = useLang();
+  const options = siteContent.doors.map((doorData) => {
+    const Icon = DOOR_ICONS[doorData.id];
+    return {
+      value: doorData.id,
+      label: doorData.name[lang],
+      content: (
+        <span className="flex items-center gap-1.5">
+          <Icon className="size-4" aria-hidden="true" />
+          <span className="hidden md:inline">{doorData.name[lang]}</span>
+        </span>
+      ),
+    };
+  });
+  if (door === null) {
+    return null;
+  }
+  return <ToggleGroup options={options} value={door} onChange={setDoor} />;
+}

@@ -36,10 +36,12 @@ export type SectionId =
   | "contact"
   | "story";
 
-export type DoorId = "recruiter" | "dev" | "curious";
+export const DOORS = ["recruiter", "dev", "curious"] as const;
+export type DoorId = (typeof DOORS)[number];
 
 export type Door = {
   id: DoorId;
+  name: TextByLang;
   wordsAndTime: TextByLang;
   label: TextByLang;
   sub: TextByLang;

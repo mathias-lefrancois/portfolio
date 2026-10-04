@@ -13,6 +13,7 @@ export const siteContent: SiteContent = {
   doors: [
     {
       id: "recruiter",
+      name: { fr: "Recruteur", en: "Recruiter" },
       wordsAndTime: { fr: "", en: "" },
       label: { fr: "Vous recrutez", en: "You're hiring" },
       sub: {
@@ -43,6 +44,7 @@ export const siteContent: SiteContent = {
     },
     {
       id: "dev",
+      name: { fr: "Développeur", en: "Developer" },
       wordsAndTime: { fr: "", en: "" },
       label: { fr: "Vous codez", en: "You code" },
       sub: {
@@ -80,6 +82,7 @@ export const siteContent: SiteContent = {
     },
     {
       id: "curious",
+      name: { fr: "Curieux", en: "Curious" },
       wordsAndTime: { fr: "", en: "" },
       label: { fr: "Vous passiez par là", en: "Just passing by" },
       sub: {
