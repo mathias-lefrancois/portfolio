@@ -88,6 +88,10 @@ export type UiText = {
   languages: TextByLang;
   native: TextByLang;
   seeDetails: TextByLang;
+  demo: TextByLang;
+  comingSoon: TextByLang;
+  github: string;
+  gate: { title: TextByLang; subtitle: TextByLang };
 };
 
 export type Profile = {

@@ -2,9 +2,7 @@
 
 import { useLang } from "@/contexts/LanguageContext";
 import { siteContent } from "@/data/siteContent";
-
-const LINK_CLASSES =
-  "underline decoration-accent underline-offset-4 hover:decoration-2 focus-visible:outline-2 focus-visible:outline-focus";
+import { LINK_CLASSES } from "@/components/ui/linkClasses";
 
 // Contact details are the same for every door.
 export function ContactSection() {

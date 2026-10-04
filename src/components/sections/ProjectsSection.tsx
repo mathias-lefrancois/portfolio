@@ -5,6 +5,7 @@ import { siteContent } from "@/data/siteContent";
 import { formatPeriod } from "@/lib/formatDate";
 import { Check } from "lucide-react";
 import { SeeDetailsButton } from "@/components/sections/SeeDetailsButton";
+import { LINK_CLASSES } from "@/components/ui/linkClasses";
 
 type ProjectsSectionProps = {
   depth: Depth;
@@ -37,6 +38,17 @@ export function ProjectsSection({ depth }: ProjectsSectionProps) {
                   entry.endDate,
                 )}
               </p>
+              <div className="mt-1 flex gap-4 text-sm">
+                {entry.demoUrl ? (
+                  <a href={entry.demoUrl} className={LINK_CLASSES}>
+                    {siteContent.ui.demo[lang]}
+                  </a>
+                ) : (
+                  <span className="text-front-muted">
+                    {siteContent.ui.comingSoon[lang]}
+                  </span>
+                )}
+              </div>
               {depth === "summary" && (
                 <p className="mt-2 whitespace-pre-line">
                   {entry.summary[lang]}
@@ -55,7 +67,10 @@ export function ProjectsSection({ depth }: ProjectsSectionProps) {
                       <ul className="mt-1 flex flex-col gap-1 text-sm">
                         {section.items.map((item, itemIndex) => {
                           return (
-                            <li key={itemIndex} className="flex items-start gap-2">
+                            <li
+                              key={itemIndex}
+                              className="flex items-start gap-2"
+                            >
                               <Check
                                 className="mt-0.5 size-4 shrink-0 text-accent"
                                 aria-hidden="true"
