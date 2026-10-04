@@ -1,4 +1,3 @@
-import { siteContent } from "@/data/siteContent";
 import { LangToggle } from "@/components/LangToggle";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { HomeButton } from "@/components/HomeButton";
