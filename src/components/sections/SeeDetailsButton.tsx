@@ -1,0 +1,27 @@
+"use client";
+
+import { useLang } from "@/contexts/LanguageContext";
+import { useDoor } from "@/contexts/DoorContext";
+import { siteContent } from "@/data/siteContent";
+import { ArrowRightFromLine } from "lucide-react";
+
+type SeeDetailsProps = {
+  targetId: string;
+};
+
+export function SeeDetailsButton({ targetId }: SeeDetailsProps) {
+  const { lang } = useLang();
+  const { setDoor, targetRef } = useDoor();
+  return (
+    <button
+      className="mt-2 flex cursor-pointer items-center gap-1 self-start text-sm underline decoration-accent underline-offset-4 hover:decoration-2 focus-visible:outline-2 focus-visible:outline-focus"
+      onClick={() => {
+        targetRef.current = targetId;
+        setDoor("dev");
+      }}
+    >
+      {siteContent.ui.seeDetails[lang]}
+      <ArrowRightFromLine className="size-4" aria-hidden="true" />
+    </button>
+  );
+}

@@ -4,6 +4,7 @@ import type { Depth } from "@/data/types";
 import { useLang } from "@/contexts/LanguageContext";
 import { siteContent } from "@/data/siteContent";
 import { formatPeriod } from "@/lib/formatDate";
+import { SeeDetailsButton } from "@/components/sections/SeeDetailsButton";
 
 type EducationSectionProps = {
   depth: Depth;
@@ -22,7 +23,7 @@ export function EducationSection({ depth }: EducationSectionProps) {
             <article
               key={entry.id}
               id={entry.id}
-              className="flex flex-col gap-1"
+              className="flex scroll-mt-20 flex-col gap-1"
             >
               <h3 className="text-lg font-medium">{entry.title[lang]}</h3>
               <p className="text-sm text-front-muted">{entry.place}</p>
@@ -38,6 +39,9 @@ export function EducationSection({ depth }: EducationSectionProps) {
                 <p className="mt-2 whitespace-pre-line">
                   {entry.summary[lang]}
                 </p>
+              )}
+              {depth === "summary" && entry.details && (
+                <SeeDetailsButton targetId={entry.id} />
               )}
               {depth !== "base" && depth == "details" && entry.details && (
                 <p className="mt-2 text-sm">{entry.details[lang]}</p>

@@ -4,6 +4,7 @@ import { useLang } from "@/contexts/LanguageContext";
 import { siteContent } from "@/data/siteContent";
 import { formatPeriod } from "@/lib/formatDate";
 import { Check } from "lucide-react";
+import { SeeDetailsButton } from "@/components/sections/SeeDetailsButton";
 
 type ProjectsSectionProps = {
   depth: Depth;
@@ -24,7 +25,7 @@ export function ProjectsSection({ depth }: ProjectsSectionProps) {
             <article
               key={entry.id}
               id={entry.id}
-              className="flex flex-col gap-1"
+              className="flex scroll-mt-20 flex-col gap-1"
             >
               <h3 className="text-lg font-medium">{entry.name[lang]}</h3>
               <p className="text-sm text-front-muted">{entry.context[lang]}</p>
@@ -40,6 +41,9 @@ export function ProjectsSection({ depth }: ProjectsSectionProps) {
                 <p className="mt-2 whitespace-pre-line">
                   {entry.summary[lang]}
                 </p>
+              )}
+              {depth === "summary" && entry.details.length > 0 && (
+                <SeeDetailsButton targetId={entry.id} />
               )}
               {depth == "details" &&
                 entry.details.map((section, sectionIndex) => {

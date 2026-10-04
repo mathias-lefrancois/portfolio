@@ -12,6 +12,7 @@ export const siteContent: SiteContent = {
     },
     languages: { fr: "Langues", en: "Languages" },
     native: { fr: "Langue maternelle", en: "Native" },
+    seeDetails: { fr: "Voir les détails", en: "See details" },
   },
   profile: {
     name: "Mathias Lefrançois",

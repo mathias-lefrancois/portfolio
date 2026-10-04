@@ -7,6 +7,7 @@ import { ProjectsSection } from "@/components/sections/ProjectsSection";
 import { SkillsSection } from "@/components/sections/SkillsSection";
 import { ContactSection } from "@/components/sections/ContactSection";
 import { StorySection } from "@/components/sections/StorySection";
+import { useDoor } from "@/contexts/DoorContext";
 
 const STORAGE_PREFIX = "scroll-";
 
@@ -23,10 +24,18 @@ type DoorViewProps = {
 };
 
 export function DoorView({ door }: DoorViewProps) {
+  const { targetRef } = useDoor();
   useLayoutEffect(() => {
-    const position = Number(sessionStorage.getItem(STORAGE_PREFIX + door.id));
-    window.scrollTo(0, position);
-  }, [door.id]);
+    const target = targetRef.current;
+    if (target !== null) {
+      // One-shot request from "see details": it wins over the remembered position.
+      targetRef.current = null;
+      document.getElementById(target)?.scrollIntoView();
+    } else {
+      const position = Number(sessionStorage.getItem(STORAGE_PREFIX + door.id));
+      window.scrollTo(0, position);
+    }
+  }, [door.id, targetRef]);
   useEffect(() => {
     let frame: number | null = null;
     function handleScroll() {

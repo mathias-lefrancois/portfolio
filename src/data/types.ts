@@ -87,6 +87,7 @@ export type UiText = {
   present: TextByLang;
   languages: TextByLang;
   native: TextByLang;
+  seeDetails: TextByLang;
 };
 
 export type Profile = {
