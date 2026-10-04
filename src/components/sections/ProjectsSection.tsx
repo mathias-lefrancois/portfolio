@@ -48,6 +48,11 @@ export function ProjectsSection({ depth }: ProjectsSectionProps) {
                     {siteContent.ui.comingSoon[lang]}
                   </span>
                 )}
+                {entry.repoUrl && (
+                  <a href={entry.repoUrl} className={LINK_CLASSES}>
+                    {siteContent.ui.github}
+                  </a>
+                )}
               </div>
               {depth === "summary" && (
                 <p className="mt-2 whitespace-pre-line">
