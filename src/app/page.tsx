@@ -1,4 +1,4 @@
-import { DoorSwitch } from "@/components/DoorSwitch";
+import { DoorSwitch } from "@/components/doors/DoorSwitch";
 
 export default function Home() {
   return (

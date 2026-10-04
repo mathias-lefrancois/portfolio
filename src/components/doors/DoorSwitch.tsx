@@ -1,9 +1,9 @@
 "use client";
 
 import { useDoor } from "@/contexts/DoorContext";
-import { DoorGate } from "@/components/DoorGate";
+import { DoorGate } from "@/components/doors/DoorGate";
 import { siteContent } from "@/data/siteContent";
-import { DoorView } from "@/components/DoorView";
+import { DoorView } from "@/components/doors/DoorView";
 
 export function DoorSwitch() {
   const { door } = useDoor();

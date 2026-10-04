@@ -1,5 +1,5 @@
 import { siteContent } from "@/data/siteContent";
-import { DoorCard } from "@/components/DoorCard";
+import { DoorCard } from "@/components/doors/DoorCard";
 
 export function DoorGate() {
   return (

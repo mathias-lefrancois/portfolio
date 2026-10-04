@@ -1,7 +1,7 @@
-import { LangToggle } from "@/components/LangToggle";
-import { ThemeToggle } from "@/components/ThemeToggle";
-import { HomeButton } from "@/components/HomeButton";
-import { DoorToggle } from "@/components/DoorToggle";
+import { LangToggle } from "@/components/header/LangToggle";
+import { ThemeToggle } from "@/components/header/ThemeToggle";
+import { HomeButton } from "@/components/header/HomeButton";
+import { DoorToggle } from "@/components/header/DoorToggle";
 
 export function Header() {
   return (

@@ -1,6 +1,6 @@
 "use client";
 
-import { ToggleGroup } from "@/components/ToggleGroup";
+import { ToggleGroup } from "@/components/ui/ToggleGroup";
 
 import type { DoorId } from "@/data/types";
 import { siteContent } from "@/data/siteContent";

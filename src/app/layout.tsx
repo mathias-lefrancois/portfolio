@@ -5,7 +5,7 @@ import "@fontsource-variable/geist-mono";
 import "./globals.css";
 import { LanguageProvider } from "@/contexts/LanguageContext";
 import { LANG_INIT_SCRIPT, THEME_INIT_SCRIPT } from "@/lib/initScripts";
-import { Header } from "@/components/Header";
+import { Header } from "@/components/header/Header";
 import { DoorProvider } from "@/contexts/DoorContext";
 
 export const metadata: Metadata = {

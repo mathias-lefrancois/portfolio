@@ -5,7 +5,7 @@ import { THEMES, type Theme } from "@/data/types";
 import { Sun, Moon, type LucideIcon } from "lucide-react";
 import { siteContent } from "@/data/siteContent";
 import { useLang } from "@/contexts/LanguageContext";
-import { ToggleGroup } from "@/components/ToggleGroup";
+import { ToggleGroup } from "@/components/ui/ToggleGroup";
 
 const THEME_ICONS: Record<Theme, LucideIcon> = {
   light: Sun,
