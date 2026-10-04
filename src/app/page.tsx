@@ -1,9 +1,9 @@
-import { DoorGate } from "@/components/DoorGate";
+import { DoorSwitch } from "@/components/DoorSwitch";
 
 export default function Home() {
   return (
     <main>
-      <DoorGate />
+      <DoorSwitch />
     </main>
   );
 }

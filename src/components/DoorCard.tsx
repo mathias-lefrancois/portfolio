@@ -2,6 +2,7 @@
 
 import type { Door } from "@/data/types";
 import { useLang } from "@/contexts/LanguageContext";
+import { useDoor } from "@/contexts/DoorContext";
 import { Check } from "lucide-react";
 
 type DoorCardProps = {
@@ -9,6 +10,7 @@ type DoorCardProps = {
 };
 
 export function DoorCard({ door }: DoorCardProps) {
+  const { setDoor } = useDoor();
   const { lang } = useLang();
   return (
     <article
@@ -21,7 +23,10 @@ export function DoorCard({ door }: DoorCardProps) {
         </p>
       )}
       <h2 className="text-xl font-medium">
-        <button className="cursor-pointer after:absolute after:inset-0 after:rounded-md focus-visible:outline-hidden focus-visible:after:outline-2 focus-visible:after:outline-offset-4 focus-visible:after:outline-focus">
+        <button
+          onClick={() => setDoor(door.id)}
+          className="cursor-pointer after:absolute after:inset-0 after:rounded-md focus-visible:outline-hidden focus-visible:after:outline-2 focus-visible:after:outline-offset-4 focus-visible:after:outline-focus"
+        >
           {door.label[lang]}
         </button>
       </h2>
