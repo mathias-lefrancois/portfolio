@@ -1,6 +1,12 @@
 "use client";
 
-import { createContext, useContext, useState, type ReactNode } from "react";
+import {
+  createContext,
+  useContext,
+  useState,
+  useEffect,
+  type ReactNode,
+} from "react";
 import type { DoorId } from "@/data/types";
 
 type DoorContextValue = {
@@ -12,6 +18,13 @@ const DoorContext = createContext<DoorContextValue | null>(null);
 
 export function DoorProvider({ children }: { children: ReactNode }) {
   const [door, setDoor] = useState<DoorId | null>(null);
+  useEffect(() => {
+    if (door === null) {
+      delete document.documentElement.dataset.door;
+    } else {
+      document.documentElement.dataset.door = door;
+    }
+  }, [door]);
   return <DoorContext value={{ door, setDoor }}>{children}</DoorContext>;
 }
 
