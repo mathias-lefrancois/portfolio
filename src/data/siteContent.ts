@@ -35,10 +35,10 @@ export const siteContent: SiteContent = {
       id: "recruiter",
       name: { fr: "Recruteur", en: "Recruiter" },
       wordsAndTime: { fr: "", en: "" },
-      label: { fr: "Vous recrutez", en: "You're hiring" },
+      label: { fr: "Recruteur", en: "Recruiter" },
       sub: {
-        fr: "Directement vers le concret",
-        en: "Straight to the point",
+        fr: "L'essentiel en un coup d'œil",
+        en: "The essentials at a glance",
       },
       description: {
         fr: "Faits et dates, sans détour : qui je suis, ce que j'ai construit, ce que je suis capable de faire.",
@@ -66,10 +66,10 @@ export const siteContent: SiteContent = {
       id: "dev",
       name: { fr: "Développeur", en: "Developer" },
       wordsAndTime: { fr: "", en: "" },
-      label: { fr: "Vous codez", en: "You code" },
+      label: { fr: "Développeur", en: "Developer" },
       sub: {
-        fr: "Ouvre le capot",
-        en: "Open the hood",
+        fr: "Les choix techniques, en détail",
+        en: "Technical choices, in detail",
       },
       description: {
         fr: "Ce qu'il y a sous le capot : architecture, stack, et les erreurs dont j'ai appris quelque chose.",
@@ -104,10 +104,10 @@ export const siteContent: SiteContent = {
       id: "curious",
       name: { fr: "Curieux", en: "Curious" },
       wordsAndTime: { fr: "", en: "" },
-      label: { fr: "Vous passiez par là", en: "Just passing by" },
+      label: { fr: "Personne curieuse", en: "Curious person" },
       sub: {
-        fr: "Raconte-moi une histoire",
-        en: "Tell me the story",
+        fr: "L'histoire derrière le code",
+        en: "The story behind the code",
       },
       description: {
         fr: "Pas de jargon : d'où je viens, ce que je construis, et où j'aimerais aller.",
