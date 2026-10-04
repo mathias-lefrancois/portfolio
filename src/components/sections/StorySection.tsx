@@ -1,18 +1,21 @@
 "use client";
-import type { Depth } from "@/data/types";
+
 import { useLang } from "@/contexts/LanguageContext";
 import { siteContent } from "@/data/siteContent";
 
-type StorySectionProps = {
-  depth: Depth;
-};
-
-export function StorySection({ depth }: StorySectionProps) {
+// Only the curious door lists this section, so there is no depth to handle.
+export function StorySection() {
   const { lang } = useLang();
   return (
-    <section id="story">
-      <h2>{siteContent.sectionTitles.story[lang]}</h2>
-      <p>{depth}</p>
+    <section id="story" className="mx-auto max-w-3xl px-4 py-8 md:px-8">
+      <h2 className="mb-6 text-2xl font-medium">
+        {siteContent.sectionTitles.story[lang]}
+      </h2>
+      <div className="flex flex-col gap-4">
+        {siteContent.story.map((paragraph, index) => (
+          <p key={index}>{paragraph[lang]}</p>
+        ))}
+      </div>
     </section>
   );
 }

@@ -2,17 +2,72 @@
 import type { Depth } from "@/data/types";
 import { useLang } from "@/contexts/LanguageContext";
 import { siteContent } from "@/data/siteContent";
+import { formatPeriod } from "@/lib/formatDate";
+import { Check } from "lucide-react";
 
 type ProjectsSectionProps = {
   depth: Depth;
 };
 
+// Unlike the other sections, projects do not stack depth layers: their summaries
+// overlap the detail sections, so the dev view shows the details instead of the summary.
 export function ProjectsSection({ depth }: ProjectsSectionProps) {
   const { lang } = useLang();
   return (
-    <section id="projects">
-      <h2>{siteContent.sectionTitles.projects[lang]}</h2>
-      <p>{depth}</p>
+    <section id="projects" className="mx-auto max-w-3xl px-4 py-8 md:px-8">
+      <h2 className="mb-6 text-2xl font-medium">
+        {siteContent.sectionTitles.projects[lang]}
+      </h2>
+      <div className="flex flex-col gap-6">
+        {siteContent.projects.map((entry) => {
+          return (
+            <article
+              key={entry.id}
+              id={entry.id}
+              className="flex flex-col gap-1"
+            >
+              <h3 className="text-lg font-medium">{entry.name[lang]}</h3>
+              <p className="text-sm text-front-muted">{entry.context[lang]}</p>
+              <p className="text-sm text-front-muted">
+                {formatPeriod(
+                  entry.startDate,
+                  entry.ongoing,
+                  lang,
+                  entry.endDate,
+                )}
+              </p>
+              {depth === "summary" && (
+                <p className="mt-2 whitespace-pre-line">
+                  {entry.summary[lang]}
+                </p>
+              )}
+              {depth == "details" &&
+                entry.details.map((section, sectionIndex) => {
+                  return (
+                    <div key={sectionIndex} className="mt-3">
+                      <h4 className="text-sm font-medium">
+                        {section.title[lang]}
+                      </h4>
+                      <ul className="mt-1 flex flex-col gap-1 text-sm">
+                        {section.items.map((item, itemIndex) => {
+                          return (
+                            <li key={itemIndex} className="flex items-start gap-2">
+                              <Check
+                                className="mt-0.5 size-4 shrink-0 text-accent"
+                                aria-hidden="true"
+                              />
+                              {item[lang]}
+                            </li>
+                          );
+                        })}
+                      </ul>
+                    </div>
+                  );
+                })}
+            </article>
+          );
+        })}
+      </div>
     </section>
   );
 }

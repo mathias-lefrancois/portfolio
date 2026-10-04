@@ -1,7 +1,9 @@
 "use client";
+
 import type { Depth } from "@/data/types";
 import { useLang } from "@/contexts/LanguageContext";
 import { siteContent } from "@/data/siteContent";
+import { formatPeriod } from "@/lib/formatDate";
 
 type EducationSectionProps = {
   depth: Depth;
@@ -10,9 +12,40 @@ type EducationSectionProps = {
 export function EducationSection({ depth }: EducationSectionProps) {
   const { lang } = useLang();
   return (
-    <section id="education">
-      <h2>{siteContent.sectionTitles.education[lang]}</h2>
-      <p>{depth}</p>
+    <section id="education" className="mx-auto max-w-3xl px-4 py-8 md:px-8">
+      <h2 className="mb-6 text-2xl font-medium">
+        {siteContent.sectionTitles.education[lang]}
+      </h2>
+      <div className="flex flex-col gap-6">
+        {siteContent.education.map((entry) => {
+          return (
+            <article
+              key={entry.id}
+              id={entry.id}
+              className="flex flex-col gap-1"
+            >
+              <h3 className="text-lg font-medium">{entry.title[lang]}</h3>
+              <p className="text-sm text-front-muted">{entry.place}</p>
+              <p className="text-sm text-front-muted">
+                {formatPeriod(
+                  entry.startDate,
+                  entry.ongoing,
+                  lang,
+                  entry.endDate,
+                )}
+              </p>
+              {depth !== "base" && (
+                <p className="mt-2 whitespace-pre-line">
+                  {entry.summary[lang]}
+                </p>
+              )}
+              {depth !== "base" && depth == "details" && entry.details && (
+                <p className="mt-2 text-sm">{entry.details[lang]}</p>
+              )}
+            </article>
+          );
+        })}
+      </div>
     </section>
   );
 }

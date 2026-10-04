@@ -85,6 +85,8 @@ export type Contact = {
 export type UiText = {
   theme: Record<Theme, TextByLang>;
   present: TextByLang;
+  languages: TextByLang;
+  native: TextByLang;
 };
 
 export type Profile = {

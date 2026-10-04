@@ -10,6 +10,8 @@ export const siteContent: SiteContent = {
       fr: "aujourd'hui",
       en: "Present",
     },
+    languages: { fr: "Langues", en: "Languages" },
+    native: { fr: "Langue maternelle", en: "Native" },
   },
   profile: {
     name: "Mathias Lefrançois",
