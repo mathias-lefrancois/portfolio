@@ -6,6 +6,7 @@ import "./globals.css";
 import { LanguageProvider } from "@/contexts/LanguageContext";
 import { LANG_INIT_SCRIPT, THEME_INIT_SCRIPT } from "@/lib/initScripts";
 import { Header } from "@/components/Header";
+import { DoorProvider } from "@/contexts/DoorContext";
 
 export const metadata: Metadata = {
   title: "Portfolio",
@@ -21,8 +22,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       </head>
       <body className="min-h-full flex flex-col">
         <LanguageProvider>
-          <Header />
-          {children}
+          <DoorProvider>
+            <Header />
+            {children}
+          </DoorProvider>
         </LanguageProvider>
         <Script
           src="https://cloud.umami.is/script.js"
