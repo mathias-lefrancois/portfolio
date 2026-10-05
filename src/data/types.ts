@@ -16,6 +16,8 @@ export type CodeLang = "ts" | "sql" | "java" | "python";
 export type Snippet = {
   lang: CodeLang;
   source: string;
+  file: string;
+  startLine: number;
 };
 
 export type DetailItem = TextByLang & { code?: Snippet };

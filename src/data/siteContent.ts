@@ -212,6 +212,8 @@ export const siteContent: SiteContent = {
                 source: `function quoteIdent(name: string): string {
   return \`"\${name.replace(/"/g, '""')}"\`;
 }`,
+                file: "lib/sql.ts",
+                startLine: 8,
               },
             },
             {
