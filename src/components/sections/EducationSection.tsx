@@ -25,7 +25,8 @@ export function EducationSection({ depth }: EducationSectionProps) {
             <article
               key={entry.id}
               id={entry.id}
-              className="flex scroll-mt-20 flex-col gap-1"
+              tabIndex={-1} // focusable by "see details", not by Tab
+              className="flex scroll-mt-20 flex-col gap-1 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-focus"
             >
               <h3 className="text-lg font-medium">{entry.title[lang]}</h3>
               <p className="text-sm text-front-muted">{entry.place}</p>

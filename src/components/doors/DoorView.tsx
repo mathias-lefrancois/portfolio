@@ -1,13 +1,19 @@
 "use client";
 
 import type { Door, SectionId, Depth } from "@/data/types";
-import { useEffect, useLayoutEffect, type ComponentType } from "react";
+import {
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  type ComponentType,
+} from "react";
 import { EducationSection } from "@/components/sections/EducationSection";
 import { ProjectsSection } from "@/components/sections/ProjectsSection";
 import { SkillsSection } from "@/components/sections/SkillsSection";
 import { ContactSection } from "@/components/sections/ContactSection";
 import { StorySection } from "@/components/sections/StorySection";
 import { useDoor } from "@/contexts/DoorContext";
+import { useLang } from "@/contexts/LanguageContext";
 
 // One door's view: its sections, in its order and depth.
 
@@ -28,16 +34,23 @@ type DoorViewProps = {
 
 export function DoorView({ door }: DoorViewProps) {
   const { targetRef } = useDoor();
+  const { lang } = useLang();
+  const headingRef = useRef<HTMLHeadingElement>(null);
   // Layout effect: scroll before paint, no visible jump.
   useLayoutEffect(() => {
     const target = targetRef.current;
     if (target !== null) {
       // "See details" target wins over the saved position.
       targetRef.current = null;
-      document.getElementById(target)?.scrollIntoView();
+      const entry = document.getElementById(target);
+      entry?.scrollIntoView();
+      // Keyboard users go on from the entry, not from the header.
+      entry?.focus({ preventScroll: true });
     } else {
       const position = Number(sessionStorage.getItem(STORAGE_PREFIX + door.id));
       window.scrollTo(0, position);
+      // Announces the new view; preventScroll keeps the restored position.
+      headingRef.current?.focus({ preventScroll: true });
     }
   }, [door.id, targetRef]);
   // Save the position, at most once per frame.
@@ -64,6 +77,10 @@ export function DoorView({ door }: DoorViewProps) {
   }, [door.id]);
   return (
     <div>
+      {/* Screen readers only: the header switch already shows the door. */}
+      <h1 ref={headingRef} tabIndex={-1} className="sr-only">
+        {door.label[lang]}
+      </h1>
       {door.sections.map((id) => {
         const Section = SECTIONS[id];
         return <Section key={id} depth={door.depth} />;
