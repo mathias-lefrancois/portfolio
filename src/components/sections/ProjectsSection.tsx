@@ -5,6 +5,7 @@ import { siteContent } from "@/data/siteContent";
 import { formatPeriod } from "@/lib/formatDate";
 import { Check } from "lucide-react";
 import { SeeDetailsButton } from "@/components/sections/SeeDetailsButton";
+import { CodeBlock } from "@/components/ui/CodeBlock";
 import { LINK_CLASSES } from "@/components/ui/linkClasses";
 
 type ProjectsSectionProps = {
@@ -81,7 +82,12 @@ export function ProjectsSection({ depth }: ProjectsSectionProps) {
                                 className="mt-0.5 size-4 shrink-0 text-accent"
                                 aria-hidden="true"
                               />
-                              {item[lang]}
+                              <div className="flex min-w-0 flex-1 flex-col gap-2">
+                                {item[lang]}
+                                {item.code != undefined && (
+                                  <CodeBlock code={item.code} />
+                                )}
+                              </div>
                             </li>
                           );
                         })}

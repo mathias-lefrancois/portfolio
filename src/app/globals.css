@@ -69,3 +69,46 @@ body {
 html.lang-pending body > * {
   visibility: hidden;
 }
+
+/* Code snippets. Shiki writes the HTML, so its elements get plain CSS:
+   no Tailwind classes can reach them. */
+
+/* Shiki only sets --shiki-light and --shiki-dark; the theme picks one. */
+.shiki,
+.shiki span {
+  color: var(--shiki-light);
+}
+
+[data-theme="dark"] .shiki,
+[data-theme="dark"] .shiki span {
+  color: var(--shiki-dark);
+}
+
+/* The <pre> scrolls, not the page; Shiki gives it tabindex="0" for that. */
+.shiki {
+  overflow-x: auto;
+  padding-block: 0.75rem;
+  padding-inline-end: 1rem;
+}
+
+/* Inside the box: the figure border would hide an outer ring. */
+.shiki:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: -2px;
+}
+
+/* Line numbers. The counter starts at startLine - 1 (inline style in
+   CodeBlock) because each line adds 1 before showing it. Generated content
+   is neither highlighted nor copied with the code. */
+.shiki .line {
+  counter-increment: line;
+}
+
+.shiki .line::before {
+  content: counter(line);
+  display: inline-block;
+  width: 3ch;
+  margin-inline: 1rem;
+  text-align: right;
+  color: var(--front-muted);
+}
