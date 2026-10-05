@@ -206,6 +206,13 @@ export const siteContent: SiteContent = {
             {
               fr: "Tous les identifiants sont échappés avant d'entrer dans le SQL : un nom de table ne peut pas injecter de code",
               en: "Every identifier is escaped before it reaches the SQL, so a table name cannot inject code",
+              // Lines start at column 0: a template literal keeps every space.
+              code: {
+                lang: "ts",
+                source: `function quoteIdent(name: string): string {
+  return \`"\${name.replace(/"/g, '""')}"\`;
+}`,
+              },
             },
             {
               fr: "La génération SQL et la validation vivent dans leurs propres fichiers, séparées de l'interface",

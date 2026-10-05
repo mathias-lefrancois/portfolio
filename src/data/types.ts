@@ -9,6 +9,17 @@ export const LANGUAGES_NAMES: Record<Lang, string> = {
   en: "English",
 };
 
+export type LangLevel = "A1" | "A2" | "B1" | "B2" | "C1" | "C2" | "Native";
+
+export type CodeLang = "ts" | "sql" | "java" | "python";
+
+export type Snippet = {
+  lang: CodeLang;
+  source: string;
+};
+
+export type DetailItem = TextByLang & { code?: Snippet };
+
 export const THEMES = ["light", "dark"] as const;
 export type Theme = (typeof THEMES)[number];
 
@@ -18,7 +29,7 @@ export type IsoDate = string; // "2026-04" or "2027-01-18"
 
 export type DetailSection = {
   title: TextByLang;
-  items: TextByLang[];
+  items: DetailItem[];
 };
 
 export type Project = {
@@ -76,8 +87,6 @@ export type SkillGroup = {
   label: TextByLang;
   items: string[];
 };
-
-export type LangLevel = "A1" | "A2" | "B1" | "B2" | "C1" | "C2" | "Native";
 
 export type LanguageSkill = {
   id: string;
