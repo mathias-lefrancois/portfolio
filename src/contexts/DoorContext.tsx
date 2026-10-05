@@ -11,10 +11,12 @@ import {
 } from "react";
 import type { DoorId } from "@/data/types";
 
+// Active door, shared by the header, the gate and the views.
+
 type DoorContextValue = {
-  door: DoorId | null;
+  door: DoorId | null; // null: gate shown
   setDoor: (door: DoorId | null) => void;
-  targetRef: RefObject<string | null>;
+  targetRef: RefObject<string | null>; // one-shot scroll target for "see details"
 };
 
 const DoorContext = createContext<DoorContextValue | null>(null);
@@ -22,6 +24,7 @@ const DoorContext = createContext<DoorContextValue | null>(null);
 export function DoorProvider({ children }: { children: ReactNode }) {
   const targetRef = useRef<string | null>(null);
   const [door, setDoor] = useState<DoorId | null>(null);
+  // Lets CSS tint the whole page with the door color.
   useEffect(() => {
     if (door === null) {
       delete document.documentElement.dataset.door;

@@ -19,7 +19,7 @@ export function ContactSection() {
             {email}
           </a>
         </li>
-        {/* Brand names read the same in every language, so they are not in the data. */}
+        {/* Brand names: not translated, so not in the data. */}
         <li>
           <a href={githubUrl} className={LINK_CLASSES}>
             GitHub

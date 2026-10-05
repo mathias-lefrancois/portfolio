@@ -6,6 +6,8 @@ import { siteContent } from "@/data/siteContent";
 import { formatPeriod } from "@/lib/formatDate";
 import { SeeDetailsButton } from "@/components/sections/SeeDetailsButton";
 
+// Education, layered by depth: facts, then summary, then details.
+
 type EducationSectionProps = {
   depth: Depth;
 };

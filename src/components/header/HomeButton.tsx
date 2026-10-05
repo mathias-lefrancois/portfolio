@@ -2,6 +2,8 @@
 import { useDoor } from "@/contexts/DoorContext";
 import { siteContent } from "@/data/siteContent";
 
+// Name as home button: back to the gate.
+
 export function HomeButton() {
   const { setDoor } = useDoor();
   return (

@@ -1,4 +1,6 @@
 import type { Lang } from "@/data/types";
+
+// Saved choice, else browser language, else English.
 export function detectLang(stored: string | null, browserLang: string): Lang {
   if (stored === "fr" || stored === "en") {
     return stored;

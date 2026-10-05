@@ -5,6 +5,8 @@ import { useLang } from "@/contexts/LanguageContext";
 import { useDoor } from "@/contexts/DoorContext";
 import { Check } from "lucide-react";
 
+// One door of the gate; the whole card selects it.
+
 type DoorCardProps = {
   door: Door;
 };
@@ -13,6 +15,7 @@ export function DoorCard({ door }: DoorCardProps) {
   const { setDoor } = useDoor();
   const { lang } = useLang();
   return (
+    // data-door gives the card its door color.
     <article
       data-door={door.id}
       className="relative flex flex-col gap-3 rounded-md border border-accent bg-surface p-6"
@@ -23,6 +26,7 @@ export function DoorCard({ door }: DoorCardProps) {
         </p>
       )}
       <h2 className="text-xl font-medium">
+        {/* after: overlay stretches the click area over the whole card. */}
         <button
           onClick={() => setDoor(door.id)}
           className="cursor-pointer after:absolute after:inset-0 after:rounded-md focus-visible:outline-hidden focus-visible:after:outline-2 focus-visible:after:outline-offset-4 focus-visible:after:outline-focus"

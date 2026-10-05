@@ -10,6 +10,8 @@ import {
 import type { Lang } from "@/data/types";
 import { detectLang } from "@/lib/detectLang";
 
+// Site language: detection, saved choice, <html lang>.
+
 const STORAGE_KEY = "lang";
 
 type LangContextValue = {
@@ -25,13 +27,13 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     const localLang: string | null = localStorage.getItem(STORAGE_KEY);
     const navigatorLang: string = navigator.language;
-    // localStorage and navigator only exist in the browser, not during the static build,
-    // so the language can only be read here, once, after the first render.
+    // Browser-only APIs, absent at build time: read once, after the first render.
     /* eslint-disable react-hooks/set-state-in-effect */
     setLang(detectLang(localLang, navigatorLang));
     setReady(true);
     /* eslint-enable react-hooks/set-state-in-effect */
   }, []);
+  // Read by screen readers and search engines.
   useEffect(() => {
     document.documentElement.lang = lang;
   }, [lang]);
@@ -39,6 +41,7 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
     setLang(newLang);
     localStorage.setItem(STORAGE_KEY, newLang);
   }
+  // Show the page once the language is applied.
   useEffect(() => {
     if (ready) {
       document.documentElement.classList.remove("lang-pending");

@@ -7,6 +7,8 @@ import { siteContent } from "@/data/siteContent";
 import { useLang } from "@/contexts/LanguageContext";
 import { ToggleGroup } from "@/components/ui/ToggleGroup";
 
+// Light / dark switch.
+
 const THEME_ICONS: Record<Theme, LucideIcon> = {
   light: Sun,
   dark: Moon,

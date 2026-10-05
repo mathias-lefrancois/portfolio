@@ -1,5 +1,9 @@
+// Content model: every type behind siteContent.
+
+// Arrays are the source; types are derived from them.
 export const LANGS = ["fr", "en"] as const;
 export type Lang = (typeof LANGS)[number];
+// Each language written in itself.
 export const LANGUAGES_NAMES: Record<Lang, string> = {
   fr: "Français",
   en: "English",
@@ -10,7 +14,7 @@ export type Theme = (typeof THEMES)[number];
 
 export type TextByLang = Record<Lang, string>;
 
-export type IsoDate = string;
+export type IsoDate = string; // "2026-04" or "2027-01-18"
 
 export type DetailSection = {
   title: TextByLang;
@@ -24,13 +28,14 @@ export type Project = {
   summary: TextByLang;
   details: DetailSection[];
   stack: string[];
-  demoUrl?: string;
+  demoUrl?: string; // absent: "coming soon"
   repoUrl: string;
   startDate: IsoDate;
   endDate?: IsoDate;
-  ongoing: boolean;
+  ongoing: boolean; // no endDate and false: single date
 };
 
+// base: facts only; summary: + summary; details: everything.
 export type Depth = "base" | "summary" | "details";
 
 export type SectionId =
@@ -45,15 +50,15 @@ export type DoorId = (typeof DOORS)[number];
 
 export type Door = {
   id: DoorId;
-  name: TextByLang;
-  wordsAndTime: TextByLang;
+  name: TextByLang; // short, for the header switch
+  wordsAndTime: TextByLang; // empty: hidden
   label: TextByLang;
   sub: TextByLang;
   description: TextByLang;
   checks: TextByLang[];
-  sample: TextByLang;
+  sample: TextByLang; // empty: hidden
   depth: Depth;
-  sections: SectionId[];
+  sections: SectionId[]; // display order
 };
 
 export type Education = {
@@ -94,7 +99,7 @@ export type UiText = {
   seeDetails: TextByLang;
   demo: TextByLang;
   comingSoon: TextByLang;
-  github: string;
+  github: string; // brand name, not translated
   gate: { title: TextByLang; subtitle: TextByLang };
   cv: { button: string; title: TextByLang; close: TextByLang };
 };

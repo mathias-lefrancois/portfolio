@@ -9,8 +9,11 @@ import { ContactSection } from "@/components/sections/ContactSection";
 import { StorySection } from "@/components/sections/StorySection";
 import { useDoor } from "@/contexts/DoorContext";
 
+// One door's view: its sections, in its order and depth.
+
 const STORAGE_PREFIX = "scroll-";
 
+// Same props for all, so any section fits any door.
 const SECTIONS: Record<SectionId, ComponentType<{ depth: Depth }>> = {
   education: EducationSection,
   projects: ProjectsSection,
@@ -25,10 +28,11 @@ type DoorViewProps = {
 
 export function DoorView({ door }: DoorViewProps) {
   const { targetRef } = useDoor();
+  // Layout effect: scroll before paint, no visible jump.
   useLayoutEffect(() => {
     const target = targetRef.current;
     if (target !== null) {
-      // One-shot request from "see details": it wins over the remembered position.
+      // "See details" target wins over the saved position.
       targetRef.current = null;
       document.getElementById(target)?.scrollIntoView();
     } else {
@@ -36,6 +40,7 @@ export function DoorView({ door }: DoorViewProps) {
       window.scrollTo(0, position);
     }
   }, [door.id, targetRef]);
+  // Save the position, at most once per frame.
   useEffect(() => {
     let frame: number | null = null;
     function handleScroll() {
@@ -51,6 +56,7 @@ export function DoorView({ door }: DoorViewProps) {
     window.addEventListener("scroll", handleScroll);
     return () => {
       window.removeEventListener("scroll", handleScroll);
+      // A pending frame would save under the wrong door.
       if (frame !== null) {
         cancelAnimationFrame(frame);
       }

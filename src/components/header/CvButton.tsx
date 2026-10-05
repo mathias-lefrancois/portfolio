@@ -6,14 +6,15 @@ import { LANGS, LANGUAGES_NAMES } from "@/data/types";
 import { useRef } from "react";
 import { FileText, X } from "lucide-react";
 
+// CV button and its language dialog (native <dialog>).
+
 export function CvButton() {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const { lang } = useLang();
 
   function openDialog() {
     dialogRef.current?.showModal();
-    // React's autoFocus only focuses on mount, while the dialog is still closed,
-    // so the current language is focused by hand once the dialog is open.
+    // Site language preselected. Not autoFocus: React runs it on mount, dialog closed.
     dialogRef.current
       ?.querySelector<HTMLElement>('[aria-current="true"]')
       ?.focus();
@@ -21,26 +22,30 @@ export function CvButton() {
 
   return (
     <>
-      {/* Same frame as the toggle groups next to it, so the header reads as one row of controls. */}
+      {/* Same frame as the toggles next to it. */}
       <div className="flex rounded-md border border-border p-0.5">
         <button
           onClick={openDialog}
           className="flex cursor-pointer items-center gap-1 rounded border border-transparent px-1 py-1 text-sm text-front-muted hover:text-front focus-visible:outline-2 focus-visible:outline-focus sm:px-2"
         >
           <FileText className="size-4" aria-hidden="true" />
-          {/* Hidden on phones to fit the header, but still read by screen readers. */}
+          {/* Hidden on phones, still read by screen readers. */}
           <span className="sr-only sm:not-sr-only">
             {siteContent.ui.cv.button}
           </span>
         </button>
       </div>
       <dialog
+        // Backdrop clicks land on <dialog> itself.
         onClick={(event) => {
-          if (event.target === event.currentTarget) dialogRef.current?.close();
+          if (event.target === event.currentTarget) {
+            dialogRef.current?.close();
+          }
         }}
         ref={dialogRef}
         className="m-auto w-[calc(100%-2rem)] max-w-sm rounded-md border border-border bg-surface p-0 text-front backdrop:bg-black/60 backdrop:backdrop-blur-sm"
       >
+        {/* Padding here, not on <dialog>: inner clicks hit a child. */}
         <div className="flex flex-col gap-5 p-6">
           <div className="flex items-center justify-between gap-6">
             <h2 className="text-lg font-medium">

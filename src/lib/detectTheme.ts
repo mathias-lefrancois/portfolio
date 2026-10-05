@@ -1,4 +1,6 @@
 import type { Theme } from "@/data/types";
+
+// Saved choice, else system preference, else light.
 export function detectTheme(
   stored: string | null,
   prefersDark: boolean,

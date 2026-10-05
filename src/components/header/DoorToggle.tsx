@@ -13,6 +13,8 @@ import {
 import { useLang } from "@/contexts/LanguageContext";
 import { useDoor } from "@/contexts/DoorContext";
 
+// Door switch in the header, once a door is chosen.
+
 const DOOR_ICONS: Record<DoorId, LucideIcon> = {
   recruiter: BriefcaseBusiness,
   dev: Terminal,
@@ -30,6 +32,7 @@ export function DoorToggle() {
       content: (
         <span className="flex items-center gap-1.5">
           <Icon className="size-4" aria-hidden="true" />
+          {/* Icon only below md, to fit the header. */}
           <span className="hidden md:inline">{doorData.name[lang]}</span>
         </span>
       ),

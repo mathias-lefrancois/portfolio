@@ -4,6 +4,8 @@ import { useLang } from "@/contexts/LanguageContext";
 import { LANGS } from "@/data/types";
 import { ToggleGroup } from "@/components/ui/ToggleGroup";
 
+// FR / EN switch.
+
 export function LangToggle() {
   const { lang, setLang } = useLang();
   const options = LANGS.map((code) => ({

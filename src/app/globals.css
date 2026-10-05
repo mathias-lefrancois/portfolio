@@ -1,5 +1,6 @@
 @import "tailwindcss";
 
+/* Theme tokens, light by default. */
 :root {
   --back: var(--color-mist-50);
   --front: var(--color-mist-900);
@@ -14,6 +15,7 @@
   --curious: var(--color-blue-500);
 }
 
+/* Dark overrides; data-theme is set by the init script. */
 [data-theme="dark"] {
   --back: var(--color-mist-950);
   --front: var(--color-mist-50);
@@ -28,6 +30,7 @@
   --curious: var(--color-blue-500);
 }
 
+/* Door color replaces accent inside the element (card or whole page). */
 [data-door="recruiter"] {
   --accent: var(--recruiter);
 }
@@ -40,6 +43,7 @@
   --accent: var(--curious);
 }
 
+/* inline: utilities read var(--x) directly, so local overrides work. */
 @theme inline {
   --font-sans: "Oxanium Variable", sans-serif;
   --font-mono: "Geist Mono Variable", monospace;
@@ -61,6 +65,7 @@ body {
   color: var(--front);
 }
 
+/* Set by the language init script until the language is applied. */
 html.lang-pending body > * {
   visibility: hidden;
 }

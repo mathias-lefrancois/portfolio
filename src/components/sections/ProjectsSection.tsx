@@ -11,8 +11,7 @@ type ProjectsSectionProps = {
   depth: Depth;
 };
 
-// Unlike the other sections, projects do not stack depth layers: their summaries
-// overlap the detail sections, so the dev view shows the details instead of the summary.
+// Projects. Unlike other sections, details replace the summary (they overlap).
 export function ProjectsSection({ depth }: ProjectsSectionProps) {
   const { lang } = useLang();
   return (
@@ -39,6 +38,7 @@ export function ProjectsSection({ depth }: ProjectsSectionProps) {
                 )}
               </p>
               <div className="mt-1 flex gap-4 text-sm">
+                {/* No demo yet: "coming soon". */}
                 {entry.demoUrl ? (
                   <a href={entry.demoUrl} className={LINK_CLASSES}>
                     {siteContent.ui.demo[lang]}

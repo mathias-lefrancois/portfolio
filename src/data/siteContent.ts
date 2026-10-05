@@ -1,5 +1,7 @@
 import type { SiteContent } from "@/data/types";
 
+// All site text and facts, both languages side by side.
+
 export const siteContent: SiteContent = {
   ui: {
     theme: {

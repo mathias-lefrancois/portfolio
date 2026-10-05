@@ -1,14 +1,17 @@
 import type { IsoDate, Lang } from "@/data/types";
 import { siteContent } from "@/data/siteContent";
 
+// ISO dates shown in the visitor's language.
+
 function formatDate(date: IsoDate, lang: Lang): string {
   return new Intl.DateTimeFormat(lang, {
     month: "short",
     year: "numeric",
-    timeZone: "UTC",
+    timeZone: "UTC", // else "2026-04" shows as March west of UTC
   }).format(new Date(date));
 }
 
+// Range, ongoing period, or single date.
 export function formatPeriod(
   start: IsoDate,
   ongoing: boolean,

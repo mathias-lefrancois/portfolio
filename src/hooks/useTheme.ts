@@ -2,6 +2,8 @@ import { useSyncExternalStore, useEffect } from "react";
 import type { Theme } from "@/data/types";
 import { detectTheme } from "@/lib/detectTheme";
 
+// Theme from storage and system preference; no Provider needed.
+
 const STORAGE_KEY = "theme";
 const DARK_QUERY = "(prefers-color-scheme: dark)";
 
@@ -11,10 +13,12 @@ function getTheme(): Theme {
   return detectTheme(localTheme, prefersDark);
 }
 
+// Static build: no browser to ask.
 function getServerTheme(): Theme {
   return "light";
 }
 
+// Re-read on system change, another tab, or setTheme.
 function subscribe(callback: () => void) {
   const media = window.matchMedia(DARK_QUERY);
   media.addEventListener("change", callback);
@@ -34,6 +38,7 @@ export function useTheme() {
     getServerTheme,
   );
   useEffect(() => {
+    // getTheme(), not currentTheme: during hydration it is still the server value.
     document.documentElement.dataset.theme = getTheme();
   }, [currentTheme]);
   return currentTheme;
@@ -41,5 +46,6 @@ export function useTheme() {
 
 export function setTheme(newTheme: Theme): void {
   localStorage.setItem(STORAGE_KEY, newTheme);
+  // "storage" never fires in the same tab, hence a custom event.
   window.dispatchEvent(new Event("themechange"));
 }

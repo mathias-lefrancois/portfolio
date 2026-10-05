@@ -1,5 +1,7 @@
 import type { ReactNode } from "react";
 
+// Generic segmented switch, shared by the header toggles.
+
 type ToggleGroupProps<T extends string> = {
   options: { value: T; label: string; content: ReactNode }[];
   value: T;

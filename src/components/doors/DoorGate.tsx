@@ -4,6 +4,8 @@ import { siteContent } from "@/data/siteContent";
 import { DoorCard } from "@/components/doors/DoorCard";
 import { useLang } from "@/contexts/LanguageContext";
 
+// Landing screen: the question and the three doors.
+
 export function DoorGate() {
   const { lang } = useLang();
   return (
