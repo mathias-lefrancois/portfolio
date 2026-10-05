@@ -1,5 +1,9 @@
 export const LANGS = ["fr", "en"] as const;
 export type Lang = (typeof LANGS)[number];
+export const LANGUAGES_NAMES: Record<Lang, string> = {
+  fr: "Français",
+  en: "English",
+};
 
 export const THEMES = ["light", "dark"] as const;
 export type Theme = (typeof THEMES)[number];
@@ -21,7 +25,7 @@ export type Project = {
   details: DetailSection[];
   stack: string[];
   demoUrl?: string;
-  repoUrl?: string;
+  repoUrl: string;
   startDate: IsoDate;
   endDate?: IsoDate;
   ongoing: boolean;
@@ -92,6 +96,7 @@ export type UiText = {
   comingSoon: TextByLang;
   github: string;
   gate: { title: TextByLang; subtitle: TextByLang };
+  cv: { button: string; title: TextByLang; close: TextByLang };
 };
 
 export type Profile = {
@@ -109,4 +114,5 @@ export type SiteContent = {
   contact: Contact;
   sectionTitles: Record<SectionId, TextByLang>;
   story: TextByLang[];
+  cvFiles: Record<Lang, string>;
 };

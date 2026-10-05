@@ -7,7 +7,7 @@ export function HomeButton() {
   return (
     <button
       onClick={() => setDoor(null)}
-      className="cursor-pointer font-medium focus-visible:outline-2 focus-visible:outline-focus"
+      className="cursor-pointer text-sm font-medium focus-visible:outline-2 focus-visible:outline-focus sm:text-base"
     >
       {siteContent.profile.name}
     </button>

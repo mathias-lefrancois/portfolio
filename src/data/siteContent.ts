@@ -26,6 +26,17 @@ export const siteContent: SiteContent = {
         en: "The site adapts to your answer: only the order and the level of detail change.",
       },
     },
+    cv: {
+      button: "CV",
+      title: {
+        fr: "Dans quelle langue ?",
+        en: "Which language?",
+      },
+      close: {
+        fr: "Fermer",
+        en: "Close",
+      },
+    },
   },
   profile: {
     name: "Mathias Lefrançois",
@@ -583,4 +594,8 @@ export const siteContent: SiteContent = {
       en: "TODO",
     },
   ],
+  cvFiles: {
+    fr: "/CV-Lefrancois-Mathias-fr.pdf",
+    en: "/CV-Lefrancois-Mathias-en.pdf",
+  },
 };
