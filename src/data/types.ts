@@ -109,9 +109,17 @@ export type Profile = {
   name: string;
 };
 
+// French only: Google and link previews read the static HTML.
+export type Meta = {
+  siteUrl: string;
+  title: string;
+  description: string;
+};
+
 export type SiteContent = {
   ui: UiText;
   profile: Profile;
+  meta: Meta;
   doors: Door[];
   projects: Project[];
   education: Education[];

@@ -7,12 +7,26 @@ import { LanguageProvider } from "@/contexts/LanguageContext";
 import { LANG_INIT_SCRIPT, THEME_INIT_SCRIPT } from "@/lib/initScripts";
 import { Header } from "@/components/header/Header";
 import { DoorProvider } from "@/contexts/DoorContext";
+import { siteContent } from "@/data/siteContent";
 
 // Root layout: providers, header and pre-paint scripts.
 
+const { siteUrl, title, description } = siteContent.meta;
+
 export const metadata: Metadata = {
-  title: "Portfolio",
-  description: "Portfolio Mathias Lefrançois",
+  // Turns relative URLs (og:url) into absolute ones.
+  metadataBase: new URL(siteUrl),
+  title,
+  description,
+  // Link previews (LinkedIn, messaging apps).
+  openGraph: {
+    title,
+    description,
+    url: "/",
+    siteName: siteContent.profile.name,
+    locale: "fr_FR",
+    type: "website",
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

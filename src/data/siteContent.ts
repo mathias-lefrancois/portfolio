@@ -44,6 +44,12 @@ export const siteContent: SiteContent = {
   profile: {
     name: "Mathias Lefrançois",
   },
+  meta: {
+    siteUrl: "https://mathiaslefrancois.fr",
+    title: "Mathias Lefrançois · Portfolio",
+    description:
+      "Portfolio de Mathias Lefrançois, étudiant en BUT Informatique à Bordeaux : Draft-SQL et autres projets, parcours et compétences.",
+  },
   doors: [
     {
       id: "recruiter",
