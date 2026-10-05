@@ -96,6 +96,7 @@ export type UiText = {
   present: TextByLang;
   languages: TextByLang;
   native: TextByLang;
+  home: TextByLang;
   seeDetails: TextByLang;
   demo: TextByLang;
   comingSoon: TextByLang;

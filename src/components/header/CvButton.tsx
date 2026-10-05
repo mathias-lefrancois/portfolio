@@ -26,7 +26,7 @@ export function CvButton() {
       <div className="flex rounded-md border border-border p-0.5">
         <button
           onClick={openDialog}
-          className="flex cursor-pointer items-center gap-1 rounded border border-transparent px-1 py-1 text-sm text-front-muted hover:text-front focus-visible:outline-2 focus-visible:outline-focus sm:px-2"
+          className="flex cursor-pointer items-center gap-1 rounded border border-transparent px-1 py-1 text-sm text-front-muted hover:text-front focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus sm:px-2"
         >
           <FileText className="size-4" aria-hidden="true" />
           {/* Hidden on phones, still read by screen readers. */}
@@ -66,6 +66,7 @@ export function CvButton() {
                   href={siteContent.cvFiles[code]}
                   target="_blank"
                   rel="noopener noreferrer"
+                  lang={code} // "English" read in English, even on the French site
                   aria-current={code === lang ? "true" : undefined}
                   onClick={() => dialogRef.current?.close()}
                   className="block rounded-md border border-border px-4 py-3 text-center hover:border-accent focus-visible:outline-2 focus-visible:outline-focus aria-current:border-accent"

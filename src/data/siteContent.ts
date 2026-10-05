@@ -14,6 +14,7 @@ export const siteContent: SiteContent = {
     },
     languages: { fr: "Langues", en: "Languages" },
     native: { fr: "Langue maternelle", en: "Native" },
+    home: { fr: "retour aux portes", en: "back to the doors" },
     seeDetails: { fr: "Voir les détails", en: "See details" },
     demo: { fr: "Démo", en: "Demo" },
     comingSoon: { fr: "Prochainement...", en: "Coming soon..." },
