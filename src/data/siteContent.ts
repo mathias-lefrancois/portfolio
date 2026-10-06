@@ -480,6 +480,7 @@ public ISalle faitSonChoix(Collection<ISalle> sallesAccessibles) {
       demo: {
         kind: "video",
         src: { fr: "/video/galerie-fr.mp4", en: "/video/galerie-en.mp4" },
+        poster: { fr: "/video/galerie-fr.jpg", en: "/video/galerie-en.jpg" },
       },
       repoUrl: "https://github.com/Mathzecatt/L1_Web",
       startDate: "2026-02",

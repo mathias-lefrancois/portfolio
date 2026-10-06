@@ -7,6 +7,7 @@ import { Check } from "lucide-react";
 import { SeeDetailsButton } from "@/components/sections/SeeDetailsButton";
 import { CodeBlock } from "@/components/ui/CodeBlock";
 import { LINK_CLASSES } from "@/components/ui/linkClasses";
+import { VideoDemoButton } from "./VideoDemoButton";
 
 type ProjectsSectionProps = {
   depth: Depth;
@@ -50,6 +51,13 @@ export function ProjectsSection({ depth }: ProjectsSectionProps) {
                   <a href={entry.demo.url} className={LINK_CLASSES}>
                     {siteContent.ui.demo[lang]}
                   </a>
+                )}
+                {entry.demo && entry.demo.kind == "video" && (
+                  <VideoDemoButton
+                    src={entry.demo.src}
+                    poster={entry.demo.poster}
+                    title={entry.name[lang]}
+                  />
                 )}
                 {entry.repoUrl && (
                   <a href={entry.repoUrl} className={LINK_CLASSES}>

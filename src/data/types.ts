@@ -34,7 +34,9 @@ export type DetailSection = {
   items: DetailItem[];
 };
 
-type Demo = { kind: "link"; url: string } | { kind: "video"; src: TextByLang };
+type Demo =
+  | { kind: "link"; url: string }
+  | { kind: "video"; src: TextByLang; poster: TextByLang };
 
 export type Project = {
   id: string;

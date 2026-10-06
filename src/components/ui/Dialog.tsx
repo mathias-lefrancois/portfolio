@@ -7,14 +7,29 @@ import { siteContent } from "@/data/siteContent";
 
 // Generic native <dialog>, shared by the CV and the gallery video.
 
+type DialogSize = "small" | "large";
+
+// Full class names: Tailwind only generates classes it finds written out.
+const SIZE_CLASSES: Record<DialogSize, string> = {
+  small: "max-w-sm",
+  large: "max-w-3xl",
+};
+
 type DialogProps = {
   ref: RefObject<HTMLDialogElement | null>;
   title: string;
+  size?: DialogSize;
   onClose?: () => void;
   children: ReactNode;
 };
 
-export function Dialog({ ref, title, onClose, children }: DialogProps) {
+export function Dialog({
+  ref,
+  title,
+  size = "small",
+  onClose,
+  children,
+}: DialogProps) {
   const { lang } = useLang();
   return (
     <dialog
@@ -26,7 +41,7 @@ export function Dialog({ ref, title, onClose, children }: DialogProps) {
       }}
       onClose={onClose}
       ref={ref}
-      className="m-auto w-[calc(100%-2rem)] max-w-sm rounded-md border border-border bg-surface p-0 text-front backdrop:bg-black/60 backdrop:backdrop-blur-sm"
+      className={`m-auto w-[calc(100%-2rem)] rounded-md border border-border bg-surface p-0 text-front backdrop:bg-black/60 backdrop:backdrop-blur-sm ${SIZE_CLASSES[size]}`}
     >
       {/* Padding here, not on <dialog>: inner clicks hit a child. */}
       <div className="flex flex-col gap-5 p-6">
