@@ -231,6 +231,22 @@ export const siteContent: SiteContent = {
             {
               fr: "Les types SQL sont une union TypeScript, pas une simple chaîne",
               en: "SQL types are a TypeScript union, not a plain string",
+              code: {
+                lang: "ts",
+                source: `export const SQL_TYPES = [
+  "CHAR",
+  "VARCHAR",
+  "INTEGER",
+  "BOOLEAN",
+  "TIMESTAMP",
+  "UUID",
+  "NUMERIC",
+] as const;
+
+export type SqlType = (typeof SQL_TYPES)[number];`,
+                file: "lib/schema.ts",
+                startLine: 3,
+              },
             },
           ],
         },
@@ -243,6 +259,20 @@ export const siteContent: SiteContent = {
             {
               fr: "La sauvegarde est uniquement locale : le schéma reste prisonnier d'un navigateur, alors qu'un export et un import de fichier auraient dû venir en premier",
               en: "Saving is local only: the schema stays trapped in one browser, when file export and import should have come first",
+              code: {
+                lang: "ts",
+                source: `export function saveSchema(schema: StoredSchema): void {
+  if (typeof window === "undefined") return;
+  try {
+    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(schema));
+  } catch {
+    // Quota exceeded or storage disabled — silently ignore. We could surface
+    // a toast later but it's not worth crashing the app over.
+  }
+}`,
+                file: "lib/storage.ts",
+                startLine: 28,
+              },
             },
             {
               fr: "Aucun test",
@@ -325,6 +355,20 @@ export const siteContent: SiteContent = {
             {
               fr: "Polymorphisme sur les personnages : le héros et les monstres partagent la même base, chacun avec son propre déplacement",
               en: "Polymorphism on characters: the hero and the monsters share the same base, each with its own movement",
+              code: {
+                lang: "java",
+                source: `@Override
+public ISalle faitSonChoix(Collection<ISalle> sallesAccessibles) {
+    ArrayList<ISalle> possibles = new ArrayList<>(sallesAccessibles);
+    possibles.removeIf(s -> s.getType() == ESalle.S);
+    if (possibles.isEmpty()) {
+        return getPosition();
+    }
+    return possibles.get(random.nextInt(possibles.size()));
+}`,
+                file: "src/main/java/personnages/Monstre.java",
+                startLine: 35,
+              },
             },
             {
               fr: "Les étages sont décrits dans des fichiers texte plutôt qu'écrits dans le code",
@@ -430,7 +474,7 @@ export const siteContent: SiteContent = {
             },
             {
               fr: "Il aurait fallu une fonction lente prévue pour ça, comme bcrypt ou Argon2, ce que le cours ne prévoyait pas.",
-              en: "It would have been needed a deliberately slow function built for that, such as bcrypt or Argon2, something the course hadn’t covered.",
+              en: "It should have used a deliberately slow function built for that, such as bcrypt or Argon2, which the course didn’t cover.",
             },
           ],
         },
@@ -470,6 +514,18 @@ export const siteContent: SiteContent = {
             {
               fr: "Une vue qui compte les abonnés par type d'abonnement",
               en: "A view that counts subscribers per subscription type",
+              code: {
+                lang: "sql",
+                source: `-- LEFT JOIN volontaire : si un abonnement n'a aucun abonne, on l'affiche
+-- quand meme avec NbAbonnes = 0. Un INNER JOIN l'aurait fait disparaitre.
+CREATE OR REPLACE VIEW V_NbAbonnesParAbonnement AS
+SELECT A.libelleAbonnement, COUNT(AB.numAbonne) AS NbAbonnes
+FROM Abonnement A
+LEFT JOIN Abonne AB ON AB.codeAbonnement = A.codeAbonnement
+GROUP BY A.libelleAbonnement;`,
+                file: "SQL/script_view.sql",
+                startLine: 3,
+              },
             },
             {
               fr: "Les emprunts existent en base mais pas dans le menu, comme le demandait le sujet",
@@ -490,6 +546,22 @@ export const siteContent: SiteContent = {
             {
               fr: "Le menu Python se connecte à PostgreSQL avec psycopg2",
               en: "The Python menu connects to PostgreSQL through psycopg2",
+              code: {
+                lang: "python",
+                source: `with conn.cursor() as cur:
+    try:
+        cur.execute(
+            "INSERT INTO Station VALUES (%s, %s, %s, %s, %s);",
+            (num, nom, cap, etat, borne)
+        )
+        conn.commit()
+        print(f"Station [{num}] ajoutee.")
+    except psycopg2.Error as e:
+        conn.rollback()
+        print(f"Erreur : {e}")`,
+                file: "python/menu.py",
+                startLine: 120,
+              },
             },
             {
               fr: "Un script Python lit le fichier Excel du sujet (67 stations) et génère le reste : 1 100 vélos, 1 267 plots, 4 formules d'abonnement, 30 abonnés et 15 emprunts",
