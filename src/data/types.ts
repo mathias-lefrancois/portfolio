@@ -34,6 +34,8 @@ export type DetailSection = {
   items: DetailItem[];
 };
 
+type Demo = { kind: "link"; url: string } | { kind: "video"; src: TextByLang };
+
 export type Project = {
   id: string;
   name: TextByLang;
@@ -41,7 +43,7 @@ export type Project = {
   summary: TextByLang;
   details: DetailSection[];
   stack: string[];
-  demoUrl?: string; // absent: "coming soon"
+  demo?: Demo; // absent: "coming soon"
   repoUrl: string;
   startDate: IsoDate;
   endDate?: IsoDate;

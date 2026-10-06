@@ -41,14 +41,15 @@ export function ProjectsSection({ depth }: ProjectsSectionProps) {
               </p>
               <div className="mt-1 flex gap-4 text-sm">
                 {/* No demo yet: "coming soon". */}
-                {entry.demoUrl ? (
-                  <a href={entry.demoUrl} className={LINK_CLASSES}>
-                    {siteContent.ui.demo[lang]}
-                  </a>
-                ) : (
+                {entry.demo == undefined && (
                   <span className="text-front-muted">
                     {siteContent.ui.comingSoon[lang]}
                   </span>
+                )}
+                {entry.demo && entry.demo.kind == "link" && (
+                  <a href={entry.demo.url} className={LINK_CLASSES}>
+                    {siteContent.ui.demo[lang]}
+                  </a>
                 )}
                 {entry.repoUrl && (
                   <a href={entry.repoUrl} className={LINK_CLASSES}>
