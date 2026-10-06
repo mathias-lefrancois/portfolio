@@ -18,6 +18,7 @@ export const siteContent: SiteContent = {
     seeDetails: { fr: "Voir les détails", en: "See details" },
     demo: { fr: "Démo", en: "Demo" },
     comingSoon: { fr: "Démo prochainement...", en: "Coming soon..." },
+    close: { fr: "Fermer", en: "Close" },
     github: "GitHub",
     gate: {
       title: {
@@ -34,10 +35,6 @@ export const siteContent: SiteContent = {
       title: {
         fr: "Dans quelle langue ?",
         en: "Which language?",
-      },
-      close: {
-        fr: "Fermer",
-        en: "Close",
       },
     },
   },

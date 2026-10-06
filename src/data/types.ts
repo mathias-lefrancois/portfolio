@@ -113,9 +113,10 @@ export type UiText = {
   seeDetails: TextByLang;
   demo: TextByLang;
   comingSoon: TextByLang;
+  close: TextByLang; // shared by every dialog
   github: string; // brand name, not translated
   gate: { title: TextByLang; subtitle: TextByLang };
-  cv: { button: string; title: TextByLang; close: TextByLang };
+  cv: { button: string; title: TextByLang };
 };
 
 export type Profile = {

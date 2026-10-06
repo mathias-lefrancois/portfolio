@@ -4,7 +4,8 @@ import { useLang } from "@/contexts/LanguageContext";
 import { siteContent } from "@/data/siteContent";
 import { LANGS, LANGUAGES_NAMES } from "@/data/types";
 import { useRef } from "react";
-import { FileText, X } from "lucide-react";
+import { FileText } from "lucide-react";
+import { Dialog } from "@/components/ui/Dialog";
 
 // CV button and its language dialog (native <dialog>).
 
@@ -35,49 +36,25 @@ export function CvButton() {
           </span>
         </button>
       </div>
-      <dialog
-        // Backdrop clicks land on <dialog> itself.
-        onClick={(event) => {
-          if (event.target === event.currentTarget) {
-            dialogRef.current?.close();
-          }
-        }}
-        ref={dialogRef}
-        className="m-auto w-[calc(100%-2rem)] max-w-sm rounded-md border border-border bg-surface p-0 text-front backdrop:bg-black/60 backdrop:backdrop-blur-sm"
-      >
-        {/* Padding here, not on <dialog>: inner clicks hit a child. */}
-        <div className="flex flex-col gap-5 p-6">
-          <div className="flex items-center justify-between gap-6">
-            <h2 className="text-lg font-medium">
-              {siteContent.ui.cv.title[lang]}
-            </h2>
-            <button
-              onClick={() => dialogRef.current?.close()}
-              className="flex cursor-pointer items-center gap-1 text-sm text-front-muted hover:text-front focus-visible:outline-2 focus-visible:outline-focus"
-            >
-              {siteContent.ui.cv.close[lang]}
-              <X className="size-4" aria-hidden="true" />
-            </button>
-          </div>
-          <ul className="grid grid-cols-2 gap-2">
-            {LANGS.map((code) => (
-              <li key={code}>
-                <a
-                  href={siteContent.cvFiles[code]}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  lang={code} // "English" read in English, even on the French site
-                  aria-current={code === lang ? "true" : undefined}
-                  onClick={() => dialogRef.current?.close()}
-                  className="block rounded-md border border-border px-4 py-3 text-center hover:border-accent focus-visible:outline-2 focus-visible:outline-focus aria-current:border-accent"
-                >
-                  {LANGUAGES_NAMES[code]}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </dialog>
+      <Dialog ref={dialogRef} title={siteContent.ui.cv.title[lang]}>
+        <ul className="grid grid-cols-2 gap-2">
+          {LANGS.map((code) => (
+            <li key={code}>
+              <a
+                href={siteContent.cvFiles[code]}
+                target="_blank"
+                rel="noopener noreferrer"
+                lang={code} // "English" read in English, even on the French site, and reverse
+                aria-current={code === lang ? "true" : undefined}
+                onClick={() => dialogRef.current?.close()}
+                className="block rounded-md border border-border px-4 py-3 text-center hover:border-accent focus-visible:outline-2 focus-visible:outline-focus aria-current:border-accent"
+              >
+                {LANGUAGES_NAMES[code]}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </Dialog>
     </>
   );
 }
