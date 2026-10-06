@@ -689,7 +689,7 @@ GROUP BY A.libelleAbonnement;`,
     },
   ],
   cvFiles: {
-    fr: "/CV-Lefrancois-Mathias-fr.pdf",
-    en: "/CV-Lefrancois-Mathias-en.pdf",
+    fr: "/CV/CV-Lefrancois-Mathias-fr.pdf",
+    en: "/CV/CV-Lefrancois-Mathias-en.pdf",
   },
 };
