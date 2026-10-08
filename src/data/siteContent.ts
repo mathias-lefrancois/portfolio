@@ -473,6 +473,14 @@ public ISalle faitSonChoix(Collection<ISalle> sallesAccessibles) {
               fr: "Il aurait fallu une fonction lente prévue pour ça, comme bcrypt ou Argon2, ce que le cours ne prévoyait pas.",
               en: "It should have used a deliberately slow function built for that, such as bcrypt or Argon2, which the course didn’t cover.",
             },
+            {
+              fr: "Le nom d'utilisateur est inséré tel quel dans les requêtes SQL d'inscription et de connexion, ce qui permet une injection SQL",
+              en: "The username is inserted as-is into the sign-up and login SQL queries, which allows SQL injection",
+            },
+            {
+              fr: "C'est le code fourni par le cours, laissé tel quel ; les autres requêtes passent par des paramètres, et c'est aussi pour ça que le projet n'est montré qu'en vidéo",
+              en: "That code came from the course and was left unchanged; the other queries use parameters, and it's also why the project is only shown on video",
+            },
           ],
         },
       ],
