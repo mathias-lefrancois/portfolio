@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Script from "next/script";
-import "@fontsource-variable/oxanium";
-import "@fontsource-variable/geist-mono";
+// Plex Sans is variable (every weight in one file); Plex Mono only comes per weight.
+import "@fontsource-variable/ibm-plex-sans";
+import "@fontsource/ibm-plex-mono/400.css";
 import "./globals.css";
 import { LanguageProvider } from "@/shared/lang/LanguageContext";
 import { LANG_INIT_SCRIPT } from "@/shared/lang/initScripts";

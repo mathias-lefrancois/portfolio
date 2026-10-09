@@ -1,21 +1,24 @@
 @import "tailwindcss";
 
-/* Theme tokens: dark only (2026-10-08). */
 :root {
-  --back: var(--color-mist-950);
-  --front: var(--color-mist-50);
-  --surface: var(--color-mist-900);
-  --front-muted: var(--color-mist-400);
-  --border: var(--color-mist-800);
-  --accent: var(--color-violet-500);
-  --on-accent: var(--color-white);
-  --focus: var(--color-violet-500);
-  --recruiter: var(--color-amber-400);
-  --dev: var(--color-green-400);
-  --curious: var(--color-blue-500);
+  --back: #121316;
+  --front: #f7f7f7;
+  --front-secondary: #d1d1d1;
+  --front-muted: #ababab;
+  --front-faint: #696969;
+  --border: #333333;
+  --border-strong: #4d4d4d;
+  --surface: #1d1d1d;
+  --raised: #232323;
+  --accent: var(--front);
+  --on-accent: var(--back);
+  /* Same element as [data-door]: focus follows the door color. */
+  --focus: var(--accent);
+  --recruiter: #ffb547;
+  --dev: #47f0a0;
+  --curious: #79a8ff;
 }
 
-/* Door color replaces accent inside the element (card or whole page). */
 [data-door="recruiter"] {
   --accent: var(--recruiter);
 }
@@ -30,13 +33,17 @@
 
 /* inline: utilities read var(--x) directly, so local overrides work. */
 @theme inline {
-  --font-sans: "Oxanium Variable", sans-serif;
-  --font-mono: "Geist Mono Variable", monospace;
+  --font-sans: "IBM Plex Sans Variable", sans-serif;
+  --font-mono: "IBM Plex Mono", monospace;
   --color-back: var(--back);
   --color-front: var(--front);
-  --color-surface: var(--surface);
+  --color-front-secondary: var(--front-secondary);
   --color-front-muted: var(--front-muted);
+  --color-front-faint: var(--front-faint);
+  --color-surface: var(--surface);
+  --color-raised: var(--raised);
   --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
   --color-accent: var(--accent);
   --color-on-accent: var(--on-accent);
   --color-focus: var(--focus);
@@ -50,15 +57,12 @@ body {
   color: var(--front);
 }
 
-/* Set by the language init script until the language is applied. */
 html.lang-pending body > * {
   visibility: hidden;
 }
 
-/* Code snippets. Shiki writes the HTML, so its elements get plain CSS:
-   no Tailwind classes can reach them. */
+/* Shiki writes this HTML: no Tailwind class can reach it. */
 
-/* Shiki only sets --shiki-dark on each token (defaultColor: false). */
 .shiki,
 .shiki span {
   color: var(--shiki-dark);
@@ -77,9 +81,7 @@ html.lang-pending body > * {
   outline-offset: -2px;
 }
 
-/* Line numbers. The counter starts at startLine - 1 (inline style in
-   CodeBlock) because each line adds 1 before showing it. Generated content
-   is neither highlighted nor copied with the code. */
+/* Each line adds 1 before showing it, hence startLine - 1 in CodeBlock. */
 .shiki .line {
   counter-increment: line;
 }
