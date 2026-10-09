@@ -4,10 +4,6 @@ import type { SiteContent } from "@/shared/data/types";
 
 export const siteContent: SiteContent = {
   ui: {
-    theme: {
-      light: { fr: "Thème clair", en: "Light theme" },
-      dark: { fr: "Thème sombre", en: "Dark theme" },
-    },
     present: {
       fr: "aujourd'hui",
       en: "Present",

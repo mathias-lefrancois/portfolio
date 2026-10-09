@@ -1,10 +1,9 @@
 import { LangToggle } from "@/shared/lang/LangToggle";
-import { ThemeToggle } from "@/components/ThemeToggle";
 import { HomeButton } from "@/features/header/HomeButton";
 import { DoorToggle } from "@/features/header/DoorToggle";
 import { CvButton } from "@/features/header/CvButton";
 
-// Sticky header: home, CV, door switch, language and theme.
+// Sticky header: home, CV, door switch and language.
 
 export function Header() {
   return (
@@ -14,7 +13,6 @@ export function Header() {
         <CvButton />
         <DoorToggle />
         <LangToggle />
-        <ThemeToggle />
       </div>
     </header>
   );

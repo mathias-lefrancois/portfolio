@@ -1,22 +1,7 @@
 @import "tailwindcss";
 
-/* Theme tokens, light by default. */
+/* Theme tokens: dark only (2026-10-08). */
 :root {
-  --back: var(--color-mist-50);
-  --front: var(--color-mist-900);
-  --surface: var(--color-white);
-  --front-muted: var(--color-mist-600);
-  --border: var(--color-mist-200);
-  --accent: var(--color-violet-500);
-  --on-accent: var(--color-white);
-  --focus: var(--color-violet-500);
-  --recruiter: var(--color-amber-600);
-  --dev: var(--color-green-600);
-  --curious: var(--color-blue-500);
-}
-
-/* Dark overrides; data-theme is set by the init script. */
-[data-theme="dark"] {
   --back: var(--color-mist-950);
   --front: var(--color-mist-50);
   --surface: var(--color-mist-900);
@@ -73,14 +58,9 @@ html.lang-pending body > * {
 /* Code snippets. Shiki writes the HTML, so its elements get plain CSS:
    no Tailwind classes can reach them. */
 
-/* Shiki only sets --shiki-light and --shiki-dark; the theme picks one. */
+/* Shiki only sets --shiki-dark on each token (defaultColor: false). */
 .shiki,
 .shiki span {
-  color: var(--shiki-light);
-}
-
-[data-theme="dark"] .shiki,
-[data-theme="dark"] .shiki span {
   color: var(--shiki-dark);
 }
 

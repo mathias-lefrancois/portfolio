@@ -22,9 +22,6 @@ export type Snippet = {
 
 export type DetailItem = TextByLang & { code?: Snippet };
 
-export const THEMES = ["light", "dark"] as const;
-export type Theme = (typeof THEMES)[number];
-
 export type TextByLang = Record<Lang, string>;
 
 export type IsoDate = string; // "2026-04" or "2027-01-18"
@@ -107,7 +104,6 @@ export type Contact = {
 };
 
 export type UiText = {
-  theme: Record<Theme, TextByLang>;
   present: TextByLang;
   languages: TextByLang;
   native: TextByLang;

@@ -4,7 +4,7 @@ import "@fontsource-variable/oxanium";
 import "@fontsource-variable/geist-mono";
 import "./globals.css";
 import { LanguageProvider } from "@/shared/lang/LanguageContext";
-import { LANG_INIT_SCRIPT, THEME_INIT_SCRIPT } from "@/shared/lang/initScripts";
+import { LANG_INIT_SCRIPT } from "@/shared/lang/initScripts";
 import { Header } from "@/features/header/Header";
 import { DoorProvider } from "@/shared/door/DoorContext";
 import { siteContent } from "@/shared/data/siteContent";
@@ -31,12 +31,11 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    // suppressHydrationWarning: init scripts edit <html> before hydration.
+    // suppressHydrationWarning: the init script edits <html> before hydration.
     <html suppressHydrationWarning lang="fr" className="h-full antialiased">
       <head>
-        {/* Run before first paint: no wrong language or theme flash. */}
+        {/* Run before first paint: no wrong language flash. */}
         <script dangerouslySetInnerHTML={{ __html: LANG_INIT_SCRIPT }} />
-        <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
       </head>
       <body className="min-h-full flex flex-col">
         <LanguageProvider>
