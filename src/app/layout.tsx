@@ -3,11 +3,11 @@ import Script from "next/script";
 import "@fontsource-variable/oxanium";
 import "@fontsource-variable/geist-mono";
 import "./globals.css";
-import { LanguageProvider } from "@/contexts/LanguageContext";
-import { LANG_INIT_SCRIPT, THEME_INIT_SCRIPT } from "@/lib/initScripts";
-import { Header } from "@/components/header/Header";
-import { DoorProvider } from "@/contexts/DoorContext";
-import { siteContent } from "@/data/siteContent";
+import { LanguageProvider } from "@/shared/lang/LanguageContext";
+import { LANG_INIT_SCRIPT, THEME_INIT_SCRIPT } from "@/shared/lang/initScripts";
+import { Header } from "@/features/header/Header";
+import { DoorProvider } from "@/shared/door/DoorContext";
+import { siteContent } from "@/shared/data/siteContent";
 
 // Root layout: providers, header and pre-paint scripts.
 

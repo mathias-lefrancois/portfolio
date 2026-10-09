@@ -1,4 +1,4 @@
-import type { Theme } from "@/data/types";
+import type { Theme } from "@/shared/data/types";
 
 // Saved choice, else system preference, else light.
 export function detectTheme(

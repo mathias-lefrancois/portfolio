@@ -1,5 +1,5 @@
 import { useSyncExternalStore, useEffect } from "react";
-import type { Theme } from "@/data/types";
+import type { Theme } from "@/shared/data/types";
 import { detectTheme } from "@/lib/detectTheme";
 
 // Theme from storage and system preference; no Provider needed.
