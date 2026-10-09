@@ -46,7 +46,7 @@ export function EducationSection({ depth }: EducationSectionProps) {
               {depth === "summary" && entry.details && (
                 <SeeDetailsButton targetId={entry.id} />
               )}
-              {depth !== "base" && depth == "details" && entry.details && (
+              {depth === "details" && entry.details && (
                 <p className="mt-2 text-sm">{entry.details[lang]}</p>
               )}
             </article>

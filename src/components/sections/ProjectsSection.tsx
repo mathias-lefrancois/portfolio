@@ -42,17 +42,17 @@ export function ProjectsSection({ depth }: ProjectsSectionProps) {
               </p>
               <div className="mt-1 flex gap-4 text-sm">
                 {/* No demo yet: "coming soon". */}
-                {entry.demo == undefined && (
+                {entry.demo === undefined && (
                   <span className="text-front-muted">
                     {siteContent.ui.comingSoon[lang]}
                   </span>
                 )}
-                {entry.demo && entry.demo.kind == "link" && (
+                {entry.demo && entry.demo.kind === "link" && (
                   <a href={entry.demo.url} className={LINK_CLASSES}>
                     {siteContent.ui.demo[lang]}
                   </a>
                 )}
-                {entry.demo && entry.demo.kind == "video" && (
+                {entry.demo && entry.demo.kind === "video" && (
                   <VideoDemoButton
                     src={entry.demo.src}
                     poster={entry.demo.poster}
@@ -73,7 +73,7 @@ export function ProjectsSection({ depth }: ProjectsSectionProps) {
               {depth === "summary" && entry.details.length > 0 && (
                 <SeeDetailsButton targetId={entry.id} />
               )}
-              {depth == "details" &&
+              {depth === "details" &&
                 entry.details.map((section, sectionIndex) => {
                   return (
                     <div key={sectionIndex} className="mt-3">
@@ -93,7 +93,7 @@ export function ProjectsSection({ depth }: ProjectsSectionProps) {
                               />
                               <div className="flex min-w-0 flex-1 flex-col gap-2">
                                 {item[lang]}
-                                {item.code != undefined && (
+                                {item.code !== undefined && (
                                   <CodeBlock code={item.code} />
                                 )}
                               </div>
