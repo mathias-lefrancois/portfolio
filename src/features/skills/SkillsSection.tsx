@@ -3,6 +3,7 @@
 import type { LangLevel } from "@/shared/data/types";
 import { useLang } from "@/shared/lang/LanguageContext";
 import { siteContent } from "@/shared/data/siteContent";
+import { Section } from "@/shared/ui/Section";
 
 // Share of a full bar for each CEFR level; a native language fills it.
 const LEVEL_SHARE: Record<LangLevel, number> = {
@@ -23,10 +24,7 @@ const GROUP_TITLE =
 export function SkillsSection() {
   const { lang } = useLang();
   return (
-    <section id="skills" className="mx-auto max-w-3xl px-4 py-8 md:px-8">
-      <h2 className="section-title">
-        {siteContent.sectionTitles.skills[lang]}
-      </h2>
+    <Section id="skills">
       <div className="grid gap-6.5">
         {/* Three columns from 600 px: narrower, the group titles get cramped. */}
         <div className="grid gap-4.5 min-[600px]:grid-cols-3 min-[600px]:gap-0">
@@ -75,6 +73,6 @@ export function SkillsSection() {
           </ul>
         </div>
       </div>
-    </section>
+    </Section>
   );
 }

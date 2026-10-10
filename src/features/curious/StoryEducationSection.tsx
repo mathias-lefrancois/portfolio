@@ -4,6 +4,7 @@ import { useLang } from "@/shared/lang/LanguageContext";
 import { siteContent } from "@/shared/data/siteContent";
 import { formatPeriod } from "@/shared/lib/formatDate";
 import { StoryRow, STORY_PLACEHOLDER } from "@/features/curious/StoryRow";
+import { Section } from "@/shared/ui/Section";
 
 // Oldest first: the curious door tells the path in order.
 const EDUCATION = siteContent.education.toSorted((a, b) =>
@@ -13,13 +14,7 @@ const EDUCATION = siteContent.education.toSorted((a, b) =>
 export function StoryEducationSection() {
   const { lang } = useLang();
   return (
-    <section
-      id="storyEducation"
-      className="mx-auto max-w-3xl px-4 py-8 md:px-8"
-    >
-      <h2 className="section-title">
-        {siteContent.sectionTitles.storyEducation[lang]}
-      </h2>
+    <Section id="storyEducation">
       <ol>
         {EDUCATION.map((entry) => (
           <StoryRow
@@ -37,6 +32,6 @@ export function StoryEducationSection() {
           </StoryRow>
         ))}
       </ol>
-    </section>
+    </Section>
   );
 }

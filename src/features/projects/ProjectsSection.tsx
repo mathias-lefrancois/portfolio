@@ -10,6 +10,7 @@ import { ArrowRight, ArrowUpRight, Play } from "lucide-react";
 import { ProjectDrawer } from "@/features/projects/ProjectDrawer";
 import { IMAGE_HEIGHT, IMAGE_WIDTH } from "@/features/projects/imageSize";
 import Image from "next/image";
+import { Section } from "@/shared/ui/Section";
 
 type ProjectsSectionProps = {
   depth: Depth;
@@ -40,10 +41,7 @@ export function ProjectsSection({ depth }: ProjectsSectionProps) {
   }, [targetRef]);
   const openProject = PROJECTS.find((project) => project.id === openId);
   return (
-    <section id="projects" className="mx-auto max-w-3xl px-4 py-8 md:px-8">
-      <h2 className="section-title">
-        {siteContent.sectionTitles.projects[lang]}
-      </h2>
+    <Section id="projects">
       <ul className="border-t border-border">
         {PROJECTS.map((project) => (
           <li
@@ -135,6 +133,6 @@ export function ProjectsSection({ depth }: ProjectsSectionProps) {
         depth={depth}
         onClose={() => setOpenId(null)}
       />
-    </section>
+    </Section>
   );
 }

@@ -4,6 +4,7 @@ import type { Depth } from "@/shared/data/types";
 import { useLang } from "@/shared/lang/LanguageContext";
 import { siteContent } from "@/shared/data/siteContent";
 import { formatPeriod } from "@/shared/lib/formatDate";
+import { Section } from "@/shared/ui/Section";
 
 type EducationSectionProps = {
   depth: Depth;
@@ -18,10 +19,7 @@ const EDUCATION = siteContent.education.toSorted((a, b) =>
 export function EducationSection({ depth }: EducationSectionProps) {
   const { lang } = useLang();
   return (
-    <section id="education" className="mx-auto max-w-3xl px-4 py-8 md:px-8">
-      <h2 className="section-title">
-        {siteContent.sectionTitles.education[lang]}
-      </h2>
+    <Section id="education">
       {/* The line of the timeline, behind the ticks. */}
       <ol className="relative before:absolute before:top-2 before:bottom-2 before:left-1.5 before:w-0.5 before:bg-[color-mix(in_oklab,var(--accent)_30%,transparent)] sm:before:left-[calc(11em+11px)]">
         {EDUCATION.map((entry) => (
@@ -59,6 +57,6 @@ export function EducationSection({ depth }: EducationSectionProps) {
           </li>
         ))}
       </ol>
-    </section>
+    </Section>
   );
 }

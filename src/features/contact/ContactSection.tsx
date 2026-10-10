@@ -6,6 +6,7 @@ import { useLang } from "@/shared/lang/LanguageContext";
 import { siteContent } from "@/shared/data/siteContent";
 import { ArrowUpRight, Check, Copy, FileText } from "lucide-react";
 import { IconBrandGithub, IconBrandLinkedin } from "@tabler/icons-react";
+import { Section } from "@/shared/ui/Section";
 
 const COPIED_DELAY = 2500;
 
@@ -30,10 +31,7 @@ export function ContactSection() {
     }
   }
   return (
-    <section id="contact" className="mx-auto max-w-3xl px-4 py-8 md:px-8">
-      <h2 className="section-title">
-        {siteContent.sectionTitles.contact[lang]}
-      </h2>
+    <Section id="contact">
       <p className="flex flex-wrap items-baseline gap-x-5.5 gap-y-2.5">
         {/* Below the size of the section title, which it would otherwise outshine. */}
         <a
@@ -97,6 +95,6 @@ export function ContactSection() {
           <ArrowUpRight className="size-4" aria-hidden="true" />
         </a>
       </p>
-    </section>
+    </Section>
   );
 }
