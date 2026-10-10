@@ -12,6 +12,10 @@ export const siteContent: SiteContent = {
     native: { fr: "Langue maternelle", en: "Native" },
     home: { fr: "retour aux portes", en: "back to the doors" },
     seeDetails: { fr: "Voir les détails", en: "See details" },
+    copyAddress: { fr: "Copier l'adresse", en: "Copy address" },
+    addressCopied: { fr: "Adresse copiée", en: "Address copied" },
+    language: { fr: "Langue", en: "Language" },
+    skipIntro: { fr: "Passer l'intro", en: "Skip intro" },
     demo: { fr: "Démo", en: "Demo" },
     comingSoon: { fr: "Démo prochainement...", en: "Coming soon..." },
     close: { fr: "Fermer", en: "Close" },
@@ -72,8 +76,23 @@ export const siteContent: SiteContent = {
         },
       ],
       sample: { fr: "", en: "" },
+      lede: {
+        fr: "Étudiant en 2e année de BUT Informatique à l'IUT de Bordeaux, en classe internationale. Je cherche un stage en janvier et une alternance pour ma 3e année.",
+        en: "Second-year student on the BUT in Computer Science at the Bordeaux IUT, in the international class. I am looking for an internship in January and a work-study programme for my third year.",
+      },
+      facts: [
+        {
+          fr: "Parcours réalisation d'applications",
+          en: "Application Development pathway",
+        },
+        {
+          fr: "Bassin d'Arcachon, mobile sur Bordeaux",
+          en: "Bassin d'Arcachon, mobile in Bordeaux",
+        },
+        { fr: "Anglais B2", en: "English B2" },
+      ],
       depth: "summary",
-      sections: ["education", "projects", "skills", "contact"],
+      sections: ["projects", "education", "skills", "contact"],
     },
     {
       id: "dev",
@@ -110,6 +129,10 @@ export const siteContent: SiteContent = {
         fr: '"La sauvegarde locale seule était une erreur : le schéma reste prisonnier d\'un navigateur."',
         en: '"Local-only saving was a mistake: the schema stays trapped in one browser.\"',
       },
+      lede: {
+        fr: "Étudiant en BUT Informatique à Bordeaux. Quatre projets, de PostgreSQL à JavaFX : ce que j'ai construit, comment, et ce que je referais autrement.",
+        en: "Student on the BUT in Computer Science in Bordeaux. Four projects, from PostgreSQL to JavaFX: what I've built, how I did it, and what I'd do differently.",
+      },
       depth: "details",
       sections: ["projects", "skills", "education", "contact"],
     },
@@ -143,6 +166,10 @@ export const siteContent: SiteContent = {
       sample: {
         fr: "\"C'est pendant un cours que j'ai eu l'idée de monter ce projet.\"",
         en: '"I came up with the idea for this project during a class.\"',
+      },
+      lede: {
+        fr: "Étudiant en BUT Informatique à Bordeaux, venu du Bassin d'Arcachon. D'où je viens, ce que je construis, et où j'aimerais aller.",
+        en: "Student on the BUT in Computer Science in Bordeaux, originally from the Bassin d'Arcachon. Where I'm from, what I'm building, and where I'd like to go.",
       },
       depth: "base",
       sections: ["story", "education", "projects", "skills", "contact"],
@@ -248,6 +275,7 @@ export type SqlType = (typeof SQL_TYPES)[number];`,
             fr: "Ce que je referais autrement",
             en: "What I'd do differently",
           },
+          kind: "regret",
           items: [
             {
               fr: "La sauvegarde est uniquement locale : le schéma reste prisonnier d'un navigateur, alors qu'un export et un import de fichier auraient dû venir en premier",
@@ -286,6 +314,17 @@ export type SqlType = (typeof SQL_TYPES)[number];`,
           ],
         },
       ],
+      image: {
+        src: "/projects/draft-sql.jpg",
+        alt: {
+          fr: "Un schéma dans Draft-SQL : les tables emprunt, velo, station et abonne, reliées par leurs clés étrangères",
+          en: "A schema in Draft-SQL: the emprunt, velo, station and abonne tables, linked by their foreign keys",
+        },
+        caption: {
+          fr: "Draft-SQL en ligne, avec un schéma d'exemple",
+          en: "Draft-SQL online, with a sample schema",
+        },
+      },
       stack: [
         "Next.js 16",
         "TypeScript",
@@ -378,6 +417,7 @@ public ISalle faitSonChoix(Collection<ISalle> sallesAccessibles) {
             fr: "Ce qui reste à faire",
             en: "What's left to do",
           },
+          kind: "todo",
           items: [
             {
               fr: "Le cinquième objectif, les plus courts chemins avec JGraphT, n'est pas fait",
@@ -386,6 +426,17 @@ public ISalle faitSonChoix(Collection<ISalle> sallesAccessibles) {
           ],
         },
       ],
+      image: {
+        src: "/projects/labyrinthe.jpg",
+        alt: {
+          fr: "Un étage du labyrinthe vu de dessus : le héros au centre, la zone éclairée autour de lui, et deux monstres dans les couloirs",
+          en: "A maze floor seen from above: the hero in the middle, the lit area around him, and two monsters in the corridors",
+        },
+        caption: {
+          fr: "L'étage 1, redessiné depuis le fichier et les sprites du jeu",
+          en: "Floor 1, redrawn from the game's level file and sprites",
+        },
+      },
       stack: ["Java 11", "JavaFX 17", "Maven"],
       repoUrl: "https://github.com/Mathzecatt/labyrinthe",
       startDate: "2026-09",
@@ -460,6 +511,7 @@ public ISalle faitSonChoix(Collection<ISalle> sallesAccessibles) {
             fr: "Une erreur de sécurité",
             en: "A security mistake",
           },
+          kind: "regret",
           items: [
             {
               fr: "Les mots de passe sont hachés en SHA-256 : une fonction rapide, faite pour vérifier des données, pas pour stocker des mots de passe",
@@ -467,7 +519,7 @@ public ISalle faitSonChoix(Collection<ISalle> sallesAccessibles) {
             },
             {
               fr: "Il aurait fallu une fonction lente prévue pour ça, comme bcrypt ou Argon2, ce que le cours ne prévoyait pas.",
-              en: "It should have used a deliberately slow function built for that, such as bcrypt or Argon2, which the course didn’t cover.",
+              en: "It should have used a deliberately slow function built for that, such as bcrypt or Argon2, which the course didn't cover.",
             },
             {
               fr: "Le nom d'utilisateur est inséré tel quel dans les requêtes SQL d'inscription et de connexion, ce qui permet une injection SQL",
@@ -480,6 +532,17 @@ public ISalle faitSonChoix(Collection<ISalle> sallesAccessibles) {
           ],
         },
       ],
+      image: {
+        src: "/projects/galerie.jpg",
+        alt: {
+          fr: "La galerie : une grille de photos avec un lien « like » sous chacune, et le message « Les likes sont réservés aux comptes connectés »",
+          en: "The gallery: a grid of photos with a like link under each, and a message saying likes are reserved for logged-in accounts",
+        },
+        caption: {
+          fr: "Image tirée de la vidéo de démonstration",
+          en: "Still from the demo video",
+        },
+      },
       stack: ["Node.js", "PostgreSQL", "JavaScript", "HTML/CSS"],
       demo: {
         kind: "video",
@@ -580,6 +643,17 @@ GROUP BY A.libelleAbonnement;`,
           ],
         },
       ],
+      image: {
+        src: "/projects/vcub.jpg",
+        alt: {
+          fr: "Le menu du back-office VCub dans un terminal : stations, abonnements, requêtes et vue",
+          en: "The VCub back-office menu in a terminal: stations, subscriptions, queries and view",
+        },
+        caption: {
+          fr: "La démo en ligne : une session du menu, rejouée dans le navigateur",
+          en: "The online demo: a menu session, replayed in the browser",
+        },
+      },
       stack: ["PostgreSQL", "Python", "psycopg2"],
       demo: { kind: "link", url: "https://vcub.mathiaslefrancois.fr/" },
       repoUrl: "https://github.com/Mathzecatt/L1_BDD",
@@ -605,7 +679,7 @@ GROUP BY A.libelleAbonnement;`,
       id: "fac",
       title: {
         fr: "Licence Informatique",
-        en: "Bachelor’s Degree in Computer Science",
+        en: "Bachelor's Degree in Computer Science",
       },
       place: "Université de Bordeaux, France",
       summary: {

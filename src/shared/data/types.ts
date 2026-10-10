@@ -26,8 +26,11 @@ export type TextByLang = Record<Lang, string>;
 
 export type IsoDate = string; // "2026-04" or "2027-01-18"
 
+export type DetailKind = "done" | "regret" | "todo";
+
 export type DetailSection = {
   title: TextByLang;
+  kind?: DetailKind; // absent: "done"
   items: DetailItem[];
 };
 
@@ -35,12 +38,20 @@ type Demo =
   | { kind: "link"; url: string }
   | { kind: "video"; src: TextByLang; poster: TextByLang };
 
+export type ProjectImage = {
+  src: string; // path in public/
+  alt: TextByLang;
+  caption: TextByLang;
+};
+
 export type Project = {
   id: string;
   name: TextByLang;
   context: TextByLang;
   summary: TextByLang;
+  story?: TextByLang;
   details: DetailSection[];
+  image: ProjectImage;
   stack: string[];
   demo?: Demo; // absent: "coming soon"
   repoUrl: string;
@@ -71,6 +82,8 @@ export type Door = {
   description: TextByLang;
   checks: TextByLang[];
   sample: TextByLang; // empty: hidden
+  lede: TextByLang;
+  facts?: TextByLang[];
   depth: Depth;
   sections: SectionId[]; // display order
 };
@@ -80,6 +93,7 @@ export type Education = {
   title: TextByLang;
   place: string;
   summary: TextByLang;
+  story?: TextByLang;
   details?: TextByLang;
   startDate: IsoDate;
   endDate?: IsoDate;
@@ -109,6 +123,10 @@ export type UiText = {
   native: TextByLang;
   home: TextByLang;
   seeDetails: TextByLang;
+  copyAddress: TextByLang;
+  addressCopied: TextByLang;
+  language: TextByLang; // label of the FR / EN switch
+  skipIntro: TextByLang;
   demo: TextByLang;
   comingSoon: TextByLang;
   close: TextByLang; // shared by every dialog
