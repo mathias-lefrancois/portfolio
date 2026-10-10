@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, type ReactNode } from "react";
+import { useLayoutEffect, useRef, type ReactNode } from "react";
 import type { SectionId } from "@/shared/data/types";
 import { useLang } from "@/shared/lang/LanguageContext";
 import { siteContent } from "@/shared/data/siteContent";
@@ -16,7 +16,8 @@ type SectionProps = {
 export function Section({ id, children }: SectionProps) {
   const { lang } = useLang();
   const sectionRef = useRef<HTMLElement>(null);
-  useEffect(() => {
+  // Before paint: hidden from the very first frame, so a section never flashes in then out.
+  useLayoutEffect(() => {
     const section = sectionRef.current;
     if (
       section === null ||
