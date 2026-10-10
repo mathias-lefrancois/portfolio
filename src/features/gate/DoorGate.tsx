@@ -1,26 +1,32 @@
 "use client";
 
 import { siteContent } from "@/shared/data/siteContent";
-import { DoorCard } from "@/features/gate/DoorCard";
+import { GateDoor } from "@/features/gate/GateDoor";
 import { useLang } from "@/shared/lang/LanguageContext";
+import { LangToggle } from "@/shared/lang/LangToggle";
 
-// Landing screen: the question and the three doors.
+// Landing screen: the name, the question and the three doors.
 
 export function DoorGate() {
   const { lang } = useLang();
   return (
-    <section className="px-4 py-8 md:px-8">
-      <div className="mx-auto mb-8 max-w-6xl">
-        <h1 className="text-3xl font-medium whitespace-pre-line md:text-4xl">
-          {siteContent.ui.gate.title[lang]}
+    // Always black, whatever the page background.
+    <section className="relative h-dvh overflow-hidden bg-black">
+      <div className="absolute top-3.5 right-3 z-10 sm:right-8">
+        <LangToggle />
+      </div>
+      {/* Phone: below the language switch, which would cover the name. */}
+      <div className="absolute inset-x-0 top-16 px-4 text-center sm:top-[clamp(18px,5vh,50px)]">
+        <h1 className="text-[clamp(38px,6vw,92px)] leading-none font-extralight tracking-tight">
+          {siteContent.profile.name}
         </h1>
         <p className="mt-3 text-front-muted">
-          {siteContent.ui.gate.subtitle[lang]}
+          {siteContent.ui.gate.prompt[lang]}
         </p>
       </div>
-      <div className="mx-auto grid max-w-6xl gap-4 lg:grid-cols-3">
+      <div className="absolute inset-x-0 top-[34svh] bottom-0 grid grid-cols-3 sm:top-[30svh]">
         {siteContent.doors.map((door) => (
-          <DoorCard key={door.id} door={door} />
+          <GateDoor key={door.id} door={door} />
         ))}
       </div>
     </section>

@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "../features/gate/gate.css";
 
 :root {
   --back: #121316;

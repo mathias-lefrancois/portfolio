@@ -76,12 +76,8 @@ export type DoorId = (typeof DOORS)[number];
 export type Door = {
   id: DoorId;
   name: TextByLang; // short, for the header switch
-  wordsAndTime: TextByLang; // empty: hidden
   label: TextByLang;
   sub: TextByLang;
-  description: TextByLang;
-  checks: TextByLang[];
-  sample: TextByLang; // empty: hidden
   lede: TextByLang;
   facts?: TextByLang[];
   depth: Depth;
@@ -131,7 +127,7 @@ export type UiText = {
   comingSoon: TextByLang;
   close: TextByLang; // shared by every dialog
   github: string; // brand name, not translated
-  gate: { title: TextByLang; subtitle: TextByLang };
+  gate: { prompt: TextByLang };
   cv: { button: string; title: TextByLang };
 };
 

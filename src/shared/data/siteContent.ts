@@ -21,13 +21,9 @@ export const siteContent: SiteContent = {
     close: { fr: "Fermer", en: "Close" },
     github: "GitHub",
     gate: {
-      title: {
-        fr: "Avant de commencer,\nqui êtes-vous ?",
-        en: "Before we start,\nwho are you?",
-      },
-      subtitle: {
-        fr: "Le site s'adapte à votre réponse : seuls l'ordre et le niveau de détail changent.",
-        en: "The site adapts to your answer: only the order and the level of detail change.",
+      prompt: {
+        fr: "Avant de commencer, qui êtes-vous ? Poussez la porte qui vous ressemble.",
+        en: "Before we start, who are you? Push the door that fits you.",
       },
     },
     cv: {
@@ -51,31 +47,11 @@ export const siteContent: SiteContent = {
     {
       id: "recruiter",
       name: { fr: "Recruteur", en: "Recruiter" },
-      wordsAndTime: { fr: "", en: "" },
       label: { fr: "Recruteur", en: "Recruiter" },
       sub: {
         fr: "L'essentiel en un coup d'œil",
         en: "The essentials at a glance",
       },
-      description: {
-        fr: "Faits et dates, sans détour : qui je suis, ce que j'ai construit, ce que je suis capable de faire.",
-        en: "Facts and dates, no detours: who I am, what I've built, what I can do.",
-      },
-      checks: [
-        {
-          fr: "Formation et parcours, en dates",
-          en: "Education and background, with dates",
-        },
-        {
-          fr: "Projets livrés, avec leurs liens et leurs démos",
-          en: "Shipped projects, with links and demos",
-        },
-        {
-          fr: "CV en PDF, en français ou en anglais",
-          en: "CV as a PDF, in French or English",
-        },
-      ],
-      sample: { fr: "", en: "" },
       lede: {
         fr: "Étudiant en 2e année de BUT Informatique à l'IUT de Bordeaux, en classe internationale. Je cherche un stage en janvier et une alternance pour ma 3e année.",
         en: "Second-year student on the BUT in Computer Science at the Bordeaux IUT, in the international class. I am looking for an internship in January and a work-study programme for my third year.",
@@ -97,37 +73,10 @@ export const siteContent: SiteContent = {
     {
       id: "dev",
       name: { fr: "Développeur", en: "Developer" },
-      wordsAndTime: { fr: "", en: "" },
       label: { fr: "Développeur", en: "Developer" },
       sub: {
         fr: "Les choix techniques, en détail",
         en: "Technical choices, in detail",
-      },
-      description: {
-        fr: "Ce qu'il y a sous le capot : architecture, stack, et les erreurs dont j'ai appris quelque chose.",
-        en: "What's under the hood: architecture, stack, and the mistakes I learned from.",
-      },
-      checks: [
-        {
-          fr: "Choix d'architecture, expliqués",
-          en: "Architecture choices, explained",
-        },
-        {
-          fr: "Compromis et regrets",
-          en: "Trade-offs and regrets",
-        },
-        {
-          fr: "Stack et outils, en détail",
-          en: "Stack and tools, in detail",
-        },
-        {
-          fr: "Extraits de code commentés",
-          en: "Annotated code snippets",
-        },
-      ],
-      sample: {
-        fr: '"La sauvegarde locale seule était une erreur : le schéma reste prisonnier d\'un navigateur."',
-        en: '"Local-only saving was a mistake: the schema stays trapped in one browser.\"',
       },
       lede: {
         fr: "Étudiant en BUT Informatique à Bordeaux. Quatre projets, de PostgreSQL à JavaFX : ce que j'ai construit, comment, et ce que je referais autrement.",
@@ -139,33 +88,10 @@ export const siteContent: SiteContent = {
     {
       id: "curious",
       name: { fr: "Curieux", en: "Curious" },
-      wordsAndTime: { fr: "", en: "" },
       label: { fr: "Personne curieuse", en: "Curious person" },
       sub: {
         fr: "L'histoire derrière le code",
         en: "The story behind the code",
-      },
-      description: {
-        fr: "Pas de jargon : d'où je viens, ce que je construis, et où j'aimerais aller.",
-        en: "No jargon: where I come from, what I build, and where I'd like to go.",
-      },
-      checks: [
-        {
-          fr: "Ce que je construis, expliqué simplement",
-          en: "What I build, explained simply",
-        },
-        {
-          fr: "Pourquoi l'informatique",
-          en: "Why computer science",
-        },
-        {
-          fr: "Ce qui m'occupe en dehors du code",
-          en: "What keeps me busy away from code",
-        },
-      ],
-      sample: {
-        fr: "\"C'est pendant un cours que j'ai eu l'idée de monter ce projet.\"",
-        en: '"I came up with the idea for this project during a class.\"',
       },
       lede: {
         fr: "Étudiant en BUT Informatique à Bordeaux, venu du Bassin d'Arcachon. D'où je viens, ce que je construis, et où j'aimerais aller.",

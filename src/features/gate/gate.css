@@ -1,0 +1,79 @@
+/* One door: a slit of light in a faint frame, its fan of light on the floor. */
+
+.gate-door {
+  position: relative;
+  /* Half-width of the slit; the fan opens with it. */
+  --slit: 2px;
+  --spread: 0.4;
+  --split: 46%;
+}
+
+.gate-jamb {
+  position: absolute;
+  top: 0;
+  right: 50%;
+  height: var(--split);
+  width: min(13vw, 150px);
+  border: 1px solid #ffffff1c;
+  border-right: 0;
+  background: linear-gradient(
+    90deg,
+    transparent 60%,
+    color-mix(in oklab, var(--accent) 10%, transparent)
+  );
+}
+
+.gate-slit {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  height: var(--split);
+  width: calc(var(--slit) * 2);
+  translate: -50% 0;
+  background: var(--accent);
+  box-shadow:
+    0 0 18px 2px color-mix(in oklab, var(--accent) 70%, transparent),
+    0 0 70px 10px color-mix(in oklab, var(--accent) 25%, transparent);
+}
+
+/* Wider than the door: the fan spills under its neighbours. */
+.gate-fan {
+  position: absolute;
+  top: var(--split);
+  bottom: 0;
+  left: -40%;
+  right: -40%;
+  background: linear-gradient(
+    color-mix(in oklab, var(--accent) 55%, transparent),
+    transparent 85%
+  );
+  clip-path: polygon(
+    calc(50% - var(--slit)) 0,
+    calc(50% + var(--slit)) 0,
+    calc(50% + var(--slit) * 3 + 14% * var(--spread)) 100%,
+    calc(50% - var(--slit) * 3 - 14% * var(--spread)) 100%
+  );
+  pointer-events: none;
+}
+
+/* Phone: under the slit, centred. Wider: inside the frame. */
+.gate-label {
+  position: absolute;
+  top: calc(var(--split) + 28px);
+  left: 0;
+  right: 0;
+  padding-inline: 8px;
+  text-align: center;
+}
+
+@media (width >= 40rem) {
+  .gate-label {
+    top: auto;
+    bottom: calc(100% - var(--split) + 16px);
+    left: auto;
+    right: 50%;
+    width: min(13vw, 150px);
+    padding-inline: 16px 14px;
+    text-align: start;
+  }
+}
