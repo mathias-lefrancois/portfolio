@@ -1,5 +1,6 @@
 "use client";
 
+import type { CSSProperties } from "react";
 import type { LangLevel } from "@/shared/data/types";
 import { useLang } from "@/shared/lang/LanguageContext";
 import { siteContent } from "@/shared/data/siteContent";
@@ -64,8 +65,14 @@ export function SkillsSection() {
                   className="col-span-full h-0.5 bg-border"
                 >
                   <span
-                    className="block h-full origin-left bg-accent shadow-[0_0_8px_var(--accent)]"
-                    style={{ scale: `${LEVEL_SHARE[language.level]} 1` }}
+                    // Empty while the section waits to appear, then fills up to the level.
+                    className="block h-full origin-left scale-x-(--level) bg-accent shadow-[0_0_8px_var(--accent)] transition-[scale] delay-200 duration-1100 ease-[cubic-bezier(.2,.8,.2,1)] in-data-[reveal=pending]:scale-x-0"
+                    // A CSS variable is not a known style key for TypeScript.
+                    style={
+                      {
+                        "--level": LEVEL_SHARE[language.level],
+                      } as CSSProperties
+                    }
                   />
                 </span>
               </li>
