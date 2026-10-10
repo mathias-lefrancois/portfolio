@@ -6,11 +6,10 @@ import "@fontsource/ibm-plex-mono/400.css";
 import "./globals.css";
 import { LanguageProvider } from "@/shared/lang/LanguageContext";
 import { LANG_INIT_SCRIPT } from "@/shared/lang/initScripts";
-import { Header } from "@/features/header/Header";
 import { DoorProvider } from "@/shared/door/DoorContext";
 import { siteContent } from "@/shared/data/siteContent";
 
-// Root layout: providers, header and pre-paint scripts.
+// Root layout: providers and pre-paint scripts.
 
 const { siteUrl, title, description } = siteContent.meta;
 
@@ -40,10 +39,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       </head>
       <body className="min-h-full flex flex-col">
         <LanguageProvider>
-          <DoorProvider>
-            <Header />
-            {children}
-          </DoorProvider>
+          <DoorProvider>{children}</DoorProvider>
         </LanguageProvider>
         {/* Cookie-free analytics. */}
         <Script

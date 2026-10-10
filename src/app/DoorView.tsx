@@ -12,6 +12,7 @@ import { ProjectsSection } from "@/features/projects/ProjectsSection";
 import { SkillsSection } from "@/features/skills/SkillsSection";
 import { ContactSection } from "@/features/contact/ContactSection";
 import { StorySection } from "@/features/curious/StorySection";
+import { Header } from "@/features/header/Header";
 import { useDoor } from "@/shared/door/DoorContext";
 import { useLang } from "@/shared/lang/LanguageContext";
 
@@ -77,6 +78,7 @@ export function DoorView({ door }: DoorViewProps) {
   }, [door.id]);
   return (
     <div>
+      <Header />
       {/* Screen readers only: the header switch already shows the door. */}
       <h1 ref={headingRef} tabIndex={-1} className="sr-only">
         {door.label[lang]}
