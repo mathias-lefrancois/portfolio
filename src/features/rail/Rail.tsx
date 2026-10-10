@@ -73,19 +73,21 @@ export function Rail({ sections }: RailProps) {
       <span
         ref={railRef}
         aria-hidden="true"
-        className="fixed top-21 bottom-21.5 left-(--rail-x) z-5 w-0.75 rounded-[3px] bg-[color-mix(in_oklab,var(--accent)_25%,transparent)] md:top-23 md:bottom-7"
+        // Ends well above the bottom: the last name stays easy to reach.
+        className="fixed top-21 bottom-[15svh] left-(--rail-x) z-5 w-0.75 rounded-[3px] bg-[color-mix(in_oklab,var(--accent)_25%,transparent)] md:top-23"
       />
       <nav
         aria-label={siteContent.ui.contents[lang]}
-        className="sticky top-16 z-9 mb-7.5 bg-linear-to-b from-back from-70% to-transparent pt-2.5 pb-3 md:top-18 wide:fixed wide:top-0 wide:left-0 wide:z-26 wide:m-0 wide:size-0 wide:bg-none wide:p-0"
+        // Edge to edge, out of the page column: nothing shows on its sides.
+        className="sticky top-16 z-9 -mr-4 mb-7.5 -ml-[calc(var(--rail-x)+26px)] bg-back pt-2.5 pr-4 pb-3 pl-[calc(var(--rail-x)+26px)] shadow-[0_1px_0_var(--border)] md:top-18 md:-mr-[clamp(16px,4vw,56px)] md:pr-[clamp(16px,4vw,56px)] wide:fixed wide:top-0 wide:left-0 wide:z-26 wide:m-0 wide:size-0 wide:bg-transparent wide:p-0 wide:shadow-none"
       >
-        <ul className="flex gap-4.5 overflow-x-auto scrollbar-none wide:block wide:overflow-visible">
+        <ul className="flex gap-4 overflow-x-auto scrollbar-none wide:block wide:overflow-visible">
           {sections.map((id, index) => (
             <li
               key={id}
               // Off screen until measured, so no name flashes at the top.
               style={tops === null ? undefined : { top: `${tops[index]}px` }}
-              className="shrink-0 wide:absolute wide:-top-25 wide:left-[calc(var(--rail-x)+1.5px)] wide:-mt-3.25 wide:flex wide:h-6.5 wide:w-50 wide:items-center wide:before:absolute wide:before:top-1/2 wide:before:-left-1.25 wide:before:-mt-px wide:before:h-0.5 wide:before:w-2.5 wide:before:bg-[color-mix(in_oklab,var(--accent)_60%,transparent)] wide:before:content-['']"
+              className="shrink-0 wide:absolute wide:-top-25 wide:left-[calc(var(--rail-x)+1.5px)] wide:-mt-3.25 wide:flex wide:h-6.5 wide:w-50 wide:items-center wide:before:absolute wide:before:top-1/2 wide:before:-left-1 wide:before:-mt-1 wide:before:size-2 wide:before:rounded-full wide:before:bg-back wide:before:shadow-[inset_0_0_0_1.5px_var(--accent)] wide:before:content-['']"
             >
               <a
                 href={`#${id}`}
@@ -96,7 +98,7 @@ export function Rail({ sections }: RailProps) {
                   section?.scrollIntoView();
                   section?.focus({ preventScroll: true });
                 }}
-                className="block py-1 text-[15px] whitespace-nowrap text-front-muted hover:text-front focus-visible:outline-2 focus-visible:outline-focus wide:pl-5.5"
+                className="block py-1 text-sm whitespace-nowrap text-front-secondary hover:text-front focus-visible:outline-2 focus-visible:outline-focus wide:pl-5.5 wide:text-[15px]"
               >
                 {siteContent.sectionTitles[id][lang]}
               </a>
