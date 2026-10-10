@@ -19,5 +19,6 @@ export function DoorSwitch() {
   if (activeDoor === undefined) {
     return <DoorGate />;
   }
-  return <DoorView door={activeDoor} />;
+  // Keyed: each door mounts fresh, so its sections read the arrival target.
+  return <DoorView key={activeDoor.id} door={activeDoor} />;
 }

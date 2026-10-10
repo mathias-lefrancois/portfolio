@@ -10,10 +10,7 @@ export function DoorToggle() {
   const { door, setDoor } = useDoor();
   const { lang } = useLang();
   return (
-    <nav
-      aria-label={siteContent.ui.doorSwitch[lang]}
-      className="fixed inset-x-0 bottom-0 z-20 grid grid-cols-3 bg-back px-2 pb-[env(safe-area-inset-bottom)] shadow-[0_-1px_0_var(--border)] md:static md:flex md:gap-0.5 md:bg-transparent md:p-0 md:shadow-none"
-    >
+    <nav className="fixed inset-x-0 bottom-0 z-20 grid grid-cols-3 bg-back px-2 pb-[env(safe-area-inset-bottom)] shadow-[0_-1px_0_var(--border)] md:static md:flex md:gap-0.5 md:bg-transparent md:p-0 md:shadow-none">
       {siteContent.doors.map((item) => (
         <button
           key={item.id}

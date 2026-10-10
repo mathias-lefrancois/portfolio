@@ -3,6 +3,7 @@
 import type { Door } from "@/shared/data/types";
 import { useLang } from "@/shared/lang/LanguageContext";
 import { useDoor } from "@/shared/door/DoorContext";
+import "@/features/gate/gate.css";
 
 // One door of the gate: the whole door is the button.
 

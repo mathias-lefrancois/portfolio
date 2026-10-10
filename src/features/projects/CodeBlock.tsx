@@ -10,8 +10,8 @@ type CodeBlockProps = {
 export function CodeBlock({ code }: CodeBlockProps) {
   const html = useSnippets()[code.source];
   return (
-    <figure className="rounded-lg border border-border bg-surface">
-      <figcaption className="border-b border-border px-4 py-2 font-mono text-xs text-front-muted">
+    <figure className="bg-surface shadow-[inset_2px_0_color-mix(in_oklab,var(--accent)_70%,transparent)]">
+      <figcaption className="px-4 py-2 font-mono text-xs text-front-muted">
         {code.file}
       </figcaption>
       <div

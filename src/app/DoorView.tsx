@@ -7,6 +7,8 @@ import { ProjectsSection } from "@/features/projects/ProjectsSection";
 import { SkillsSection } from "@/features/skills/SkillsSection";
 import { ContactSection } from "@/features/contact/ContactSection";
 import { StorySection } from "@/features/curious/StorySection";
+import { StoryEducationSection } from "@/features/curious/StoryEducationSection";
+import { StoryProjectsSection } from "@/features/curious/StoryProjectsSection";
 import { Header } from "@/features/header/Header";
 import { Hero } from "@/features/hero/Hero";
 import { useDoor } from "@/shared/door/DoorContext";
@@ -22,6 +24,8 @@ const SECTIONS: Record<SectionId, ComponentType<{ depth: Depth }>> = {
   skills: SkillsSection,
   contact: ContactSection,
   story: StorySection,
+  storyEducation: StoryEducationSection,
+  storyProjects: StoryProjectsSection,
 };
 
 type DoorViewProps = {

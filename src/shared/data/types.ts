@@ -68,7 +68,9 @@ export type SectionId =
   | "projects"
   | "skills"
   | "contact"
-  | "story";
+  | "story"
+  | "storyEducation"
+  | "storyProjects";
 
 export const DOORS = ["recruiter", "dev", "curious"] as const;
 export type DoorId = (typeof DOORS)[number];
@@ -119,10 +121,11 @@ export type UiText = {
   native: TextByLang;
   home: TextByLang;
   seeDetails: TextByLang;
+  allDetails: TextByLang;
+  videoDemo: TextByLang;
   copyAddress: TextByLang;
   addressCopied: TextByLang;
   language: TextByLang; // label of the FR / EN switch
-  doorSwitch: TextByLang;
   skipIntro: TextByLang;
   demo: TextByLang;
   comingSoon: TextByLang;

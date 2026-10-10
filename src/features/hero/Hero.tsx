@@ -37,7 +37,7 @@ export function Hero({ door, headingRef }: HeroProps) {
             <li
               key={index}
               // Phone: one fact per line, so no separator starts a line.
-              className="py-0.5 sm:not-first:before:mx-3 sm:not-first:before:inline-block sm:not-first:before:h-[0.9em] sm:not-first:before:w-px sm:not-first:before:bg-[color-mix(in_oklab,var(--accent)_55%,var(--border-strong))] sm:not-first:before:align-[-0.1em] sm:not-first:before:content-['']"
+              className="py-0.5 sm:slit-item"
             >
               {fact[lang]}
             </li>

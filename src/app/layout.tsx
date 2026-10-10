@@ -3,7 +3,7 @@ import Script from "next/script";
 // Plex Sans is variable (every weight in one file); Plex Mono only comes per weight.
 import "@fontsource-variable/ibm-plex-sans";
 import "@fontsource/ibm-plex-mono/400.css";
-import "./globals.css";
+import "@/app/globals.css";
 import { LanguageProvider } from "@/shared/lang/LanguageContext";
 import { LANG_INIT_SCRIPT } from "@/shared/lang/initScripts";
 import { DoorProvider } from "@/shared/door/DoorContext";
