@@ -19,12 +19,16 @@ type RailProps = {
 export function Rail({ sections }: RailProps) {
   const { lang } = useLang();
   const railRef = useRef<HTMLSpanElement>(null);
+  // Where each name sits on the rail, as a share of it: read on every scroll, so a ref, not state.
+  const marksRef = useRef<number[] | null>(null);
   const [tops, setTops] = useState<number[] | null>(null);
+  const [active, setActive] = useState<number>(-1);
   // Remeasured on mount, resize and language change: the only things that move the sections.
   useLayoutEffect(() => {
     function measure() {
       const rail = railRef.current;
       if (rail === null || !window.matchMedia(WIDE).matches) {
+        marksRef.current = null;
         setTops(null);
         return;
       }
@@ -49,20 +53,59 @@ export function Rail({ sections }: RailProps) {
           i === next.length - 1 ? railBox.bottom : next[i + 1] - MIN_GAP;
         next[i] = Math.min(next[i], limit);
       }
+      marksRef.current = next.map(
+        (top) => (top - railBox.top) / railBox.height,
+      );
       setTops(next);
     }
+    // Fills the rail and lights the name its light has reached: one computation for both, so they agree.
+    function follow() {
+      const maxScroll =
+        document.documentElement.scrollHeight - window.innerHeight;
+      const progress =
+        maxScroll > 0
+          ? Math.min(Math.max(window.scrollY / maxScroll, 0), 1)
+          : 0;
+      // Straight to CSS: a state here would re-render the rail on every frame.
+      railRef.current?.style.setProperty("--progress", progress.toString());
+      const marks = marksRef.current;
+      let current = -1;
+      sections.forEach((id, index) => {
+        if (marks !== null) {
+          if (progress >= marks[index]) current = index;
+        } else {
+          // No names on the rail: the section in the upper half of the screen is the current one.
+          const top = document.getElementById(id)?.getBoundingClientRect().top;
+          if (top !== undefined && top < window.innerHeight / 2)
+            current = index;
+        }
+      });
+      setActive(current);
+    }
     measure();
+    follow();
     let frame: number | null = null;
-    function handleResize() {
+    function schedule(task: () => void) {
       if (frame !== null) return;
       frame = requestAnimationFrame(() => {
         frame = null;
-        measure();
+        task();
       });
     }
+    function handleResize() {
+      schedule(() => {
+        measure();
+        follow();
+      });
+    }
+    function handleScroll() {
+      schedule(follow);
+    }
     window.addEventListener("resize", handleResize);
+    window.addEventListener("scroll", handleScroll, { passive: true });
     return () => {
       window.removeEventListener("resize", handleResize);
+      window.removeEventListener("scroll", handleScroll);
       if (frame !== null) {
         cancelAnimationFrame(frame);
       }
@@ -75,7 +118,10 @@ export function Rail({ sections }: RailProps) {
         aria-hidden="true"
         // Ends well above the bottom: the last name stays easy to reach.
         className="fixed top-21 bottom-[15svh] left-(--rail-x) z-5 w-0.75 rounded-[3px] bg-[color-mix(in_oklab,var(--accent)_25%,transparent)] md:top-23"
-      />
+      >
+        {/* The light: --progress (0 to 1) is written by follow(). Height, not scale: a scale would squash the glow. */}
+        <span className="absolute inset-x-0 top-0 h-[calc(var(--progress,0)*100%)] rounded-[3px] bg-accent shadow-[0_0_18px_2px_var(--accent)]" />
+      </span>
       <nav
         aria-label={siteContent.ui.contents[lang]}
         // Edge to edge, out of the page column: nothing shows on its sides.
@@ -85,12 +131,15 @@ export function Rail({ sections }: RailProps) {
           {sections.map((id, index) => (
             <li
               key={id}
+              data-past={index < active || undefined}
+              data-active={index === active || undefined}
               // Off screen until measured, so no name flashes at the top.
               style={tops === null ? undefined : { top: `${tops[index]}px` }}
-              className="shrink-0 wide:absolute wide:-top-25 wide:left-[calc(var(--rail-x)+1.5px)] wide:-mt-3.25 wide:flex wide:h-6.5 wide:w-50 wide:items-center wide:before:absolute wide:before:top-1/2 wide:before:-left-1 wide:before:-mt-1 wide:before:size-2 wide:before:rounded-full wide:before:bg-back wide:before:shadow-[inset_0_0_0_1.5px_var(--accent)] wide:before:content-['']"
+              className="shrink-0 wide:absolute wide:-top-25 wide:left-[calc(var(--rail-x)+1.5px)] wide:-mt-3.25 wide:flex wide:h-6.5 wide:w-50 wide:items-center wide:before:absolute wide:before:top-1/2 wide:before:-left-1 wide:before:-mt-1 wide:before:size-2 wide:before:rounded-full wide:before:bg-back wide:before:shadow-[inset_0_0_0_1.5px_var(--accent)] wide:before:content-[''] motion-safe:wide:before:transition-[background-color,scale,box-shadow] motion-safe:wide:before:duration-300 data-past:wide:before:bg-accent data-active:wide:before:scale-145 data-active:wide:before:bg-accent data-active:wide:before:shadow-[0_0_12px_2px_var(--accent)]"
             >
               <a
                 href={`#${id}`}
+                aria-current={index === active ? "location" : undefined}
                 onClick={(event) => {
                   // A plain hash link would push a history entry the door switch reads as "back to the gate".
                   event.preventDefault();
@@ -98,7 +147,7 @@ export function Rail({ sections }: RailProps) {
                   section?.scrollIntoView();
                   section?.focus({ preventScroll: true });
                 }}
-                className="block py-1 text-sm whitespace-nowrap text-front-secondary hover:text-accent focus-visible:outline-2 focus-visible:outline-focus wide:pl-5.5 wide:text-[15px]"
+                className="block py-1 text-sm whitespace-nowrap text-front-secondary hover:text-accent focus-visible:outline-2 focus-visible:outline-focus aria-[current=location]:text-front max-wide:aria-[current=location]:shadow-[inset_0_-2px_var(--accent)] wide:pl-5.5 wide:text-[15px] motion-safe:wide:transition-[translate,color] motion-safe:wide:duration-300 wide:aria-[current=location]:translate-x-1"
               >
                 {siteContent.sectionTitles[id][lang]}
               </a>
