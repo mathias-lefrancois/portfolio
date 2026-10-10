@@ -38,7 +38,7 @@ export function EducationSection({ depth }: EducationSectionProps) {
             </span>
             <span
               aria-hidden="true"
-              className="relative z-1 col-start-1 row-start-1 mt-2.75 h-0.5 w-3.5 justify-self-center bg-accent group-data-now:h-0.75 group-data-now:w-5.5 group-data-now:shadow-[0_0_12px_2px_var(--accent)] sm:col-start-2"
+              className="relative z-1 col-start-1 row-start-1 mt-1.75 size-2 justify-self-center rounded-full bg-accent group-data-now:mt-1.25 group-data-now:size-3 group-data-now:shadow-[0_0_12px_2px_var(--accent)] sm:col-start-2"
             />
             <div className="col-start-2 min-w-0 sm:col-start-3 sm:pl-4.5">
               <h3 className="text-[19px] font-medium">{entry.title[lang]}</h3>
