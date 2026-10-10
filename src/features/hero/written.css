@@ -19,8 +19,10 @@
   }
 }
 
+/* Ends at once instead of not running: the end still fires, and the plain text comes back. */
 @media (prefers-reduced-motion: reduce) {
   .written-letter {
-    animation: none;
+    animation-duration: 1ms;
+    animation-delay: 0ms !important;
   }
 }
