@@ -15,6 +15,7 @@ export const siteContent: SiteContent = {
     copyAddress: { fr: "Copier l'adresse", en: "Copy address" },
     addressCopied: { fr: "Adresse copiée", en: "Address copied" },
     language: { fr: "Langue", en: "Language" },
+    doorSwitch: { fr: "Changer de porte", en: "Switch door" },
     skipIntro: { fr: "Passer l'intro", en: "Skip intro" },
     demo: { fr: "Démo", en: "Demo" },
     comingSoon: { fr: "Démo prochainement...", en: "Coming soon..." },
@@ -28,9 +29,9 @@ export const siteContent: SiteContent = {
     },
     cv: {
       button: "CV",
-      title: {
-        fr: "Dans quelle langue ?",
-        en: "Which language?",
+      byLang: {
+        fr: { fr: "CV en français", en: "CV in French" },
+        en: { fr: "CV en anglais", en: "CV in English" },
       },
     },
   },

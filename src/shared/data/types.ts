@@ -122,13 +122,14 @@ export type UiText = {
   copyAddress: TextByLang;
   addressCopied: TextByLang;
   language: TextByLang; // label of the FR / EN switch
+  doorSwitch: TextByLang;
   skipIntro: TextByLang;
   demo: TextByLang;
   comingSoon: TextByLang;
   close: TextByLang; // shared by every dialog
   github: string; // brand name, not translated
   gate: { prompt: TextByLang };
-  cv: { button: string; title: TextByLang };
+  cv: { button: string; byLang: Record<Lang, TextByLang> };
 };
 
 export type Profile = {

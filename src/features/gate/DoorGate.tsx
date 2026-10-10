@@ -11,7 +11,7 @@ export function DoorGate() {
   const { lang } = useLang();
   return (
     // Always black, whatever the page background.
-    <section className="relative h-dvh overflow-hidden bg-black">
+    <section className="relative h-dvh overflow-clip bg-black">
       <div className="absolute top-3.5 right-3 z-10 sm:right-8">
         <LangToggle />
       </div>
@@ -24,7 +24,7 @@ export function DoorGate() {
           {siteContent.ui.gate.prompt[lang]}
         </p>
       </div>
-      <div className="absolute inset-x-0 top-[34svh] bottom-0 grid grid-cols-3 sm:top-[30svh]">
+      <div className="absolute inset-x-0 top-[34svh] bottom-0 flex justify-center gap-[clamp(36px,14vw,220px)] sm:top-[27svh]">
         {siteContent.doors.map((door) => (
           <GateDoor key={door.id} door={door} />
         ))}

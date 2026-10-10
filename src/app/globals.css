@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "../shared/ui/lines.css";
 @import "../features/gate/gate.css";
 
 :root {

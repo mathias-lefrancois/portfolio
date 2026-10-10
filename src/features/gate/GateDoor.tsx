@@ -25,7 +25,7 @@ export function GateDoor({ door }: GateDoorProps) {
       <span className="gate-slit" aria-hidden="true" />
       <span className="gate-fan" aria-hidden="true" />
       <span className="gate-label">
-        <span className="block text-[clamp(17px,1.7vw,22px)] font-medium">
+        <span className="block text-[15px] font-medium sm:text-[clamp(17px,1.7vw,22px)]">
           {door.name[lang]}
         </span>
         <span className="mt-1 hidden text-sm text-front-muted sm:block">

@@ -1,20 +1,15 @@
 "use client";
 
 import type { Door, SectionId, Depth } from "@/shared/data/types";
-import {
-  useEffect,
-  useLayoutEffect,
-  useRef,
-  type ComponentType,
-} from "react";
+import { useEffect, useLayoutEffect, useRef, type ComponentType } from "react";
 import { EducationSection } from "@/features/education/EducationSection";
 import { ProjectsSection } from "@/features/projects/ProjectsSection";
 import { SkillsSection } from "@/features/skills/SkillsSection";
 import { ContactSection } from "@/features/contact/ContactSection";
 import { StorySection } from "@/features/curious/StorySection";
 import { Header } from "@/features/header/Header";
+import { Hero } from "@/features/hero/Hero";
 import { useDoor } from "@/shared/door/DoorContext";
-import { useLang } from "@/shared/lang/LanguageContext";
 
 // One door's view: its sections, in its order and depth.
 
@@ -35,7 +30,6 @@ type DoorViewProps = {
 
 export function DoorView({ door }: DoorViewProps) {
   const { targetRef } = useDoor();
-  const { lang } = useLang();
   const headingRef = useRef<HTMLHeadingElement>(null);
   // Layout effect: scroll before paint, no visible jump.
   useLayoutEffect(() => {
@@ -77,12 +71,10 @@ export function DoorView({ door }: DoorViewProps) {
     };
   }, [door.id]);
   return (
-    <div>
+    // Phone: room for the door bar fixed at the bottom.
+    <div className="pb-[calc(58px+env(safe-area-inset-bottom))] md:pb-0">
       <Header />
-      {/* Screen readers only: the header switch already shows the door. */}
-      <h1 ref={headingRef} tabIndex={-1} className="sr-only">
-        {door.label[lang]}
-      </h1>
+      <Hero door={door} headingRef={headingRef} />
       {door.sections.map((id) => {
         const Section = SECTIONS[id];
         return <Section key={id} depth={door.depth} />;

@@ -1,19 +1,28 @@
-/* One door: a slit of light in a faint frame, its fan of light on the floor. */
+/* One door: a faint frame with a slit of light on its edge, its fan of light on the floor. */
 
+/* The button is the frame itself, plus a small margin around it. */
 .gate-door {
   position: relative;
+  width: var(--jamb);
+  height: calc(var(--split) * 100%);
   /* Half-width of the slit; the fan opens with it. */
   --slit: 2px;
   --spread: 0.4;
-  --split: 46%;
+  /* Share of the hall taken by the frame; the floor takes the rest. */
+  --split: 0.58;
+  --jamb: min(22vw, 260px);
+}
+
+/* Part of the button, so clicks just beside the frame still count. */
+.gate-door::before {
+  content: "";
+  position: absolute;
+  inset: -16px calc(-1 * clamp(10px, 2vw, 24px));
 }
 
 .gate-jamb {
   position: absolute;
-  top: 0;
-  right: 50%;
-  height: var(--split);
-  width: min(13vw, 150px);
+  inset: 0;
   border: 1px solid #ffffff1c;
   border-right: 0;
   background: linear-gradient(
@@ -26,23 +35,23 @@
 .gate-slit {
   position: absolute;
   top: 0;
-  left: 50%;
-  height: var(--split);
+  right: 0;
+  height: 100%;
   width: calc(var(--slit) * 2);
-  translate: -50% 0;
+  translate: 50% 0;
   background: var(--accent);
   box-shadow:
     0 0 18px 2px color-mix(in oklab, var(--accent) 70%, transparent),
     0 0 70px 10px color-mix(in oklab, var(--accent) 25%, transparent);
 }
 
-/* Wider than the door: the fan spills under its neighbours. */
+/* Centred on the slit and wider than the door: the light spills on the floor. */
 .gate-fan {
   position: absolute;
-  top: var(--split);
-  bottom: 0;
-  left: -40%;
-  right: -40%;
+  top: 100%;
+  left: calc(100% - var(--jamb) * 1.8);
+  width: calc(var(--jamb) * 3.6);
+  height: calc((1 - var(--split)) / var(--split) * 100%);
   background: linear-gradient(
     color-mix(in oklab, var(--accent) 55%, transparent),
     transparent 85%
@@ -56,23 +65,22 @@
   pointer-events: none;
 }
 
-/* Phone: under the slit, centred. Wider: inside the frame. */
+/* Phone: under the frame, centred. Wider: inside the frame. */
 .gate-label {
   position: absolute;
-  top: calc(var(--split) + 28px);
-  left: 0;
-  right: 0;
-  padding-inline: 8px;
+  top: calc(100% + 28px);
+  /* Wider than the door: a long name stays centred. */
+  left: -25%;
+  right: -25%;
   text-align: center;
 }
 
 @media (width >= 40rem) {
   .gate-label {
     top: auto;
-    bottom: calc(100% - var(--split) + 16px);
-    left: auto;
-    right: 50%;
-    width: min(13vw, 150px);
+    bottom: 16px;
+    left: 0;
+    right: 0;
     padding-inline: 16px 14px;
     text-align: start;
   }
