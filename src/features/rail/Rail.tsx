@@ -21,11 +21,18 @@ export function Rail({ sections }: RailProps) {
   const railRef = useRef<HTMLSpanElement>(null);
   // Where each name sits on the rail, as a share of it: read on every scroll, so a ref, not state.
   const marksRef = useRef<number[] | null>(null);
+  // Top of each section in the page, measured with the rest, never on scroll.
+  const sectionTopsRef = useRef<number[]>([]);
   const [tops, setTops] = useState<number[] | null>(null);
   const [active, setActive] = useState<number>(-1);
   // Remeasured on mount, resize and language change: the only things that move the sections.
   useLayoutEffect(() => {
     function measure() {
+      sectionTopsRef.current = sections.map(
+        (id) =>
+          (document.getElementById(id)?.getBoundingClientRect().top ?? 0) +
+          window.scrollY,
+      );
       const rail = railRef.current;
       if (rail === null || !window.matchMedia(WIDE).matches) {
         marksRef.current = null;
@@ -35,10 +42,7 @@ export function Rail({ sections }: RailProps) {
       const railBox = rail.getBoundingClientRect();
       const maxScroll =
         document.documentElement.scrollHeight - window.innerHeight;
-      const next = sections.map((id) => {
-        const section = document.getElementById(id);
-        const sectionTop =
-          (section?.getBoundingClientRect().top ?? 0) + window.scrollY;
+      const next = sectionTopsRef.current.map((sectionTop) => {
         const start = sectionTop - window.innerHeight * READING_LINE;
         const share =
           maxScroll > 0 ? Math.min(Math.max(start / maxScroll, 0), 1) : 0;
@@ -75,8 +79,10 @@ export function Rail({ sections }: RailProps) {
           if (progress >= marks[index]) current = index;
         } else {
           // No names on the rail: the section in the upper half of the screen is the current one.
-          const top = document.getElementById(id)?.getBoundingClientRect().top;
-          if (top !== undefined && top < window.innerHeight / 2)
+          if (
+            sectionTopsRef.current[index] <
+            window.scrollY + window.innerHeight / 2
+          )
             current = index;
         }
       });
