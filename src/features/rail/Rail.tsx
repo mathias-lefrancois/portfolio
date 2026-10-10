@@ -98,7 +98,7 @@ export function Rail({ sections }: RailProps) {
                   section?.scrollIntoView();
                   section?.focus({ preventScroll: true });
                 }}
-                className="block py-1 text-sm whitespace-nowrap text-front-secondary hover:text-front focus-visible:outline-2 focus-visible:outline-focus wide:pl-5.5 wide:text-[15px]"
+                className="block py-1 text-sm whitespace-nowrap text-front-secondary hover:text-accent focus-visible:outline-2 focus-visible:outline-focus wide:pl-5.5 wide:text-[15px]"
               >
                 {siteContent.sectionTitles[id][lang]}
               </a>
