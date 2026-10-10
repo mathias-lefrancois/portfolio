@@ -1,0 +1,26 @@
+/* One letter of a written sentence: it rises 0.35em, fades in and loses a 2px blur. */
+.written-letter {
+  position: relative;
+  animation:
+    written-rise 0.22s cubic-bezier(0.33, 1, 0.68, 1) both,
+    written-focus 0.14s cubic-bezier(0.33, 1, 0.68, 1) both;
+}
+
+@keyframes written-rise {
+  from {
+    top: 0.35em;
+    opacity: 0;
+  }
+}
+
+@keyframes written-focus {
+  from {
+    filter: blur(2px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .written-letter {
+    animation: none;
+  }
+}

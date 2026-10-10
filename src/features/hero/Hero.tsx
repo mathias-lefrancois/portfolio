@@ -8,8 +8,13 @@ import { useLang } from "@/shared/lang/LanguageContext";
 import { FileText } from "lucide-react";
 import { IconBrandGithub } from "@tabler/icons-react";
 import { ExternalLink } from "@/shared/ui/ExternalLink";
+import { WrittenText } from "@/features/hero/WrittenText";
 
 // Top of a door's page: the name, the door's sentence, then facts and CVs.
+
+// Both write together; the short name needs a wider gap between letters to be seen writing.
+const NAME_GAP = 20;
+const LEDE_GAP = 5;
 
 type HeroProps = {
   door: Door;
@@ -25,12 +30,12 @@ export function Hero({ door, headingRef }: HeroProps) {
         tabIndex={-1}
         className="text-[clamp(48px,8vw,128px)] leading-[0.98] font-extralight tracking-[-0.03em] text-balance outline-none"
       >
-        {siteContent.profile.name}
+        <WrittenText text={siteContent.profile.name} gap={NAME_GAP} />
         {/* The view changed: say which door, the switch only shows it. */}
         <span className="sr-only">, {door.label[lang]}</span>
       </h1>
       <p className="mt-5 max-w-[46ch] text-[clamp(19px,1.9vw,25px)] leading-[1.4] font-light text-front-secondary">
-        {door.lede[lang]}
+        <WrittenText text={door.lede[lang]} gap={LEDE_GAP} />
       </p>
       {door.facts && (
         <ul className="mt-5.5 flex flex-wrap text-sm text-front-secondary max-sm:flex-col max-sm:gap-1">
