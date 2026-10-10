@@ -5,13 +5,11 @@
   --front: #f7f7f7;
   --front-secondary: #d1d1d1;
   --front-muted: #ababab;
-  --front-faint: #696969;
   --border: #333333;
   --border-strong: #4d4d4d;
   --surface: #1d1d1d;
   --raised: #232323;
   --accent: var(--front);
-  --on-accent: var(--back);
   /* Same element as [data-door]: focus follows the door color. */
   --focus: var(--accent);
   --recruiter: #ffb547;
@@ -44,17 +42,12 @@
   --color-front: var(--front);
   --color-front-secondary: var(--front-secondary);
   --color-front-muted: var(--front-muted);
-  --color-front-faint: var(--front-faint);
   --color-surface: var(--surface);
   --color-raised: var(--raised);
   --color-border: var(--border);
   --color-border-strong: var(--border-strong);
   --color-accent: var(--accent);
-  --color-on-accent: var(--on-accent);
   --color-focus: var(--focus);
-  --color-recruiter: var(--recruiter);
-  --color-dev: var(--dev);
-  --color-curious: var(--curious);
 }
 
 body {
@@ -114,6 +107,9 @@ html.lang-pending body > * {
       inset 0 -2px var(--accent),
       0 6px 12px -8px var(--accent);
   }
+  &:focus-visible {
+    outline: 2px solid var(--focus);
+  }
 }
 
 /* The main action keeps its line lit: a recruiter looks for it first. */
@@ -124,6 +120,10 @@ html.lang-pending body > * {
   box-shadow:
     inset 0 -2px var(--accent),
     0 6px 14px -8px var(--accent);
+
+  &:focus-visible {
+    outline: 2px solid var(--focus);
+  }
 }
 
 /* Section heading, led by a short bar of light in the door color. */

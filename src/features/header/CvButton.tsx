@@ -13,7 +13,7 @@ export function CvButton() {
       href={siteContent.cvFiles[lang]}
       target="_blank"
       rel="noopener noreferrer"
-      className="line-button-main flex min-h-10 items-center gap-1.5 text-[15px] focus-visible:outline-2 focus-visible:outline-focus"
+      className="line-button-main flex min-h-10 items-center gap-1.5 text-[15px]"
     >
       <FileText className="size-4" aria-hidden="true" />
       {siteContent.ui.cv.button}

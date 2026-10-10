@@ -7,6 +7,7 @@ import { siteContent } from "@/shared/data/siteContent";
 import { useLang } from "@/shared/lang/LanguageContext";
 import { FileText } from "lucide-react";
 import { IconBrandGithub } from "@tabler/icons-react";
+import { ExternalLink } from "@/shared/ui/ExternalLink";
 
 // Top of a door's page: the name, the door's sentence, then facts and CVs.
 
@@ -46,28 +47,23 @@ export function Hero({ door, headingRef }: HeroProps) {
       )}
       {/* Recruiters look for the CV first: both PDFs, right at the top. */}
       {door.id === "recruiter" && (
-        <div className="mt-5 flex flex-wrap gap-x-6.5 gap-y-2.5">
+        <div className="mt-5 flex flex-wrap gap-x-6.5 gap-y-2.5 text-[15px]">
           {LANGS.map((code) => (
             <a
               key={code}
               href={siteContent.cvFiles[code]}
               target="_blank"
               rel="noopener noreferrer"
-              className={`${code === lang ? "line-button-main" : "line-button"} flex items-center gap-1.5 text-[15px] focus-visible:outline-2 focus-visible:outline-focus`}
+              className={`${code === lang ? "line-button-main" : "line-button"} flex items-center gap-1.5 text-[15px]`}
             >
               <FileText className="size-4" aria-hidden="true" />
               {siteContent.ui.cv.byLang[code][lang]}
             </a>
           ))}
-          <a
-            href={siteContent.contact.githubUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="line-button flex items-center gap-1.5 text-[15px] focus-visible:outline-2 focus-visible:outline-focus"
-          >
+          <ExternalLink href={siteContent.contact.githubUrl}>
             <IconBrandGithub className="size-4" aria-hidden="true" />
             {siteContent.ui.github}
-          </a>
+          </ExternalLink>
         </div>
       )}
     </section>

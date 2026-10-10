@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, type RefObject } from "react";
+import { useEffect, useRef } from "react";
 import type { Depth, DetailKind, Project } from "@/shared/data/types";
 import { useLang } from "@/shared/lang/LanguageContext";
 import { useDoor } from "@/shared/door/DoorContext";
@@ -8,7 +8,6 @@ import { siteContent } from "@/shared/data/siteContent";
 import { formatPeriod } from "@/shared/lib/formatDate";
 import {
   ArrowRight,
-  ArrowUpRight,
   Check,
   CircleDashed,
   X,
@@ -17,6 +16,7 @@ import {
 import { CodeBlock } from "@/features/projects/CodeBlock";
 import { IMAGE_HEIGHT, IMAGE_WIDTH } from "@/features/projects/imageSize";
 import Image from "next/image";
+import { ExternalLink } from "@/shared/ui/ExternalLink";
 
 // One project in full, in a native <dialog> sliding from the right.
 
@@ -27,20 +27,15 @@ const KIND_ICONS: Record<DetailKind, LucideIcon> = {
 };
 
 type ProjectDrawerProps = {
-  ref: RefObject<HTMLDialogElement | null>;
   project: Project | undefined;
   depth: Depth;
   onClose: () => void;
 };
 
-export function ProjectDrawer({
-  ref,
-  project,
-  depth,
-  onClose,
-}: ProjectDrawerProps) {
+export function ProjectDrawer({ project, depth, onClose }: ProjectDrawerProps) {
   const { lang } = useLang();
   const { setDoor, targetRef } = useDoor();
+  const ref = useRef<HTMLDialogElement>(null);
   const titleRef = useRef<HTMLHeadingElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   useEffect(() => {
@@ -50,8 +45,17 @@ export function ProjectDrawer({
       // The title, not the close button: the reader starts with the project.
       titleRef.current?.focus();
     }
-  }, [project, ref]);
+  }, [project]);
   const demo = project?.demo;
+  const picture = project !== undefined && (
+    <Image
+      src={project.image.src}
+      alt={project.image.alt[lang]}
+      width={IMAGE_WIDTH}
+      height={IMAGE_HEIGHT}
+      className="aspect-16/10 w-full object-cover"
+    />
+  );
   return (
     <dialog
       ref={ref}
@@ -74,7 +78,7 @@ export function ProjectDrawer({
             <button
               type="button"
               onClick={() => ref.current?.close()}
-              className="line-button flex cursor-pointer items-center gap-1.5 text-sm font-medium focus-visible:outline-2 focus-visible:outline-focus"
+              className="line-button flex cursor-pointer items-center gap-1.5 text-sm font-medium"
             >
               {siteContent.ui.close[lang]}
               <X className="size-4" aria-hidden="true" />
@@ -94,22 +98,10 @@ export function ProjectDrawer({
             ) : demo?.kind === "link" ? (
               // The picture leads to the live demo.
               <a href={demo.url} target="_blank" rel="noopener">
-                <Image
-                  src={project.image.src}
-                  alt={project.image.alt[lang]}
-                  width={IMAGE_WIDTH}
-                  height={IMAGE_HEIGHT}
-                  className="aspect-16/10 w-full object-cover"
-                />
+                {picture}
               </a>
             ) : (
-              <Image
-                src={project.image.src}
-                alt={project.image.alt[lang]}
-                width={IMAGE_WIDTH}
-                height={IMAGE_HEIGHT}
-                className="aspect-16/10 w-full object-cover"
-              />
+              picture
             )}
             <figcaption className="px-3 py-2 text-[13px] text-front-muted">
               {project.image.caption[lang]}
@@ -183,25 +175,13 @@ export function ProjectDrawer({
           )}
           <p className="mt-5 flex flex-wrap gap-x-6.5 gap-y-2.5 text-[15px]">
             {demo?.kind === "link" && (
-              <a
-                href={demo.url}
-                target="_blank"
-                rel="noopener"
-                className="line-button flex items-center gap-1 focus-visible:outline-2 focus-visible:outline-focus"
-              >
+              <ExternalLink href={demo.url}>
                 {siteContent.ui.demo[lang]}
-                <ArrowUpRight className="size-4" aria-hidden="true" />
-              </a>
+              </ExternalLink>
             )}
-            <a
-              href={project.repoUrl}
-              target="_blank"
-              rel="noopener"
-              className="line-button flex items-center gap-1 focus-visible:outline-2 focus-visible:outline-focus"
-            >
+            <ExternalLink href={project.repoUrl}>
               {siteContent.ui.github}
-              <ArrowUpRight className="size-4" aria-hidden="true" />
-            </a>
+            </ExternalLink>
             {depth === "summary" && project.details.length > 0 && (
               <button
                 type="button"
@@ -211,7 +191,7 @@ export function ProjectDrawer({
                   ref.current?.close();
                   setDoor("dev");
                 }}
-                className="line-button-main flex cursor-pointer items-center gap-1.5 focus-visible:outline-2 focus-visible:outline-focus"
+                className="line-button-main flex cursor-pointer items-center gap-1.5"
               >
                 {siteContent.ui.allDetails[lang]}
                 <ArrowRight className="size-4" aria-hidden="true" />

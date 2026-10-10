@@ -1,16 +1,17 @@
 "use client";
 
-import { useLayoutEffect, useRef, useState } from "react";
+import { useLayoutEffect, useState } from "react";
 import type { Depth } from "@/shared/data/types";
 import { useLang } from "@/shared/lang/LanguageContext";
 import { useDoor } from "@/shared/door/DoorContext";
 import { siteContent } from "@/shared/data/siteContent";
 import { formatPeriod } from "@/shared/lib/formatDate";
-import { ArrowRight, ArrowUpRight, Play } from "lucide-react";
+import { ArrowRight, Play } from "lucide-react";
 import { ProjectDrawer } from "@/features/projects/ProjectDrawer";
 import { IMAGE_HEIGHT, IMAGE_WIDTH } from "@/features/projects/imageSize";
 import Image from "next/image";
 import { Section } from "@/shared/ui/Section";
+import { ExternalLink } from "@/shared/ui/ExternalLink";
 
 type ProjectsSectionProps = {
   depth: Depth;
@@ -26,7 +27,6 @@ export function ProjectsSection({ depth }: ProjectsSectionProps) {
   const { lang } = useLang();
   const { targetRef } = useDoor();
   const [openId, setOpenId] = useState<string | null>(null);
-  const dialogRef = useRef<HTMLDialogElement>(null);
   // Runs before DoorView's effect: a project sent from another door opens at once.
   useLayoutEffect(() => {
     const target = targetRef.current;
@@ -98,15 +98,9 @@ export function ProjectsSection({ depth }: ProjectsSectionProps) {
                 </span>
               )}
               {project.demo?.kind === "link" && (
-                <a
-                  href={project.demo.url}
-                  target="_blank"
-                  rel="noopener"
-                  className="line-button flex items-center gap-1 focus-visible:outline-2 focus-visible:outline-focus"
-                >
+                <ExternalLink href={project.demo.url}>
                   {siteContent.ui.demo[lang]}
-                  <ArrowUpRight className="size-4" aria-hidden="true" />
-                </a>
+                </ExternalLink>
               )}
               {project.demo?.kind === "video" && (
                 <span className="flex items-center gap-1 py-1.5 text-front-muted">
@@ -114,21 +108,14 @@ export function ProjectsSection({ depth }: ProjectsSectionProps) {
                   {siteContent.ui.videoDemo[lang]}
                 </span>
               )}
-              <a
-                href={project.repoUrl}
-                target="_blank"
-                rel="noopener"
-                className="line-button flex items-center gap-1 focus-visible:outline-2 focus-visible:outline-focus"
-              >
+              <ExternalLink href={project.repoUrl}>
                 {siteContent.ui.github}
-                <ArrowUpRight className="size-4" aria-hidden="true" />
-              </a>
+              </ExternalLink>
             </p>
           </li>
         ))}
       </ul>
       <ProjectDrawer
-        ref={dialogRef}
         project={openProject}
         depth={depth}
         onClose={() => setOpenId(null)}

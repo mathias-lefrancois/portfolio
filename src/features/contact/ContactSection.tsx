@@ -1,12 +1,13 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { LANGS } from "@/shared/data/types";
 import { useLang } from "@/shared/lang/LanguageContext";
 import { siteContent } from "@/shared/data/siteContent";
-import { ArrowUpRight, Check, Copy, FileText } from "lucide-react";
+import { Check, Copy, FileText } from "lucide-react";
 import { IconBrandGithub, IconBrandLinkedin } from "@tabler/icons-react";
 import { Section } from "@/shared/ui/Section";
+import { ExternalLink } from "@/shared/ui/ExternalLink";
 
 const COPIED_DELAY = 2500;
 
@@ -15,17 +16,11 @@ export function ContactSection() {
   const { lang } = useLang();
   const { email, githubUrl, linkedinUrl } = siteContent.contact;
   const [copied, setCopied] = useState<boolean>(false);
-  useEffect(() => {
-    if (!copied) {
-      return;
-    }
-    const timer = setTimeout(() => setCopied(false), COPIED_DELAY);
-    return () => clearTimeout(timer);
-  }, [copied]);
   async function copyEmail() {
     try {
       await navigator.clipboard.writeText(email);
       setCopied(true);
+      setTimeout(() => setCopied(false), COPIED_DELAY);
     } catch {
       // Clipboard refused (permissions, old browser): the address stays selectable.
     }
@@ -43,7 +38,7 @@ export function ContactSection() {
         <button
           type="button"
           onClick={copyEmail}
-          className="line-button-main flex cursor-pointer items-center gap-1.5 text-[15px] focus-visible:outline-2 focus-visible:outline-focus"
+          className="line-button-main flex cursor-pointer items-center gap-1.5 text-[15px]"
         >
           {copied ? (
             <Check className="size-4.5" aria-hidden="true" />
@@ -67,33 +62,21 @@ export function ContactSection() {
             href={siteContent.cvFiles[code]}
             target="_blank"
             rel="noopener"
-            className="line-button flex items-center gap-1.5 focus-visible:outline-2 focus-visible:outline-focus"
+            className="line-button flex items-center gap-1.5"
           >
             <FileText className="size-4" aria-hidden="true" />
             {siteContent.ui.cv.byLang[code][lang]}
           </a>
         ))}
-        <a
-          href={githubUrl}
-          target="_blank"
-          rel="noopener"
-          className="line-button flex items-center gap-1.5 focus-visible:outline-2 focus-visible:outline-focus"
-        >
+        <ExternalLink href={githubUrl}>
           <IconBrandGithub className="size-4" aria-hidden="true" />
           {siteContent.ui.github}
-          <ArrowUpRight className="size-4" aria-hidden="true" />
-        </a>
-        <a
-          href={linkedinUrl}
-          target="_blank"
-          rel="noopener"
-          className="line-button flex items-center gap-1.5 focus-visible:outline-2 focus-visible:outline-focus"
-        >
+        </ExternalLink>
+        <ExternalLink href={linkedinUrl}>
           <IconBrandLinkedin className="size-4" aria-hidden="true" />
           {/* Brand name: not translated, so not in the data. */}
           LinkedIn
-          <ArrowUpRight className="size-4" aria-hidden="true" />
-        </a>
+        </ExternalLink>
       </p>
     </Section>
   );
