@@ -20,6 +20,8 @@ export const siteContent: SiteContent = {
     copyAddress: { fr: "Copier l'adresse", en: "Copy address" },
     addressCopied: { fr: "Adresse copiée", en: "Address copied" },
     language: { fr: "Langue", en: "Language" },
+    doorSwitch: { fr: "Changer de porte", en: "Switch door" },
+    contents: { fr: "Sommaire", en: "Contents" },
     skipIntro: { fr: "Passer l'intro", en: "Skip intro" },
     demo: { fr: "Démo", en: "Demo" },
     comingSoon: { fr: "Démo prochainement...", en: "Coming soon..." },

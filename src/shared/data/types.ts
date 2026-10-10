@@ -126,6 +126,8 @@ export type UiText = {
   copyAddress: TextByLang;
   addressCopied: TextByLang;
   language: TextByLang; // label of the FR / EN switch
+  doorSwitch: TextByLang;
+  contents: TextByLang;
   skipIntro: TextByLang;
   demo: TextByLang;
   comingSoon: TextByLang;

@@ -11,6 +11,7 @@ import { StoryEducationSection } from "@/features/curious/StoryEducationSection"
 import { StoryProjectsSection } from "@/features/curious/StoryProjectsSection";
 import { Header } from "@/features/header/Header";
 import { Hero } from "@/features/hero/Hero";
+import { Rail } from "@/features/rail/Rail";
 import { useDoor } from "@/shared/door/DoorContext";
 
 // One door's view: its sections, in its order and depth.
@@ -78,11 +79,15 @@ export function DoorView({ door }: DoorViewProps) {
     // Phone: room for the door bar fixed at the bottom.
     <div className="pb-[calc(58px+env(safe-area-inset-bottom))] md:pb-0">
       <Header />
-      <Hero door={door} headingRef={headingRef} />
-      {door.sections.map((id) => {
-        const Section = SECTIONS[id];
-        return <Section key={id} depth={door.depth} />;
-      })}
+      {/* The page column, right of the rail; wide screens keep room for the contents names. */}
+      <div className="mr-4 ml-[calc(var(--rail-x)+26px)] max-w-280 md:mr-[clamp(16px,4vw,56px)] wide:ml-[calc(var(--rail-x)+270px)]">
+        <Hero door={door} headingRef={headingRef} />
+        <Rail sections={door.sections} />
+        {door.sections.map((id) => {
+          const Section = SECTIONS[id];
+          return <Section key={id} depth={door.depth} />;
+        })}
+      </div>
     </div>
   );
 }

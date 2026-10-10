@@ -17,6 +17,8 @@
   --recruiter: #ffb547;
   --dev: #47f0a0;
   --curious: #79a8ff;
+  /* Distance from the left edge to the rail; the page column starts after it. */
+  --rail-x: clamp(16px, 2.4vw, 36px);
 }
 
 [data-door="recruiter"] {
@@ -35,6 +37,9 @@
 @theme inline {
   --font-sans: "IBM Plex Sans Variable", sans-serif;
   --font-mono: "IBM Plex Mono", monospace;
+  /* 1101px, where the contents names fit beside the rail. In rem like the other
+     breakpoints: Tailwind only sorts breakpoints that share a unit. */
+  --breakpoint-wide: 68.8125rem;
   --color-back: var(--back);
   --color-front: var(--front);
   --color-front-secondary: var(--front-secondary);
