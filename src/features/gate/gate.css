@@ -32,9 +32,10 @@
   );
 }
 
+/* Anchored at the bottom: when the intro grows its height, it rises from the floor. */
 .gate-slit {
   position: absolute;
-  top: 0;
+  bottom: 0;
   right: 0;
   height: 100%;
   width: calc(var(--slit) * 2);

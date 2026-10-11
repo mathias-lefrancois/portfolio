@@ -4,6 +4,7 @@ import { useLayoutEffect, useRef, type ReactNode } from "react";
 import type { SectionId } from "@/shared/data/types";
 import { useLang } from "@/shared/lang/LanguageContext";
 import { siteContent } from "@/shared/data/siteContent";
+import { prefersReducedMotion } from "@/shared/lib/motion";
 
 // Frame of every page section: its id, its title, a focus target for the contents,
 // and its entrance, once, the first time it comes on screen.
@@ -19,10 +20,7 @@ export function Section({ id, children }: SectionProps) {
   // Before paint: hidden from the very first frame, so a section never flashes in then out.
   useLayoutEffect(() => {
     const section = sectionRef.current;
-    if (
-      section === null ||
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches
-    ) {
+    if (section === null || prefersReducedMotion()) {
       return;
     }
     // Hidden only now that the script can show it again: without JavaScript, it stays visible.
