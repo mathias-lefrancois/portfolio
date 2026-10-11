@@ -5,6 +5,8 @@ import { siteContent } from "@/shared/data/siteContent";
 import { GateDoor } from "@/features/gate/GateDoor";
 import { playIntro } from "@/features/gate/intro";
 import { useLang } from "@/shared/lang/LanguageContext";
+import { useDoor } from "@/shared/door/DoorContext";
+import type { DoorId } from "@/shared/data/types";
 import { LangToggle } from "@/shared/lang/LangToggle";
 import { prefersReducedMotion } from "@/shared/lib/motion";
 
@@ -19,7 +21,23 @@ type DoorGateProps = {
 
 export function DoorGate({ behind = false }: DoorGateProps) {
   const { lang } = useLang();
+  const { door } = useDoor();
   const gateRef = useRef<HTMLElement>(null);
+  // The door a page is closing back into: it gets the focus once the gate is live again.
+  const returnToRef = useRef<DoorId | null>(null);
+  useEffect(() => {
+    if (behind) {
+      returnToRef.current = door;
+      return;
+    }
+    const returnTo = returnToRef.current;
+    if (returnTo !== null) {
+      returnToRef.current = null;
+      gateRef.current
+        ?.querySelector<HTMLElement>(`[data-door="${returnTo}"]`)
+        ?.focus();
+    }
+  }, [behind, door]);
   const animationsRef = useRef<Animation[]>([]);
   const [introRunning, setIntroRunning] = useState<boolean>(false);
   // Before paint: the first frame already shows the intro's starting state, never its end.
