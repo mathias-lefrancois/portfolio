@@ -478,7 +478,7 @@ public ISalle faitSonChoix(Collection<ISalle> sallesAccessibles) {
           en: "The gallery: a grid of photos with a like link under each, and a message saying likes are reserved for logged-in accounts",
         },
         caption: {
-          fr: "Image tirée de la vidéo de démonstration",
+          fr: "Vidéo de démonstration",
           en: "Still from the demo video",
         },
       },
