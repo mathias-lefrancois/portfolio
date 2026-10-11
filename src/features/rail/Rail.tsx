@@ -4,6 +4,7 @@ import { useLayoutEffect, useRef, useState } from "react";
 import type { SectionId } from "@/shared/data/types";
 import { useLang } from "@/shared/lang/LanguageContext";
 import { siteContent } from "@/shared/data/siteContent";
+import { prefersReducedMotion } from "@/shared/lib/motion";
 
 // A section counts as started once its top passes this share of the screen.
 const READING_LINE = 0.35;
@@ -124,7 +125,8 @@ export function Rail({ sections }: RailProps) {
         data-rail
         aria-hidden="true"
         // Ends well above the bottom: the last name stays easy to reach.
-        className="fixed top-21 bottom-[15svh] left-[calc(var(--rail-x)+env(safe-area-inset-left))] z-5 w-0.75 rounded-[3px] bg-[color-mix(in_oklab,var(--accent)_25%,transparent)] md:top-23"
+        // Above the phone's contents bar, whose opaque background would otherwise cut it.
+        className="fixed top-21 bottom-[15svh] left-[calc(var(--rail-x)+env(safe-area-inset-left))] z-10 w-0.75 rounded-[3px] bg-[color-mix(in_oklab,var(--accent)_25%,transparent)] md:top-23"
       >
         {/* The light: --progress (0 to 1) is written by follow(). Height, not scale: a scale would squash the glow. */}
         <span className="absolute inset-x-0 top-0 h-[calc(var(--progress,0)*100%)] rounded-[3px] bg-accent shadow-[0_0_18px_2px_var(--accent)]" />
@@ -132,7 +134,8 @@ export function Rail({ sections }: RailProps) {
       <nav
         aria-label={siteContent.ui.contents[lang]}
         // Edge to edge, out of the page column: nothing shows on its sides.
-        className="sticky top-16 z-9 -mr-4 mb-7.5 -ml-[calc(var(--rail-x)+26px)] bg-back pt-2.5 pr-4 pb-3 pl-[calc(var(--rail-x)+26px)] shadow-[0_1px_0_var(--border)] md:top-18 md:-mr-[clamp(16px,4vw,56px)] md:pr-[clamp(16px,4vw,56px)] wide:fixed wide:top-0 wide:left-0 wide:z-26 wide:m-0 wide:size-0 wide:bg-transparent wide:p-0 wide:shadow-none"
+        // Its bottom line starts with the names, so it never crosses the rail.
+        className="sticky top-16 z-9 -mr-4 mb-7.5 -ml-[calc(var(--rail-x)+26px)] bg-back pt-2.5 pr-4 pb-3 pl-[calc(var(--rail-x)+26px)] after:absolute after:right-0 after:bottom-0 after:left-[calc(var(--rail-x)+26px)] after:h-px after:bg-border md:top-18 md:-mr-[clamp(16px,4vw,56px)] md:pr-[clamp(16px,4vw,56px)] wide:fixed wide:top-0 wide:left-0 wide:z-26 wide:m-0 wide:size-0 wide:bg-transparent wide:p-0 wide:after:hidden"
       >
         <ul className="flex gap-4 overflow-x-auto scrollbar-none wide:block wide:overflow-visible">
           {sections.map((id, index) => (
@@ -151,7 +154,9 @@ export function Rail({ sections }: RailProps) {
                   // A plain hash link would push a history entry the door switch reads as "back to the gate".
                   event.preventDefault();
                   const section = document.getElementById(id);
-                  section?.scrollIntoView();
+                  section?.scrollIntoView({
+                    behavior: prefersReducedMotion() ? "auto" : "smooth",
+                  });
                   section?.focus({ preventScroll: true });
                 }}
                 className="block py-1 text-sm whitespace-nowrap text-front-secondary hover:text-accent focus-visible:outline-2 focus-visible:outline-focus aria-[current=location]:text-front max-wide:aria-[current=location]:shadow-[inset_0_-2px_var(--accent)] wide:pl-5.5 wide:text-[15px] motion-safe:wide:transition-[translate,color] motion-safe:wide:duration-300 wide:aria-[current=location]:translate-x-1"
