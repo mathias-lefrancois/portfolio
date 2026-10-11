@@ -1,5 +1,12 @@
 /* One door: a faint frame with a slit of light on its edge, its fan of light on the floor. */
 
+/* Declared so it can be animated: an unregistered variable jumps from one value to the other. */
+@property --spread {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0.4;
+}
+
 /* The button is the frame itself, plus a small margin around it. */
 .gate-door {
   position: relative;
