@@ -121,6 +121,7 @@ export function Rail({ sections }: RailProps) {
     <>
       <span
         ref={railRef}
+        data-rail
         aria-hidden="true"
         // Ends well above the bottom: the last name stays easy to reach.
         className="fixed top-21 bottom-[15svh] left-(--rail-x) z-5 w-0.75 rounded-[3px] bg-[color-mix(in_oklab,var(--accent)_25%,transparent)] md:top-23"

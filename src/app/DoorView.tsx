@@ -76,8 +76,11 @@ export function DoorView({ door }: DoorViewProps) {
     };
   }, [door.id]);
   return (
-    // Phone: room for the door bar fixed at the bottom.
-    <div className="pb-[calc(58px+env(safe-area-inset-bottom))] md:pb-0">
+    // Over the gate during a passage, hence its own background; phone: room for the bottom door bar.
+    <div
+      data-view
+      className="relative z-40 min-h-dvh bg-back pb-[calc(58px+env(safe-area-inset-bottom))] md:pb-0"
+    >
       <Header />
       {/* The page column, right of the rail; wide screens keep room for the contents names. */}
       <div className="mr-4 ml-[calc(var(--rail-x)+26px)] max-w-280 md:mr-[clamp(16px,4vw,56px)] wide:ml-[calc(var(--rail-x)+270px)]">

@@ -24,7 +24,7 @@ type HeroProps = {
 export function Hero({ door, headingRef }: HeroProps) {
   const { lang } = useLang();
   return (
-    <section className="pt-12 pb-[clamp(70px,11vh,110px)] md:pt-19">
+    <section data-hero className="pt-12 pb-[clamp(70px,11vh,110px)] md:pt-19">
       <h1
         ref={headingRef}
         tabIndex={-1}

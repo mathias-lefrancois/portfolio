@@ -13,7 +13,11 @@ import { prefersReducedMotion } from "@/shared/lib/motion";
 // Once per visit: a reload or a return to the gate in the same tab skips it.
 const INTRO_SEEN_KEY = "intro-seen";
 
-export function DoorGate() {
+type DoorGateProps = {
+  behind?: boolean; // under a page during a passage: fixed, out of reach
+};
+
+export function DoorGate({ behind = false }: DoorGateProps) {
   const { lang } = useLang();
   const gateRef = useRef<HTMLElement>(null);
   const animationsRef = useRef<Animation[]>([]);
@@ -75,9 +79,11 @@ export function DoorGate() {
     // Always black, whatever the page background.
     <section
       ref={gateRef}
+      data-gate
+      inert={behind}
       // During the intro, a click anywhere ends it instead of opening a door.
       onClick={introRunning ? skipIntro : undefined}
-      className="relative h-dvh overflow-clip bg-black"
+      className={`${behind ? "fixed inset-0 z-30" : "relative"} h-dvh overflow-clip bg-black`}
     >
       <div className="absolute top-3.5 right-3 z-10 sm:right-8">
         <LangToggle />
