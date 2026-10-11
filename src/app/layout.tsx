@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import Script from "next/script";
 // Plex Sans is variable (every weight in one file); Plex Mono only comes per weight.
 import "@fontsource-variable/ibm-plex-sans";
@@ -12,6 +12,12 @@ import { siteContent } from "@/shared/data/siteContent";
 // Root layout: providers and pre-paint scripts.
 
 const { siteUrl, title, description } = siteContent.meta;
+
+// Cover: the page runs under the iPhone's rounded corners and home indicator,
+// so env(safe-area-inset-*) has real values and the bottom door bar can stay clear of them.
+export const viewport: Viewport = {
+  viewportFit: "cover",
+};
 
 export const metadata: Metadata = {
   // Turns relative URLs (og:url) into absolute ones.

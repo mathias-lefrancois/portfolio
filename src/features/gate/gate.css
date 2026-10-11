@@ -29,11 +29,18 @@
     --spread 0.6s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-/* Ajar on hover or keyboard focus: the slit widens and its light opens out on the floor. */
-.gate-door:hover,
+/* Ajar on hover or keyboard focus: the slit widens and its light opens out on the floor.
+   Hover only where there is one: on a touch screen it would stay stuck after a tap. */
 .gate-door:focus-visible {
   --slit: 16px;
   --spread: 1.4;
+}
+
+@media (hover: hover) {
+  .gate-door:hover {
+    --slit: 16px;
+    --spread: 1.4;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

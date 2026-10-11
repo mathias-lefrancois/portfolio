@@ -124,7 +124,7 @@ export function Rail({ sections }: RailProps) {
         data-rail
         aria-hidden="true"
         // Ends well above the bottom: the last name stays easy to reach.
-        className="fixed top-21 bottom-[15svh] left-(--rail-x) z-5 w-0.75 rounded-[3px] bg-[color-mix(in_oklab,var(--accent)_25%,transparent)] md:top-23"
+        className="fixed top-21 bottom-[15svh] left-[calc(var(--rail-x)+env(safe-area-inset-left))] z-5 w-0.75 rounded-[3px] bg-[color-mix(in_oklab,var(--accent)_25%,transparent)] md:top-23"
       >
         {/* The light: --progress (0 to 1) is written by follow(). Height, not scale: a scale would squash the glow. */}
         <span className="absolute inset-x-0 top-0 h-[calc(var(--progress,0)*100%)] rounded-[3px] bg-accent shadow-[0_0_18px_2px_var(--accent)]" />
@@ -142,7 +142,7 @@ export function Rail({ sections }: RailProps) {
               data-active={index === active || undefined}
               // Off screen until measured, so no name flashes at the top.
               style={tops === null ? undefined : { top: `${tops[index]}px` }}
-              className="shrink-0 wide:absolute wide:-top-25 wide:left-[calc(var(--rail-x)+1.5px)] wide:-mt-3.25 wide:flex wide:h-6.5 wide:w-50 wide:items-center wide:before:absolute wide:before:top-1/2 wide:before:-left-1 wide:before:-mt-1 wide:before:size-2 wide:before:rounded-full wide:before:bg-back wide:before:shadow-[inset_0_0_0_1.5px_var(--accent)] wide:before:content-[''] motion-safe:wide:before:transition-[background-color,scale,box-shadow] motion-safe:wide:before:duration-300 data-past:wide:before:bg-accent data-active:wide:before:scale-145 data-active:wide:before:bg-accent data-active:wide:before:shadow-[0_0_12px_2px_var(--accent)]"
+              className="shrink-0 wide:absolute wide:-top-25 wide:left-[calc(var(--rail-x)+env(safe-area-inset-left)+1.5px)] wide:-mt-3.25 wide:flex wide:h-6.5 wide:w-50 wide:items-center wide:before:absolute wide:before:top-1/2 wide:before:-left-1 wide:before:-mt-1 wide:before:size-2 wide:before:rounded-full wide:before:bg-back wide:before:shadow-[inset_0_0_0_1.5px_var(--accent)] wide:before:content-[''] motion-safe:wide:before:transition-[background-color,scale,box-shadow] motion-safe:wide:before:duration-300 data-past:wide:before:bg-accent data-active:wide:before:scale-145 data-active:wide:before:bg-accent data-active:wide:before:shadow-[0_0_12px_2px_var(--accent)]"
             >
               <a
                 href={`#${id}`}
