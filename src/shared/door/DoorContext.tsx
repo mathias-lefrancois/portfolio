@@ -10,17 +10,21 @@ import {
   type ReactNode,
 } from "react";
 import type { DoorId } from "@/shared/data/types";
+import { prefersReducedMotion } from "@/shared/lib/motion";
 
 // Active door, shared by the header, the gate and the views,
 // and where the passage between the gate and a page stands.
 
 // gate -> entering -> page -> leaving -> gate. During entering and leaving, both screens are shown.
-export type Phase = "gate" | "entering" | "page" | "leaving";
+// page -> switching -> page: another door's page replaces this one, halfway through its animation.
+export type Phase = "gate" | "entering" | "page" | "leaving" | "switching";
 
 type DoorContextValue = {
   door: DoorId | null; // the page shown or being entered; null on the gate
   phase: Phase;
+  nextDoor: DoorId | null; // the door a switch is heading to
   setDoor: (door: DoorId | null) => void;
+  swapDoor: () => void; // called by the switch halfway: the next door's page replaces this one
   endPassage: () => void; // called by the passage once its animation is over
   targetRef: RefObject<string | null>; // one-shot scroll target for "see details"
 };
@@ -31,6 +35,7 @@ export function DoorProvider({ children }: { children: ReactNode }) {
   const targetRef = useRef<string | null>(null);
   const [door, setDoor] = useState<DoorId | null>(null);
   const [phase, setPhase] = useState<Phase>("gate");
+  const [nextDoor, setNextDoor] = useState<DoorId | null>(null);
   // Read by the Back listener, which is set up once and would otherwise see the first phase only.
   const phaseRef = useRef<Phase>(phase);
   useEffect(() => {
@@ -47,7 +52,7 @@ export function DoorProvider({ children }: { children: ReactNode }) {
   // The one place that moves between screens; history follows every move.
   function changeDoor(newDoor: DoorId | null) {
     // A request during a passage is dropped: it lasts under a second, a second click works.
-    if (newDoor === door || phase === "entering" || phase === "leaving") {
+    if (newDoor === door || (phase !== "gate" && phase !== "page")) {
       return;
     }
     history.pushState({ door: newDoor }, "");
@@ -57,8 +62,16 @@ export function DoorProvider({ children }: { children: ReactNode }) {
     } else if (newDoor === null) {
       // The page stays shown while it closes back into its slit.
       setPhase("leaving");
-    } else {
+    } else if (prefersReducedMotion()) {
       setDoor(newDoor);
+    } else {
+      setNextDoor(newDoor);
+      setPhase("switching");
+    }
+  }
+  function swapDoor() {
+    if (phase === "switching" && nextDoor !== null) {
+      setDoor(nextDoor);
     }
   }
   function endPassage() {
@@ -67,6 +80,9 @@ export function DoorProvider({ children }: { children: ReactNode }) {
     } else if (phase === "leaving") {
       setDoor(null);
       setPhase("gate");
+    } else if (phase === "switching") {
+      setNextDoor(null);
+      setPhase("page");
     }
   }
   useEffect(() => {
@@ -85,6 +101,7 @@ export function DoorProvider({ children }: { children: ReactNode }) {
         setPhase("entering");
       } else {
         setDoor(target);
+        setNextDoor(null);
         setPhase(target === null ? "gate" : "page");
       }
     }
@@ -95,7 +112,15 @@ export function DoorProvider({ children }: { children: ReactNode }) {
   }, []);
   return (
     <DoorContext
-      value={{ door, phase, setDoor: changeDoor, endPassage, targetRef }}
+      value={{
+        door,
+        phase,
+        nextDoor,
+        setDoor: changeDoor,
+        swapDoor,
+        endPassage,
+        targetRef,
+      }}
     >
       {children}
     </DoorContext>
