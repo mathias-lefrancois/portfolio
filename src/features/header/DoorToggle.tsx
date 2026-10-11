@@ -4,7 +4,7 @@ import { siteContent } from "@/shared/data/siteContent";
 import { useLang } from "@/shared/lang/LanguageContext";
 import { useDoor } from "@/shared/door/DoorContext";
 
-// Door switch: in the header on wide screens, a bottom bar on phones (H3).
+// Door switch: in the header on wide screens, a bottom bar on phones.
 
 export function DoorToggle() {
   const { door, setDoor } = useDoor();
@@ -22,7 +22,7 @@ export function DoorToggle() {
           data-door={item.id}
           aria-pressed={item.id === door}
           onClick={() => setDoor(item.id)}
-          className="group flex min-h-14.5 cursor-pointer flex-col items-center justify-center gap-1.5 px-1 text-[13px] text-front-muted hover:text-front focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent aria-pressed:text-front md:min-h-10 md:flex-row md:gap-2.5 md:px-3 md:text-[15px]"
+          className="group flex min-h-(--door-bar-h) cursor-pointer flex-col items-center justify-center gap-1.5 px-1 text-[13px] text-front-muted hover:text-front focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent aria-pressed:text-front md:min-h-10 md:flex-row md:gap-2.5 md:px-3 md:text-[15px]"
         >
           <span
             aria-hidden="true"

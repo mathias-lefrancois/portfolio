@@ -25,7 +25,7 @@ export function playIntro(gate: HTMLElement): Animation[] {
           fill,
         }),
       );
-      // Then a quick flicker, like a tube starting: offsets are the board's 50, 100 and 160 ms out of 260.
+      // Then a quick flicker, like a tube starting: dips at 50, 100 and 160 ms out of 260.
       animations.push(
         slit.animate(
           [

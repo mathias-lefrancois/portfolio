@@ -42,10 +42,8 @@ export function DoorView({ door }: DoorViewProps) {
     if (target !== null) {
       // "See details" target wins over the saved position.
       targetRef.current = null;
-      const entry = document.getElementById(target);
-      entry?.scrollIntoView();
-      // Keyboard users go on from the entry, not from the header.
-      entry?.focus({ preventScroll: true });
+      // The projects section has already put the focus on the entry's button.
+      document.getElementById(target)?.scrollIntoView();
     } else {
       const position = Number(sessionStorage.getItem(STORAGE_PREFIX + door.id));
       window.scrollTo(0, position);
@@ -79,11 +77,11 @@ export function DoorView({ door }: DoorViewProps) {
     // Over the gate during a passage, hence its own background; phone: room for the bottom door bar.
     <div
       data-view
-      className="relative z-40 min-h-dvh bg-back pb-[calc(58px+env(safe-area-inset-bottom))] md:pb-0"
+      className="relative z-40 min-h-dvh bg-back pb-[calc(var(--door-bar-h)+env(safe-area-inset-bottom))] md:pb-0"
     >
       <Header />
       {/* The page column, right of the rail; wide screens keep room for the contents names. */}
-      <div className="mr-4 ml-[calc(var(--rail-x)+26px)] max-w-280 md:mr-[clamp(16px,4vw,56px)] wide:ml-[calc(var(--rail-x)+270px)]">
+      <div className="mr-(--column-end) ml-(--column-x) max-w-280 wide:ml-[calc(var(--rail-x)+270px)]">
         <Hero door={door} headingRef={headingRef} />
         <Rail sections={door.sections} />
         {door.sections.map((id) => {

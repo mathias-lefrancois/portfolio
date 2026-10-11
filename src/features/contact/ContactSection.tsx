@@ -1,26 +1,42 @@
 "use client";
 
-import { useState } from "react";
-import { LANGS } from "@/shared/data/types";
+import { useEffect, useRef, useState } from "react";
 import { useLang } from "@/shared/lang/LanguageContext";
 import { siteContent } from "@/shared/data/siteContent";
-import { Check, Copy, FileText } from "lucide-react";
+import { Check, Copy } from "lucide-react";
 import { IconBrandGithub, IconBrandLinkedin } from "@tabler/icons-react";
 import { Section } from "@/shared/ui/Section";
 import { ExternalLink } from "@/shared/ui/ExternalLink";
+import { CvLinks } from "@/shared/ui/CvLinks";
 
 const COPIED_DELAY = 2500;
 
-// Final call (M2): the address in large type, a button to copy it, then the other ways in.
+// Final call: the address in large type, a button to copy it, then the other ways in.
 export function ContactSection() {
   const { lang } = useLang();
   const { email, githubUrl, linkedinUrl } = siteContent.contact;
   const [copied, setCopied] = useState<boolean>(false);
+  const timerRef = useRef<number | null>(null);
+  // Leaving the page must not leave a timer behind.
+  useEffect(() => {
+    return () => {
+      if (timerRef.current !== null) {
+        clearTimeout(timerRef.current);
+      }
+    };
+  }, []);
   async function copyEmail() {
     try {
       await navigator.clipboard.writeText(email);
       setCopied(true);
-      setTimeout(() => setCopied(false), COPIED_DELAY);
+      // A new copy restarts the delay, so the message stays its full time.
+      if (timerRef.current !== null) {
+        clearTimeout(timerRef.current);
+      }
+      timerRef.current = window.setTimeout(
+        () => setCopied(false),
+        COPIED_DELAY,
+      );
     } catch {
       // Clipboard refused (permissions, old browser): the address stays selectable.
     }
@@ -56,18 +72,7 @@ export function ContactSection() {
         {copied && siteContent.ui.addressCopied[lang]}
       </span>
       <p className="mt-4.5 flex flex-wrap gap-x-6.5 gap-y-3 text-[15px]">
-        {LANGS.map((code) => (
-          <a
-            key={code}
-            href={siteContent.cvFiles[code]}
-            target="_blank"
-            rel="noopener"
-            className="line-button flex items-center gap-1.5"
-          >
-            <FileText className="size-4" aria-hidden="true" />
-            {siteContent.ui.cv.byLang[code][lang]}
-          </a>
-        ))}
+        <CvLinks />
         <ExternalLink href={githubUrl}>
           <IconBrandGithub className="size-4" aria-hidden="true" />
           {siteContent.ui.github}

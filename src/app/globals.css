@@ -17,6 +17,18 @@
   --curious: #79a8ff;
   /* Distance from the left edge to the rail; the page column starts after it. */
   --rail-x: clamp(16px, 2.4vw, 36px);
+  /* Shared by the header and everything that sits right under it. */
+  --header-h: 4rem;
+  /* Edges of the page column; the contents bar reaches past them to the screen's edges. */
+  --column-x: calc(var(--rail-x) + 26px);
+  --column-end: 1rem;
+  /* Phone door bar; the page keeps that much room at its bottom. */
+  --door-bar-h: 58px;
+
+  @variant md {
+    --header-h: 4.5rem;
+    --column-end: clamp(16px, 4vw, 56px);
+  }
 }
 
 [data-door="recruiter"] {

@@ -17,7 +17,7 @@ const LEVEL_SHARE: Record<LangLevel, number> = {
   Native: 1,
 };
 
-// Group titles are the bright, heavy line; the technologies stay discreet (K3).
+// Group titles are the bright, heavy line; the technologies stay discreet.
 const GROUP_TITLE =
   "mb-2.5 flex items-center gap-2.5 text-[15px] font-medium before:h-[0.85em] before:w-0.5 before:flex-none before:bg-accent before:shadow-[0_0_10px_1px_color-mix(in_oklab,var(--accent)_60%,transparent)] before:content-['']";
 

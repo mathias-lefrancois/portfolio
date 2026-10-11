@@ -91,7 +91,7 @@ export function Swap({ nextDoor }: SwapProps) {
     <div data-door={nextDoor} aria-hidden="true">
       <span
         ref={lineRef}
-        className="fixed inset-x-0 top-15.75 z-50 h-0.5 bg-accent shadow-[0_0_14px_1px_var(--accent)] md:top-17.75"
+        className="fixed inset-x-0 top-[calc(var(--header-h)-1px)] z-50 h-0.5 bg-accent shadow-[0_0_14px_1px_var(--accent)]"
       />
     </div>
   );

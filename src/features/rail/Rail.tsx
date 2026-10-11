@@ -9,7 +9,6 @@ import { prefersReducedMotion } from "@/shared/lib/motion";
 // A section counts as started once its top passes this share of the screen.
 const READING_LINE = 0.35;
 const MIN_GAP = 30;
-const WIDE = "(min-width: 68.8125rem)";
 
 type RailProps = {
   sections: SectionId[];
@@ -20,13 +19,15 @@ type RailProps = {
 export function Rail({ sections }: RailProps) {
   const { lang } = useLang();
   const railRef = useRef<HTMLSpanElement>(null);
+  const navRef = useRef<HTMLElement>(null);
   // Where each name sits on the rail, as a share of it: read on every scroll, so a ref, not state.
   const marksRef = useRef<number[] | null>(null);
   // Top of each section in the page, measured with the rest, never on scroll.
   const sectionTopsRef = useRef<number[]>([]);
   const [tops, setTops] = useState<number[] | null>(null);
   const [active, setActive] = useState<number>(-1);
-  // Remeasured on mount, resize and language change: the only things that move the sections.
+  // Remeasured whenever something on the page changes size (language, late fonts, window):
+  // any of them moves the sections.
   useLayoutEffect(() => {
     function measure() {
       sectionTopsRef.current = sections.map(
@@ -35,7 +36,13 @@ export function Rail({ sections }: RailProps) {
           window.scrollY,
       );
       const rail = railRef.current;
-      if (rail === null || !window.matchMedia(WIDE).matches) {
+      const nav = navRef.current;
+      // Asks the CSS which layout it shows, so the breakpoint lives in one place.
+      if (
+        rail === null ||
+        nav === null ||
+        getComputedStyle(nav).position !== "fixed"
+      ) {
         marksRef.current = null;
         setTops(null);
         return;
@@ -108,16 +115,23 @@ export function Rail({ sections }: RailProps) {
     function handleScroll() {
       schedule(follow);
     }
+    // The window too: its height alone changes the reading line without resizing the page.
     window.addEventListener("resize", handleResize);
     window.addEventListener("scroll", handleScroll, { passive: true });
+    const observer = new ResizeObserver(handleResize);
+    const column = railRef.current?.parentElement;
+    if (column) {
+      [...column.children].forEach((child) => observer.observe(child));
+    }
     return () => {
+      observer.disconnect();
       window.removeEventListener("resize", handleResize);
       window.removeEventListener("scroll", handleScroll);
       if (frame !== null) {
         cancelAnimationFrame(frame);
       }
     };
-  }, [sections, lang]);
+  }, [sections]);
   return (
     <>
       <span
@@ -126,16 +140,17 @@ export function Rail({ sections }: RailProps) {
         aria-hidden="true"
         // Ends well above the bottom: the last name stays easy to reach.
         // Above the phone's contents bar, whose opaque background would otherwise cut it.
-        className="fixed top-21 bottom-[15svh] left-[calc(var(--rail-x)+env(safe-area-inset-left))] z-10 w-0.75 rounded-[3px] bg-[color-mix(in_oklab,var(--accent)_25%,transparent)] md:top-23"
+        className="fixed top-[calc(var(--header-h)+20px)] bottom-[15svh] left-[calc(var(--rail-x)+env(safe-area-inset-left))] z-10 w-0.75 rounded-[3px] bg-[color-mix(in_oklab,var(--accent)_25%,transparent)]"
       >
         {/* The light: --progress (0 to 1) is written by follow(). Height, not scale: a scale would squash the glow. */}
         <span className="absolute inset-x-0 top-0 h-[calc(var(--progress,0)*100%)] rounded-[3px] bg-accent shadow-[0_0_18px_2px_var(--accent)]" />
       </span>
       <nav
+        ref={navRef}
         aria-label={siteContent.ui.contents[lang]}
         // Edge to edge, out of the page column: nothing shows on its sides.
         // Its bottom line starts with the names, so it never crosses the rail.
-        className="sticky top-16 z-9 -mr-4 mb-7.5 -ml-[calc(var(--rail-x)+26px)] bg-back pt-2.5 pr-4 pb-3 pl-[calc(var(--rail-x)+26px)] after:absolute after:right-0 after:bottom-0 after:left-[calc(var(--rail-x)+26px)] after:h-px after:bg-border md:top-18 md:-mr-[clamp(16px,4vw,56px)] md:pr-[clamp(16px,4vw,56px)] wide:fixed wide:top-0 wide:left-0 wide:z-26 wide:m-0 wide:size-0 wide:bg-transparent wide:p-0 wide:after:hidden"
+        className="sticky top-(--header-h) z-9 -mr-(--column-end) mb-7.5 -ml-(--column-x) bg-back pt-2.5 pr-(--column-end) pb-3 pl-(--column-x) after:absolute after:right-0 after:bottom-0 after:left-(--column-x) after:h-px after:bg-border wide:fixed wide:top-0 wide:left-0 wide:z-26 wide:m-0 wide:size-0 wide:bg-transparent wide:p-0 wide:after:hidden"
       >
         <ul className="flex gap-4 overflow-x-auto scrollbar-none wide:block wide:overflow-visible">
           {sections.map((id, index) => (

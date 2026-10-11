@@ -12,7 +12,7 @@ export function CvButton() {
     <a
       href={siteContent.cvFiles[lang]}
       target="_blank"
-      rel="noopener noreferrer"
+      rel="noopener"
       className="line-button-main flex min-h-10 items-center gap-1.5 text-[15px]"
     >
       <FileText className="size-4" aria-hidden="true" />

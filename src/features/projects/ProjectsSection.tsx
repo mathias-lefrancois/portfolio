@@ -47,7 +47,7 @@ export function ProjectsSection({ depth }: ProjectsSectionProps) {
           <li
             key={project.id}
             id={project.id}
-            // The line under the row lights up on hover and keyboard focus (R3).
+            // The line under the row lights up on hover and keyboard focus.
             className="group relative grid scroll-mt-20 grid-cols-1 items-center gap-x-7 gap-y-2 border-b border-border py-5 after:absolute after:-bottom-px after:left-0 after:h-0.5 after:w-full after:origin-left after:scale-x-0 after:bg-accent after:shadow-[0_0_12px_var(--accent)] after:transition-transform after:duration-600 after:ease-[cubic-bezier(.2,.8,.2,1)] hover:after:scale-x-100 has-focus-visible:after:scale-x-100 md:grid-cols-[168px_minmax(0,1fr)_auto]"
           >
             <Image

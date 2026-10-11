@@ -15,7 +15,7 @@ const EDUCATION = siteContent.education.toSorted((a, b) =>
   b.startDate.localeCompare(a.startDate),
 );
 
-// Education as a timeline (D2): one tick per diploma, the current one glows.
+// Education as a timeline: one tick per diploma, the current one glows.
 export function EducationSection({ depth }: EducationSectionProps) {
   const { lang } = useLang();
   return (

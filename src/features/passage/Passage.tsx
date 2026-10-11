@@ -5,13 +5,13 @@ import type { DoorId } from "@/shared/data/types";
 import { useDoor } from "@/shared/door/DoorContext";
 import { prefersReducedMotion } from "@/shared/lib/motion";
 
-// E3 "S'ouvrir": the chosen slit opens into the page. The page shows through a rectangle that grows
+// The chosen slit opens into the page. The page shows through a rectangle that grows
 // from the slit to the screen; its left edge, a line of light, lands on the rail; its right edge runs off
 // to the side; the gate fades. Leaving plays the same thing backwards. A click or Escape ends it at once.
 
 const CHOOSE = 120; // ms for the other doors and the name to go out first: the choice reads before the opening
 const OPEN = 620; // ms for the rectangle to reach the rail and the screen's edges
-// The board's curves: power3.out for the opening, power2.out for the page, power1.out for the gate.
+// GSAP's curves: power3.out for the opening, power2.out for the page, power1.out for the gate.
 const OPENING = "cubic-bezier(0.165, 0.84, 0.44, 1)";
 const SETTLE = "cubic-bezier(0.215, 0.61, 0.355, 1)";
 const FADE = "cubic-bezier(0.25, 0.46, 0.45, 0.94)";

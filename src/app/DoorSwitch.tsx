@@ -13,7 +13,7 @@ export function DoorSwitch() {
   const { door, phase, nextDoor } = useDoor();
   const activeDoor = siteContent.doors.find((item) => item.id === door);
   const inPassage = phase === "entering" || phase === "leaving";
-  // Unknown id: fall back to the gate.
+  // No door chosen: the gate alone.
   if (activeDoor === undefined) {
     return <DoorGate />;
   }
