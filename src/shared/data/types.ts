@@ -146,6 +146,7 @@ export type Meta = {
   siteUrl: string;
   title: string;
   description: string;
+  jobTitle: string; // for search engines' structured data
 };
 
 export type SiteContent = {

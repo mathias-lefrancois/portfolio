@@ -49,6 +49,7 @@ export const siteContent: SiteContent = {
     title: "Mathias Lefrançois · Portfolio",
     description:
       "Portfolio de Mathias Lefrançois, étudiant en BUT Informatique à Bordeaux : Draft-SQL et autres projets, parcours et compétences.",
+    jobTitle: "Étudiant en BUT Informatique",
   },
   doors: [
     {
