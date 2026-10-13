@@ -3,7 +3,7 @@
 import { useLang } from "@/shared/lang/LanguageContext";
 import { siteContent } from "@/shared/data/siteContent";
 import { formatPeriod } from "@/shared/lib/formatDate";
-import { StoryRow, STORY_PLACEHOLDER } from "@/features/curious/StoryRow";
+import { StoryRow } from "@/features/curious/StoryRow";
 import { Section } from "@/shared/ui/Section";
 
 // Oldest first: the curious door tells the path in order.
@@ -28,7 +28,7 @@ export function StoryEducationSection() {
             title={entry.title[lang]}
             sub={entry.place}
           >
-            {entry.story?.[lang] ?? STORY_PLACEHOLDER}
+            {entry.story[lang]}
           </StoryRow>
         ))}
       </ol>

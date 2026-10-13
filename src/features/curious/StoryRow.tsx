@@ -1,9 +1,5 @@
 import type { ReactNode } from "react";
 
-// Placeholder until the stories are written. Search "Lorem" before any push: every push goes live.
-export const STORY_PLACEHOLDER =
-  "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.";
-
 type StoryRowProps = {
   period: string;
   title: string;

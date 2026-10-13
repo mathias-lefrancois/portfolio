@@ -49,7 +49,7 @@ export type Project = {
   name: TextByLang;
   context: TextByLang;
   summary: TextByLang;
-  story?: TextByLang;
+  story: TextByLang;
   details: DetailSection[];
   image: ProjectImage;
   stack: string[];
@@ -91,7 +91,7 @@ export type Education = {
   title: TextByLang;
   place: string;
   summary: TextByLang;
-  story?: TextByLang;
+  story: TextByLang;
   details?: TextByLang;
   startDate: IsoDate;
   endDate?: IsoDate;
