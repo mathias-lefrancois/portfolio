@@ -27,6 +27,13 @@ export const siteContent: SiteContent = {
     comingSoon: { fr: "Démo prochainement...", en: "Coming soon..." },
     close: { fr: "Fermer", en: "Close" },
     github: "GitHub",
+    notFound: {
+      title: {
+        fr: "Cette page n'existe pas.",
+        en: "This page does not exist.",
+      },
+      back: { fr: "Retour aux portes", en: "Back to the doors" },
+    },
     gate: {
       prompt: {
         fr: "Avant de commencer, qui êtes-vous ? Poussez la porte qui vous ressemble.",

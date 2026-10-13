@@ -134,6 +134,7 @@ export type UiText = {
   close: TextByLang; // shared by every dialog
   github: string; // brand name, not translated
   gate: { prompt: TextByLang };
+  notFound: { title: TextByLang; back: TextByLang };
   cv: { button: string; byLang: Record<Lang, TextByLang> };
 };
 
