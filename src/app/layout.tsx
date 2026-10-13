@@ -6,7 +6,6 @@ import "@fontsource/ibm-plex-mono/400.css";
 import "@/app/globals.css";
 import { LanguageProvider } from "@/shared/lang/LanguageContext";
 import { LANG_INIT_SCRIPT } from "@/shared/lang/initScripts";
-import { DoorProvider } from "@/shared/door/DoorContext";
 import { siteContent } from "@/shared/data/siteContent";
 
 // Root layout: providers and pre-paint scripts.
@@ -65,14 +64,14 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             __html: JSON.stringify(PERSON).replace(/</g, "\\u003c"),
           }}
         />
-        <LanguageProvider>
-          <DoorProvider>{children}</DoorProvider>
-        </LanguageProvider>
+        <LanguageProvider>{children}</LanguageProvider>
         {/* Cookie-free analytics. */}
         <Script
           src="https://cloud.umami.is/script.js"
           data-website-id="9135fcbb-52aa-4a7f-8352-cf49e9f967a2"
           data-domains="mathiaslefrancois.fr"
+          // The opt-out the legal notice offers: visitors who ask not to be tracked are not counted.
+          data-do-not-track="true"
         />
       </body>
     </html>

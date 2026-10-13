@@ -10,6 +10,8 @@ import {
   type ReactNode,
 } from "react";
 import type { DoorId } from "@/shared/data/types";
+import { siteContent } from "@/shared/data/siteContent";
+import { doorTitle } from "@/shared/door/doorTitle";
 import { prefersReducedMotion } from "@/shared/lib/motion";
 
 // Active door, shared by the header, the gate and the views,
@@ -31,23 +33,41 @@ type DoorContextValue = {
 
 const DoorContext = createContext<DoorContextValue | null>(null);
 
-export function DoorProvider({ children }: { children: ReactNode }) {
+// One address per door, so search engines can read each page: /recruiter, /dev, /curious.
+function doorPath(door: DoorId | null): string {
+  return door === null ? "/" : `/${door}`;
+}
+
+function doorFromPath(path: string): DoorId | null {
+  const id = path.replace(/\/$/, "").slice(1);
+  return siteContent.doors.find((door) => door.id === id)?.id ?? null;
+}
+
+type DoorProviderProps = {
+  initialDoor: DoorId | null; // the door whose address was loaded
+  children: ReactNode;
+};
+
+export function DoorProvider({ initialDoor, children }: DoorProviderProps) {
   const targetRef = useRef<string | null>(null);
-  const [door, setDoor] = useState<DoorId | null>(null);
-  const [phase, setPhase] = useState<Phase>("gate");
+  const [door, setDoor] = useState<DoorId | null>(initialDoor);
+  const [phase, setPhase] = useState<Phase>(
+    initialDoor === null ? "gate" : "page",
+  );
   const [nextDoor, setNextDoor] = useState<DoorId | null>(null);
   // Read by the Back listener, which is set up once and would otherwise see the first phase only.
   const phaseRef = useRef<Phase>(phase);
   useEffect(() => {
     phaseRef.current = phase;
   }, [phase]);
-  // Lets CSS tint the whole page with the door color.
+  // Lets CSS tint the whole page with the door color; the tab title follows the address.
   useEffect(() => {
     if (door === null) {
       delete document.documentElement.dataset.door;
     } else {
       document.documentElement.dataset.door = door;
     }
+    document.title = doorTitle(door);
   }, [door]);
   // The one place that moves between screens; history follows every move.
   function changeDoor(newDoor: DoorId | null) {
@@ -55,7 +75,8 @@ export function DoorProvider({ children }: { children: ReactNode }) {
     if (newDoor === door || (phase !== "gate" && phase !== "page")) {
       return;
     }
-    history.pushState({ door: newDoor }, "");
+    // Only the address changes: Next.js keeps the page as it is.
+    history.pushState(null, "", doorPath(newDoor));
     if (phase === "gate") {
       setDoor(newDoor);
       setPhase("entering");
@@ -87,12 +108,10 @@ export function DoorProvider({ children }: { children: ReactNode }) {
   }
   useEffect(() => {
     history.scrollRestoration = "manual";
-    // Keep Next.js router keys (__NA): without them, Back reloads the page.
-    history.replaceState({ ...history.state, door: null }, "");
     // Back cannot be dropped: history has already moved. Idle, it plays the passage;
     // during one, the passage ends at once and the screen follows.
-    function popLastDoor(event: PopStateEvent) {
-      const target: DoorId | null = event.state?.door ?? null;
+    function popLastDoor() {
+      const target = doorFromPath(location.pathname);
       const current = phaseRef.current;
       if (current === "page" && target === null) {
         setPhase("leaving");

@@ -1,14 +1,6 @@
-import { DoorSwitch } from "@/app/DoorSwitch";
-import { snippetsToHtml } from "@/features/projects/snippetsToHtml";
-import { SnippetsProvider } from "@/features/projects/SnippetsContext";
+import { Site } from "@/app/Site";
 
-// Single page: door gate, then the chosen view.
-
-export default async function Home() {
-  const snippets = await snippetsToHtml();
-  return (
-    <SnippetsProvider snippets={snippets}>
-      <DoorSwitch />
-    </SnippetsProvider>
-  );
+// The gate.
+export default function Home() {
+  return <Site door={null} />;
 }

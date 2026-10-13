@@ -41,10 +41,16 @@ export function DoorGate({ behind = false }: DoorGateProps) {
   }, [behind, door]);
   const animationsRef = useRef<Animation[]>([]);
   const [introRunning, setIntroRunning] = useState<boolean>(false);
+  // Reached from a door's own address, the gate first appears behind the closing page: no intro then.
+  const [mountedBehind] = useState<boolean>(behind);
   // Before paint: the first frame already shows the intro's starting state, never its end.
   useLayoutEffect(() => {
     const gate = gateRef.current;
     if (gate === null || prefersReducedMotion() || introPlayed) {
+      return;
+    }
+    if (mountedBehind) {
+      introPlayed = true;
       return;
     }
     const animations = playIntro(gate);
@@ -74,7 +80,7 @@ export function DoorGate({ behind = false }: DoorGateProps) {
       cancelled = true;
       animations.forEach((animation) => animation.cancel());
     };
-  }, []);
+  }, [mountedBehind]);
   function skipIntro() {
     animationsRef.current.forEach((animation) => animation.finish());
   }
