@@ -169,9 +169,21 @@ export function Rail({ sections }: RailProps) {
                   // A plain hash link would push a history entry the door switch reads as "back to the gate".
                   event.preventDefault();
                   const section = document.getElementById(id);
-                  section?.scrollIntoView({
-                    behavior: prefersReducedMotion() ? "auto" : "smooth",
-                  });
+                  const behavior = prefersReducedMotion() ? "auto" : "smooth";
+                  const marks = marksRef.current;
+                  if (marks !== null) {
+                    // Names on the rail: scroll to where the light ends exactly on this name's dot.
+                    // Rounded up, so the light reaches the mark and the name lights up.
+                    const maxScroll =
+                      document.documentElement.scrollHeight -
+                      window.innerHeight;
+                    window.scrollTo({
+                      top: Math.ceil(marks[index] * maxScroll),
+                      behavior,
+                    });
+                  } else {
+                    section?.scrollIntoView({ behavior });
+                  }
                   section?.focus({ preventScroll: true });
                 }}
                 className="block py-1 text-sm whitespace-nowrap text-front-secondary hover:text-accent focus-visible:outline-2 focus-visible:outline-focus aria-[current=location]:text-front max-wide:aria-[current=location]:shadow-[inset_0_-2px_var(--accent)] wide:pl-5.5 wide:text-[15px] motion-safe:wide:transition-[translate,color] motion-safe:wide:duration-300 wide:aria-[current=location]:translate-x-1"
