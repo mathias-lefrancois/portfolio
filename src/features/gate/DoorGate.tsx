@@ -12,8 +12,9 @@ import { prefersReducedMotion } from "@/shared/lib/motion";
 
 // Landing screen: the name, the question and the three doors.
 
-// Once per visit: a reload or a return to the gate in the same tab skips it.
-const INTRO_SEEN_KEY = "intro-seen";
+// Once per page load: a return to the gate skips it, a reload plays it again.
+// Module scope outlives the gate's unmounts, and a reload starts it over.
+let introPlayed = false;
 
 type DoorGateProps = {
   behind?: boolean; // under a page during a passage: fixed, out of reach
@@ -43,11 +44,7 @@ export function DoorGate({ behind = false }: DoorGateProps) {
   // Before paint: the first frame already shows the intro's starting state, never its end.
   useLayoutEffect(() => {
     const gate = gateRef.current;
-    if (
-      gate === null ||
-      prefersReducedMotion() ||
-      sessionStorage.getItem(INTRO_SEEN_KEY) !== null
-    ) {
+    if (gate === null || prefersReducedMotion() || introPlayed) {
       return;
     }
     const animations = playIntro(gate);
@@ -66,7 +63,7 @@ export function DoorGate({ behind = false }: DoorGateProps) {
     // Seen once it has played to its end, skipped or not.
     Promise.all(animations.map((animation) => animation.finished)).then(
       () => {
-        sessionStorage.setItem(INTRO_SEEN_KEY, "true");
+        introPlayed = true;
         setIntroRunning(false);
       },
       // Cancelled on unmount: nothing to record.
