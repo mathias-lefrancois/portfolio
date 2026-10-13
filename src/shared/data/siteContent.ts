@@ -61,8 +61,8 @@ export const siteContent: SiteContent = {
         en: "The essentials at a glance",
       },
       lede: {
-        fr: "Étudiant en 2e année de BUT Informatique à l'IUT de Bordeaux, en classe internationale. Je cherche un stage en janvier et une alternance pour ma 3e année.",
-        en: "Second-year student on the BUT in Computer Science at the Bordeaux IUT, in the international class. I am looking for an internship in January and a work-study programme for my third year.",
+        fr: "Étudiant en 2e année de BUT Informatique à l'IUT de Bordeaux, en classe internationale. Je cherche une alternance pour ma 3e année.",
+        en: "Second-year student on the BUT in Computer Science at the Bordeaux IUT, in the international class. I am looking for a work-study programme for my third year.",
       },
       facts: [
         {
@@ -127,6 +127,10 @@ export const siteContent: SiteContent = {
       summary: {
         fr: "Glissez-déposez des tables sur un canevas, définissez des colonnes et des contraintes, tracez des relations de clés étrangères et exportez du code DDL PostgreSQL prêt à l'emploi. Pas de serveur, pas de compte, pas d'inscription : tout est stocké dans le localStorage de votre navigateur. Ouvrez la page, créez un schéma, copiez le code SQL, collez-le dans psql.",
         en: "Drag tables onto a canvas, define columns and constraints, draw foreign-key relationships, and export ready-to-run PostgreSQL DDL. No backend, no account, no signup: everything lives in your browser's localStorage. Open the page, build a schema, copy the SQL, paste into psql.",
+      },
+      story: {
+        fr: "Ce fut pendant une période un peu creuse dans ma vie où, lors d'un cours de bases de données où l'on parlait d'un logiciel permettant de modéliser une base, que j'ai appris que cette application n'était pas disponible sur mon Mac. J'ai alors eu l'idée de créer ma propre application de modélisation de bases de données. C'est là que je me suis rappelé des cours d'initiation que m'avait donnés un ami à moi dans un langage web moderne, j'ai alors décidé de mieux me former à travers des vidéos et autres compléments pour ensuite créer mon application. Non sans difficulté, ni que le résultat soit parfait, mais je n'y toucherai plus, il fait partie de mon parcours désormais.",
+        en: "It was during a bit of a quiet spell in my life when, during a database course where we were discussing a piece of software for modelling databases, I learnt that this app wasn't available on my Mac. I then had the idea of creating my own database modelling application. That's when I remembered the introductory lessons a friend of mine had given me in a modern web language, so I decided to learn more through videos and other resources before going on to create my app. It wasn't without its difficulties, nor is the result perfect, but I won't be touching it again as it's now part of my journey.",
       },
       details: [
         {
@@ -289,6 +293,10 @@ export type SqlType = (typeof SQL_TYPES)[number];`,
         fr: "Un jeu de labyrinthe sur plusieurs étages, écrit en Java avec JavaFX : le héros doit rejoindre la sortie sans croiser l'un des 15 monstres. Projet de reprise en programmation objet.",
         en: "A multi-floor maze game written in Java with JavaFX: the hero has to reach the exit without running into any of the 15 monsters. A refresher project in object-oriented programming.",
       },
+      story: {
+        fr: "Dès mon arrivée au BUT, sans vraiment avoir de pratique dans le langage utilisé dans ce projet, je me suis retrouvé à faire un jeu qui présente un labyrinthe ainsi qu'un personnage que l'on peut déplacer avec des monstres. Réaliser tout un jeu dès la rentrée fut une petite surprise pour ma part, mais j'ai su m'adapter en conséquence pour réaliser ce projet.",
+        en: "As soon as I arrived at the BUT, without really having any experience of the language used in this project, I found myself making a game featuring a maze and a character that you can move around, along with some monsters. Having to create a whole game right at the start of the academic year came as a bit of a surprise to me, but I was able to adapt accordingly to complete this project.",
+      },
       details: [
         {
           title: {
@@ -392,6 +400,10 @@ public ISalle faitSonChoix(Collection<ISalle> sallesAccessibles) {
       summary: {
         fr: "Une application web complète écrite sans framework : un serveur Node.js qui gère lui-même ses routes, une base PostgreSQL et une interface en HTML, CSS et JavaScript. On y crée un compte pour commenter et liker les images.",
         en: "A full web application written without a framework: a Node.js server that handles its own routing, a PostgreSQL database and an HTML, CSS and JavaScript front end. Visitors create an account to comment on and like images.",
+      },
+      story: {
+        fr: "Ce projet et les cours qui m'ont été donnés m'ont remotivé à travailler dans ce domaine. On a travaillé autour d'un langage dit « natif » concentré sur le web (on utilise plus généralement des technologies qui s'utilisent comme des surcouches pour simplifier le développement). Ce projet présente une galerie d'images, où l'on peut se connecter, créer un compte, liker les images, zoomer, passer d'une image à une autre. J'ai appris beaucoup de choses à travers ce projet qui me serviront plus tard, j'en suis convaincu.",
+        en: "This project and the lessons I was taught gave me a new sense of motivation for working in this field. We worked with a so-called 'native' language designed specifically for the web (more commonly, we use technologies that act as overlays to simplify development). This project features an image gallery where users can log in, create an account, like images, zoom in or out, switch from one image to another. I've learnt a lot of things through this project, and I'm convinced that this will be very useful to me in the future.",
       },
       details: [
         {
@@ -505,6 +517,10 @@ public ISalle faitSonChoix(Collection<ISalle> sallesAccessibles) {
         fr: "Le back-office du vélo en libre-service de Bordeaux Métropole : une base PostgreSQL de six tables et un menu Python en terminal pour gérer les stations, les vélos et les abonnements.",
         en: "A back-office for Bordeaux Métropole's bike-sharing service: a six-table PostgreSQL database and a terminal Python menu to manage stations, bikes and subscriptions.",
       },
+      story: {
+        fr: "Projet réalisé lors de mon cours de bases de données. J'ai dû réaliser une modélisation d'une base pour les vélos TBM et leur fonctionnement, avec les stations, les statuts des vélos, les abonnements etc. Tout ça à l'aide de questions posées dans un terminal.",
+        en: "A project for my database course. I had to design a database model for TBM bikes and how they work, including the stations, the bikes' statuses, subscriptions and so on. All of this was done using queries run in a terminal.",
+      },
       details: [
         {
           title: {
@@ -611,6 +627,10 @@ GROUP BY A.libelleAbonnement;`,
         fr: "Baccalauréat général avec Mention Bien\nSpécialités : Mathématiques et NSI, physique-chimie en 1re. Section européenne en anglais",
         en: "French Baccalaureate with High Honours\nSubjects: Mathematics and Computer Science (NSI), with Physics and Chemistry in 11th grade (Year 12). European Section in English",
       },
+      story: {
+        fr: "C'est au lycée que j'ai choisi la spécialité NSI sans trop savoir à quoi m'attendre, et que je me suis fait des amis et rencontré des gens que je n'oublierai jamais, et que je me suis sans doute confirmé cette passion pour le développement et toutes ses formes qui en découlent. C'est ici que j'ai décidé de continuer dans cette voie.",
+        en: "It was in high school that I chose the NSI course without really knowing what to expect, and that's when I made friends and met people I'll never forget, and when I probably confirmed in a way my passion for software development and all its related fields. It was here that I decided to continue along this path.",
+      },
       startDate: "2025-07",
       ongoing: false,
     },
@@ -625,6 +645,10 @@ GROUP BY A.libelleAbonnement;`,
       summary: {
         fr: "L1 validée (60 ECTS), puis intégration en BUT 2. Parcours international, cours dispensés principalement en anglais ; classé 5e de ma promotion.",
         en: "Completed Year 1 (60 ECTS), then transferred into Year 2 of the BUT programme. International track, taught mostly in English; ranked 5th in my cohort.",
+      },
+      story: {
+        fr: "J'ai choisi de rejoindre la licence informatique en parcours international, car le volume horaires des prépas ne consacrait pas assez de temps pour l'informatique à mon goût, et je me suis également dit que j'aurais du temps pour mes autres projets en parallèle en plus de la L3 à l'étranger. J'ai pu suivre d'autres cours comme la biologie en anglais (je devais choisir une autre UE que ma matière étant en PI), qui m'ont ouvert les yeux sur d'autres domaines très intéressants auxquels je ne me serais pas intéressé de moi-même. Cependant, le 1er semestre fut légèrement ennuyant et bien que le 2e m'ait redonné foi en l'informatique, j'ai pu en conclure que ces méthodes d'enseignement ne me convenaient pas.",
+        en: "I chose to enrol on the Computer Science degree with international tracker, because the timetable for the preparatory classes didn't allow enough time for computer science for my liking, and I also thought I'd have time for my other projects alongside my third year abroad. I was able to take other courses such as biology in English (I had to choose a different module as my main subject being in the International Programme), which opened my eyes to other very interesting fields that I wouldn't have taken an interest in on my own. However, the first semester was a bit boring, and although the second semester restored my faith in computer science, I came to the conclusion that these teaching methods did not suit me.",
       },
       details: {
         fr: "Principaux cours suivis : Programmation (Python, C), Bases de données, Programmation Web (Node.js), Mathématiques générales.",
@@ -645,6 +669,10 @@ GROUP BY A.libelleAbonnement;`,
       summary: {
         fr: "2e année d'un BUT en trois ans (180 ECTS au total). Classe internationale, cours dispensés principalement en anglais. Parcours : Réalisation d'applications.",
         en: "Year 2 of a 3-year French bachelor-level degree (180 ECTS in total). International track, taught mostly in English. Pathway: Application Development.",
+      },
+      story: {
+        fr: "C'est donc suite à la conclusion faite en fin de licence que j'ai postulé pour rejoindre le BUT informatique et, suite à un entretien et des tests, je suis arrivé en septembre 2026. Depuis, j'arrive mieux à me projeter vers l'avenir et ce que je souhaite faire, notamment en vue de mon stage au Japon en début d'année 2027, en lien avec la biologie que j'ai étudiée en licence.",
+        en: "Following the decision I made at the end of my first year, I applied to join the Bachelor's degree programme in Computer Science, and after an interview and some tests, I started in September 2026. Since then, I'm able to project myself into the future and figure out what I want to do more easily, particularly with my internship in Japan in early 2027, which ties in with the biology I studied the year before.",
       },
       details: {
         fr: "Principaux cours : Programmation Java, Développement web, Bases de données et SQL, Analyse et conception de logiciels, Qualité et tests, Programmation système (C).",
@@ -702,8 +730,8 @@ GROUP BY A.libelleAbonnement;`,
   },
   story: [
     {
-      fr: "TODO",
-      en: "TODO",
+      fr: "J'ai grandi sur le bassin d'Arcachon. J'ai commencé à coder au collège à travers des petits projets simples en Python, je m'étais déjà renseigné et je trouvais ça fascinant de pouvoir réaliser autant de choses en codant, même des choses simples. En parallèle, ça faisait déjà des années que j'apprenais l'anglais à travers les jeux vidéo, avant de me rendre compte plus tard que ces apprentissages façonneraient celui que je suis aujourd'hui, même si je ne m'en rendais pas encore compte.",
+      en: "I grew up in the Bassin d'Arcachon. I started coding at secondary school, working on small, simple projects in Python; I'd already done some research and found it fascinating that you could achieve so much through coding, even with something as simple as that. At the same time, I'd already been learning English through video games for years, before realising later on that these learning experiences would shape the person I am today, even though I didn't realise it at the time.",
     },
   ],
   cvFiles: {
