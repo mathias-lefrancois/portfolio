@@ -148,6 +148,15 @@ export type Meta = {
   title: string;
   description: string;
   jobTitle: string; // for search engines' structured data
+  noScript: string; // opens the summary shown without JavaScript
+};
+
+// Legal notice and analytics information, in the footer of every door's page.
+export type Legal = {
+  title: TextByLang;
+  publisher: TextByLang; // followed by the contact address
+  host: TextByLang;
+  analytics: TextByLang;
 };
 
 export type SiteContent = {
@@ -162,5 +171,6 @@ export type SiteContent = {
   contact: Contact;
   sectionTitles: Record<SectionId, TextByLang>;
   story: TextByLang[];
+  legal: Legal;
   cvFiles: Record<Lang, string>;
 };

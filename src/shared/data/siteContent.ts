@@ -57,6 +57,8 @@ export const siteContent: SiteContent = {
     description:
       "Portfolio de Mathias Lefrançois, étudiant en BUT Informatique à Bordeaux : Draft-SQL et autres projets, parcours et compétences.",
     jobTitle: "Étudiant en BUT Informatique",
+    noScript:
+      "Les portes ont besoin de JavaScript. En attendant, l'essentiel :",
   },
   doors: [
     {
@@ -741,6 +743,21 @@ GROUP BY A.libelleAbonnement;`,
       en: "I grew up in the Bassin d'Arcachon. I started coding at secondary school, working on small, simple projects in Python; I'd already done some research and found it fascinating that you could achieve so much through coding, even with something as simple as that. At the same time, I'd already been learning English through video games for years, before realising later on that these learning experiences would shape the person I am today, even though I didn't realise it at the time.",
     },
   ],
+  legal: {
+    title: { fr: "Mentions légales", en: "Legal notice" },
+    publisher: {
+      fr: "Site personnel, sans activité commerciale, édité par Mathias Lefrançois. Contact :",
+      en: "Personal, non-commercial website published by Mathias Lefrançois. Contact:",
+    },
+    host: {
+      fr: "Hébergement : GitHub Pages, par GitHub, Inc., 88 Colin P. Kelly Jr. St., San Francisco, CA 94107, États-Unis.",
+      en: "Hosting: GitHub Pages, by GitHub, Inc., 88 Colin P. Kelly Jr. St., San Francisco, CA 94107, United States.",
+    },
+    analytics: {
+      fr: "Mesure d'audience : Umami compte les pages vues, la page d'origine, le navigateur, le système, le type d'appareil et le pays, de façon anonyme et sans cookie. Pour ne pas être compté, activez le réglage « Ne pas me suivre » (Do Not Track) de votre navigateur.",
+      en: "Analytics: Umami counts page views, referrers, browser, operating system, device type and country, anonymously and without cookies. To opt out, turn on your browser's Do Not Track setting.",
+    },
+  },
   cvFiles: {
     fr: "/CV/CV-Lefrancois-Mathias-fr.pdf",
     en: "/CV/CV-Lefrancois-Mathias-en.pdf",
