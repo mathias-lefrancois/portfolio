@@ -81,14 +81,15 @@ export function DoorView({ door }: DoorViewProps) {
     >
       <Header />
       {/* The page column, right of the rail; wide screens keep room for the contents names. */}
-      <div className="mr-(--column-end) ml-(--column-x) max-w-280 wide:ml-[calc(var(--rail-x)+270px)]">
+      {/* The main content, outside the header so it stays the page's banner. */}
+      <main className="mr-(--column-end) ml-(--column-x) max-w-280 wide:ml-[calc(var(--rail-x)+270px)]">
         <Hero door={door} headingRef={headingRef} />
         <Rail sections={door.sections} />
         {door.sections.map((id) => {
           const Section = SECTIONS[id];
           return <Section key={id} depth={door.depth} />;
         })}
-      </div>
+      </main>
     </div>
   );
 }

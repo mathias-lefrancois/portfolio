@@ -92,7 +92,7 @@ export function DoorGate({ behind = false }: DoorGateProps) {
   }, [introRunning]);
   return (
     // Always black, whatever the page background.
-    <section
+    <main
       ref={gateRef}
       data-gate
       inert={behind}
@@ -133,6 +133,6 @@ export function DoorGate({ behind = false }: DoorGateProps) {
           {siteContent.ui.skipIntro[lang]}
         </button>
       )}
-    </section>
+    </main>
   );
 }

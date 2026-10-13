@@ -7,10 +7,8 @@ import { SnippetsProvider } from "@/features/projects/SnippetsContext";
 export default async function Home() {
   const snippets = await snippetsToHtml();
   return (
-    <main>
-      <SnippetsProvider snippets={snippets}>
-        <DoorSwitch />
-      </SnippetsProvider>
-    </main>
+    <SnippetsProvider snippets={snippets}>
+      <DoorSwitch />
+    </SnippetsProvider>
   );
 }
