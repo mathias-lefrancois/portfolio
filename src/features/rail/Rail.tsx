@@ -99,21 +99,25 @@ export function Rail({ sections }: RailProps) {
     measure();
     follow();
     let frame: number | null = null;
-    function schedule(task: () => void) {
+    // Kept apart from the frame: a scroll already waiting must not swallow a measurement.
+    let measureDue = false;
+    function schedule() {
       if (frame !== null) return;
       frame = requestAnimationFrame(() => {
         frame = null;
-        task();
-      });
-    }
-    function handleResize() {
-      schedule(() => {
-        measure();
+        if (measureDue) {
+          measureDue = false;
+          measure();
+        }
         follow();
       });
     }
+    function handleResize() {
+      measureDue = true;
+      schedule();
+    }
     function handleScroll() {
-      schedule(follow);
+      schedule();
     }
     // The window too: its height alone changes the reading line without resizing the page.
     window.addEventListener("resize", handleResize);
