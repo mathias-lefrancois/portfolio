@@ -39,24 +39,17 @@ export function playIntro(gate: HTMLElement): Animation[] {
         ),
       );
     }
-    // The floor light appears and opens out under its slit.
+    // The floor light appears under its slit. A lone keyframe at offset 0: it starts there and ends
+    // on the fan's own resting opacity (without the offset, a lone keyframe is the end, not the start).
     door.querySelectorAll<HTMLElement>(".gate-fan").forEach((fan) => {
       animations.push(
-        fan.animate([{ opacity: 0 }, { opacity: 1 }], {
+        fan.animate([{ opacity: 0, offset: 0 }], {
           duration: 500,
           delay: start + 750,
           fill,
         }),
       );
     });
-    animations.push(
-      door.animate([{ "--spread": 0 }, { "--spread": 0.4 }], {
-        duration: 800,
-        delay: start + 750,
-        easing: "cubic-bezier(0.33, 1, 0.68, 1)",
-        fill,
-      }),
-    );
     door.querySelectorAll<HTMLElement>(".gate-jamb").forEach((jamb) => {
       animations.push(
         jamb.animate([{ opacity: 0 }, { opacity: 1 }], {

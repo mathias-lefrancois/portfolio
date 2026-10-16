@@ -1,16 +1,11 @@
-/* One door: a faint frame with a slit of light on its edge, its fan of light on the floor. */
+/* One door: a frame, a leaf drawn in lines in front of a lit corridor, a crack of light on its edge,
+   and the light it lets out on the floor. Hover or focus sets it ajar; the passage swings it open. */
 
-/* Declared so they can be animated: an unregistered variable jumps from one value to the other. */
-@property --spread {
+/* Declared so it can be animated: an unregistered variable jumps from one value to the other. */
+@property --o {
   syntax: "<number>";
   inherits: true;
-  initial-value: 0.4;
-}
-
-@property --slit {
-  syntax: "<length>";
-  inherits: true;
-  initial-value: 2px;
+  initial-value: 0;
 }
 
 /* The button is the frame itself, plus a small margin around it. */
@@ -18,28 +13,31 @@
   position: relative;
   width: var(--jamb);
   height: calc(var(--split) * 100%);
-  /* Half-width of the slit; the fan opens with it. */
-  --slit: 2px;
-  --spread: 0.4;
   /* Share of the hall taken by the frame; the floor takes the rest. */
   --split: 0.58;
   --jamb: min(22vw, 260px);
-  transition:
-    --slit 0.6s cubic-bezier(0.16, 1, 0.3, 1),
-    --spread 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  /* The opening: 0 closed, 1 ajar. The passage swings the leaf further with a transform. */
+  --o: 0;
+  --a: calc(42deg * var(--o));
+  /* The eye stands 3.25 door widths away, so the perspective scales with the door. */
+  --k: calc(3.25 / (3.25 + sin(var(--a))));
+  /* Where the leaf's free edge lands on screen, as a share of the door's width. */
+  --x1: calc(0.5 + (cos(var(--a)) - 0.5) * var(--k));
+  perspective: calc(var(--jamb) * 3.25);
+  /* Closes a little faster than it opens, as a door falls back. */
+  transition: --o 0.5s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-/* Ajar on hover or keyboard focus: the slit widens and its light opens out on the floor.
-   Hover only where there is one: on a touch screen it would stay stuck after a tap. */
+/* Ajar on hover or keyboard focus. Hover only where there is one: on a touch screen it would stay stuck. */
 .gate-door:focus-visible {
-  --slit: 16px;
-  --spread: 1.4;
+  --o: 1;
+  transition-duration: 0.75s;
 }
 
 @media (hover: hover) {
   .gate-door:hover {
-    --slit: 16px;
-    --spread: 1.4;
+    --o: 1;
+    transition-duration: 0.75s;
   }
 }
 
@@ -56,25 +54,74 @@
   inset: -16px calc(-1 * clamp(10px, 2vw, 24px));
 }
 
+/* The corridor behind the door: planes of light, the back wall brightest, its edges in light lines. */
+.gate-room {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* Each plane draws its own edges: the corridor's lines in light. */
+.gate-room polygon {
+  fill: var(--accent);
+  stroke: color-mix(in oklab, var(--accent) 40%, white);
+  stroke-width: 1;
+  stroke-opacity: 0.8;
+  vector-effect: non-scaling-stroke;
+}
+
+/* The leaf, hinged on the left. Its top and bottom edges catch the light from the gap, faint at the
+   hinge and lit at the free edge; at rest they fade out, so the closed leaf does not double the frame. */
+.gate-leaf {
+  position: absolute;
+  /* The whole doorway: at rest the room stays hidden, the crack of light is the slit's job. */
+  inset: 0;
+  transform-origin: left center;
+  transform: rotateY(var(--a));
+  --edge: linear-gradient(
+    90deg,
+    #ffffff10,
+    color-mix(in oklab, var(--accent) calc(55% * var(--o)), transparent)
+  );
+  background:
+    var(--edge) top / 100% 1px no-repeat,
+    var(--edge) bottom / 100% 1px no-repeat,
+    linear-gradient(
+      90deg,
+      transparent 60%,
+      color-mix(in oklab, var(--accent) 10%, transparent)
+    ),
+    #000;
+}
+
+/* The free edge, lit as it moves away from the frame. */
+.gate-leaf::after {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  right: 0;
+  width: 1.5px;
+  background: color-mix(in oklab, var(--accent) 45%, white);
+  opacity: var(--o);
+  box-shadow: 0 0 calc(10px * var(--o))
+    color-mix(in oklab, var(--accent) 80%, transparent);
+}
+
 .gate-jamb {
   position: absolute;
   inset: 0;
-  border: 1px solid #ffffff1c;
+  border: 2.5px solid #ffffff1c;
   border-right: 0;
-  background: linear-gradient(
-    90deg,
-    transparent 60%,
-    color-mix(in oklab, var(--accent) 10%, transparent)
-  );
 }
 
-/* Anchored at the bottom: when the intro grows its height, it rises from the floor. */
+/* The crack of light along the frame. Anchored at the bottom: when the intro grows it, it rises from the floor. */
 .gate-slit {
   position: absolute;
   bottom: 0;
   right: 0;
   height: 100%;
-  width: calc(var(--slit) * 2);
+  width: 4px;
   translate: 50% 0;
   background: var(--accent);
   box-shadow:
@@ -82,27 +129,31 @@
     0 0 70px 10px color-mix(in oklab, var(--accent) 25%, transparent);
 }
 
-/* Centred on the slit and wider than the door: the light spills on the floor. */
+/* The light through the gap on the floor: its frame side stays put, its leaf side sweeps out. */
 .gate-fan {
   position: absolute;
   top: 100%;
-  left: calc(100% - var(--jamb) * 1.8);
+  left: calc(var(--jamb) * -0.8);
   width: calc(var(--jamb) * 3.6);
   height: calc((1 - var(--split)) / var(--split) * 100%);
-  background: linear-gradient(
+  --l: calc(var(--jamb) * (var(--x1) + 0.8));
+  --r: calc(var(--jamb) * 1.8);
+  background: radial-gradient(
+    90% 100% at calc((var(--l) + var(--r)) / 2) 0,
     color-mix(in oklab, var(--accent) 55%, transparent),
-    transparent 85%
+    transparent 78%
   );
   clip-path: polygon(
-    calc(50% - var(--slit)) 0,
-    calc(50% + var(--slit)) 0,
-    calc(50% + var(--slit) * 3 + 14% * var(--spread)) 100%,
-    calc(50% - var(--slit) * 3 - 14% * var(--spread)) 100%
+    var(--l) 0,
+    var(--r) 0,
+    calc(var(--r) + var(--jamb) * 0.25) 100%,
+    calc(var(--l) - var(--jamb) * (0.25 + 0.5 * var(--o))) 100%
   );
+  opacity: calc(0.45 + 0.55 * var(--o));
   pointer-events: none;
 }
 
-/* Phone: under the frame, centred. Wider: inside the frame. */
+/* Under the frame, centred, at every width: inside it, the text would sit on the leaf and the corridor. */
 .gate-label {
   position: absolute;
   top: calc(100% + 28px);
@@ -110,15 +161,4 @@
   left: -25%;
   right: -25%;
   text-align: center;
-}
-
-@media (width >= 40rem) {
-  .gate-label {
-    top: auto;
-    bottom: 16px;
-    left: 0;
-    right: 0;
-    padding-inline: 16px 14px;
-    text-align: start;
-  }
 }
