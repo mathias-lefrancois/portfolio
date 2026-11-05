@@ -2,6 +2,7 @@
 
 import { useLang } from "@/shared/lang/LanguageContext";
 import { siteContent } from "@/shared/data/siteContent";
+import { PROJECT_TYPE_NAMES } from "@/shared/data/types";
 import { formatPeriod } from "@/shared/lib/formatDate";
 import { StoryRow } from "@/features/curious/StoryRow";
 import { Section } from "@/shared/ui/Section";
@@ -19,12 +20,12 @@ export function StoryProjectsSection() {
         {PROJECTS.map((project) => (
           <StoryRow
             key={project.id}
-            period={formatPeriod(
+            period={`${PROJECT_TYPE_NAMES[project.type][lang]}, ${formatPeriod(
               project.startDate,
               project.ongoing,
               lang,
               project.endDate,
-            )}
+            )}`}
             title={project.name[lang]}
             sub={project.context[lang]}
           >

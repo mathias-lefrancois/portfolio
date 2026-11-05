@@ -44,8 +44,15 @@ export type ProjectImage = {
   caption: TextByLang;
 };
 
+export type ProjectType = "perso" | "uni";
+export const PROJECT_TYPE_NAMES: Record<ProjectType, TextByLang> = {
+  perso: { fr: "Projet personnel", en: "Personal project" },
+  uni: { fr: "Projet universitaire", en: "University project" },
+};
+
 export type Project = {
   id: string;
+  type: ProjectType;
   name: TextByLang;
   context: TextByLang;
   summary: TextByLang;

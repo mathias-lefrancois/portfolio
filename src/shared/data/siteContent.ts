@@ -128,10 +128,11 @@ export const siteContent: SiteContent = {
   projects: [
     {
       id: "draft-sql",
+      type: "perso",
       name: { fr: "Draft-SQL", en: "Draft-SQL" },
       context: {
-        fr: "Projet personnel : concepteur de schémas de bases de données visuels en ligne.",
-        en: "Personal project: web-based visual database schema designer.",
+        fr: "Concepteur de schémas de bases de données visuels en ligne.",
+        en: "Web-based visual database schema designer.",
       },
       summary: {
         fr: "Glissez-déposez des tables sur un canevas, définissez des colonnes et des contraintes, tracez des relations de clés étrangères et exportez du code DDL PostgreSQL prêt à l'emploi. Pas de serveur, pas de compte, pas d'inscription : tout est stocké dans le localStorage de votre navigateur. Ouvrez la page, créez un schéma, copiez le code SQL, collez-le dans psql.",
@@ -293,6 +294,7 @@ export type SqlType = (typeof SQL_TYPES)[number];`,
     },
     {
       id: "labyrinthe",
+      type: "uni",
       name: { fr: "Labyrinthe", en: "Maze" },
       context: {
         fr: "Projet de reprise en BUT 2 : jeu de labyrinthe avec monstres.",
@@ -401,6 +403,7 @@ public ISalle faitSonChoix(Collection<ISalle> sallesAccessibles) {
     },
     {
       id: "l1web",
+      type: "uni",
       name: { fr: "Galerie d'images", en: "Image gallery" },
       context: {
         fr: "Projet en Programmation Web (L1) : présentation d'une galerie d'images.",
@@ -517,6 +520,7 @@ public ISalle faitSonChoix(Collection<ISalle> sallesAccessibles) {
     },
     {
       id: "l1bdd",
+      type: "uni",
       name: { fr: "VCub", en: "VCub" },
       context: {
         fr: "Projet en BDD (L1) : modélisation d'une base de données pour les vélos TBM.",

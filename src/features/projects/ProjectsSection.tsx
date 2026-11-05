@@ -1,7 +1,7 @@
 "use client";
 
 import { useLayoutEffect, useState } from "react";
-import type { Depth } from "@/shared/data/types";
+import { PROJECT_TYPE_NAMES, type Depth } from "@/shared/data/types";
 import { useLang } from "@/shared/lang/LanguageContext";
 import { useDoor } from "@/shared/door/DoorContext";
 import { siteContent } from "@/shared/data/siteContent";
@@ -91,7 +91,11 @@ export function ProjectsSection({ depth }: ProjectsSectionProps) {
               </span>
             </div>
             {/* Above the stretched button, so these links stay clickable. */}
-            <p className="relative z-2 flex gap-5 text-[15px] md:flex-col md:items-end md:gap-1.5">
+            <p className="relative z-2 flex gap-x-5 gap-y-1.5 text-[15px] select-none max-md:flex-wrap md:flex-col md:items-end md:gap-1.5">
+              {/* Phone: on its own line, above the links. */}
+              <span className="text-base text-front font-light text-[clamp(15px,3.4vw,20px)] max-md:basis-full">
+                {PROJECT_TYPE_NAMES[project.type][lang]}
+              </span>
               {project.demo === undefined && (
                 <span className="text-front-muted">
                   {siteContent.ui.comingSoon[lang]}

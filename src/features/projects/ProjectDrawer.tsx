@@ -1,7 +1,12 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import type { Depth, DetailKind, Project } from "@/shared/data/types";
+import {
+  PROJECT_TYPE_NAMES,
+  type Depth,
+  type DetailKind,
+  type Project,
+} from "@/shared/data/types";
 import { useLang } from "@/shared/lang/LanguageContext";
 import { useDoor } from "@/shared/door/DoorContext";
 import { siteContent } from "@/shared/data/siteContent";
@@ -123,6 +128,7 @@ export function ProjectDrawer({ project, depth, onClose }: ProjectDrawerProps) {
               {shown.name[lang]}
             </h3>
             <span className="text-sm text-front-muted">
+              {PROJECT_TYPE_NAMES[shown.type][lang]},{" "}
               {formatPeriod(
                 shown.startDate,
                 shown.ongoing,
